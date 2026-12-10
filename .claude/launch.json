@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "teachme", "runtimeExecutable": "python", "runtimeArgs": ["shared/tools/serve.py", "8150"], "port": 8150 }
+    { "name": "teachme", "runtimeExecutable": "python", "runtimeArgs": ["shared/tools/serve.py", "8150"], "port": 8150 },
+    { "name": "teachme-8152", "runtimeExecutable": "python", "runtimeArgs": ["shared/tools/serve.py", "8152"], "port": 8152, "autoPort": false }
   ]
 }

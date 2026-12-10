@@ -13,10 +13,10 @@ import { composeSession } from '../core/session.js';
 import { newProgress, recordSession, decay, loadAll, saveAll, exportJson, importJson, streakWeeks, dayKey, MASTERED } from '../core/progress.js';
 import { renderItem } from '../ui/items.js';
 import { h, icon, clear, put, snackbar } from '../ui/dom.js';
+import { applyTheme, themeControls, modeChoice } from './theme.js';
 
 const AVATARS = ['🦊', '🐻', '🐰', '🦉', '🐢', '🐬', '🦄', '🐝', '🦁', '🐧', '🐸', '🐼'];
 const GRADES = [1, 2, 3, 4, 5, 6, 7];
-const THEME_KEY = 'teachme.theme';
 const SHARED = new URL('../../', import.meta.url);   // shared/
 
 let S, CUR, DATA, SK, UI, ALL, root;
@@ -41,11 +41,7 @@ function state(p = child()) {
 /** What the engine needs: the child's grade (capped to the subject's grades) and how far the school is. */
 const learner = (p = child()) => ({ grade: Math.min(p.grade, maxGrade()), reachedOrder: p.grade > maxGrade() ? 999 : state(p).reachedOrder });
 
-export function applyTheme() {
-  const th = localStorage.getItem(THEME_KEY) || 'auto';
-  if (th === 'auto') delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = th;
-}
+export { applyTheme };
 
 // --- routing ------------------------------------------------------------------------------------
 const ROUTES = { profiles: viewProfiles, home: viewHome, skills: viewSkills, parent: viewParent, play: viewPlay, x: viewExtra };
@@ -67,10 +63,11 @@ function shell(active, ...content) {
   put(root, ...content, nav);
 }
 
-function topBar(title, { back, actions = [] } = {}) {
+/** The top bar of every screen but the lesson player: back, title, the light/dark and palette controls, actions. */
+function topBar(title, { back, actions = [], appearance = true } = {}) {
   const bar = h('header', { class: 'md-top-bar' },
     back ? h('button', { class: 'md-icon-btn md-state', 'aria-label': t('back'), onclick: back }, icon('arrow_back')) : null,
-    h('h1', { class: 'title' }, title), ...actions);
+    h('h1', { class: 'title' }, title), appearance ? themeControls(t) : null, ...actions);
   window.onscroll = () => bar.classList.toggle('scrolled', window.scrollY > 4);
   return bar;
 }
@@ -302,10 +299,7 @@ function viewParent() {
   const weeks = [3, 2, 1, 0].map((k) => pr.sessions.filter((s) => now() - s.at >= k * W && now() - s.at < (k + 1) * W));
   const maxN = Math.max(1, ...weeks.map((w) => w.reduce((a, s) => a + s.n, 0)));
   const G = S.registry.GAMES;
-  const themeSeg = h('div', { class: 'md-segmented', role: 'group' }, ['auto', 'light', 'dark'].map((th) => h('button', {
-    'aria-pressed': String((localStorage.getItem(THEME_KEY) || 'auto') === th),
-    onclick: (e) => { localStorage.setItem(THEME_KEY, th); applyTheme(); [...e.currentTarget.parentNode.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); },
-  }, t(`parent.theme.${th}`))));
+  const themeSeg = modeChoice({ auto: t('parent.theme.auto'), light: t('parent.theme.light'), dark: t('parent.theme.dark') });
   const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async () => {
     try { ALL = importJson(await file.files[0].text()); save(); snackbar(t('parent.imported')); route(); }
     catch { snackbar(t('parent.import.bad')); }

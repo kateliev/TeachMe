@@ -1,0 +1,147 @@
+/* TeachMe — shared · printable A4 sheets (shared/js/sheets/sheet.js). Uses only the M3 roles from m3.css.
+   Sizes on the paper are in mm and pt, so that the printed page matches the screen. The paper follows the light or
+   dark mode on screen; printing always uses the light colours (theme.js). Any subject can use the item pieces below. */
+
+/* --- the page around the sheet (screen) ------------------------------------------------------------- */
+.sheet-app { padding-bottom: 32px; }
+.sheet-screen { max-width: calc(210mm + 48px); margin: 0 auto; padding: 0 16px; display: grid; gap: 16px; }
+
+.sheet-tools { display: grid; gap: 12px; }
+.sheet-tools .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sheet-tools .md-btn[aria-pressed="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+.sheet-tools .kinds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sheet-tools .kinds-label { width: 100%; font: var(--md-label-large); color: var(--md-on-surface-variant); }
+.sheet-tools .kinds .md-chip:not(.selected) .md-icon { display: none; }
+.sheet-tools .kinds .md-btn.text { min-height: 32px; }
+.sheet-note { margin: 0; font: var(--md-body-medium); color: var(--md-error); }
+.sheet-note:empty { display: none; }
+
+.sheet-stage { padding: 24px; border-radius: var(--md-shape-xl); background: var(--md-surface-container); overflow: hidden; }
+.sheet-fit { width: 100%; overflow: hidden; }
+@media (max-width: 599px) {
+  .sheet-screen { padding: 0 8px; }
+  .sheet-stage { padding: 8px; border-radius: var(--md-shape-lg); }
+  .sheet-tools .actions .spacer { display: none; }
+}
+
+/* --- the paper ------------------------------------------------------------------------------------- */
+.sheet-paper {
+  --ink: var(--md-on-surface);
+  --rule: var(--md-on-surface-variant);
+  --grid: var(--md-outline-variant);
+  --shade: var(--md-surface-container-highest);
+  --answer: var(--md-primary);
+  width: 210mm; height: 297mm; margin: 0 auto;
+  padding: 11mm 12mm 9mm;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--md-surface-container-lowest); color: var(--ink);
+  font-family: var(--md-font-plain);
+  border-radius: var(--md-shape-xs); box-shadow: var(--md-elev-2);
+  transform: scale(var(--k, 1)); transform-origin: top left;
+}
+.sheet-paper .sheet-head {
+  height: 13mm; flex: none; padding-bottom: 2mm;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  border-bottom: 1.5px solid var(--md-primary);
+}
+.sheet-paper .sheet-head .name { font-family: var(--md-font-brand); font-size: 17pt; font-weight: 700; }
+.sheet-paper .sheet-head .who { font-size: 11pt; display: flex; gap: 6mm; align-items: flex-end; }
+.sheet-paper .line { display: inline-block; height: 1em; margin-left: 2mm; border-bottom: 1px solid var(--ink); }
+.sheet-paper .sheet-content { flex: 1; min-height: 0; overflow: hidden; padding-top: 3.5mm; }
+.sheet-paper .sheet-foot {
+  height: 7mm; flex: none;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 10pt; color: var(--md-on-surface-variant);
+}
+.sheet-paper .sheet-empty { color: var(--md-on-surface-variant); }
+
+/* sections */
+.sheet-paper .sheet-sec { margin-bottom: 2.5mm; }
+.sheet-paper .sheet-sec h2 {
+  height: 6.5mm; margin: 0;
+  font-size: 12pt; font-weight: 500;
+  display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+}
+.sheet-paper .sheet-sec h2 .no { display: inline-block; min-width: 6mm; font-weight: 700; color: var(--md-primary); }
+.sheet-paper .sheet-grid { display: grid; column-gap: 4mm; }
+
+/* answers: on screen only, on demand */
+.sheet-paper .ans { display: none; color: var(--answer); font-weight: 700; }
+.sheet-app.show-answers .sheet-paper .ans { display: inline; }
+
+/* --- item pieces ----------------------------------------------------------------------------------- */
+/* one line: "expression = ____" */
+.sheet-paper .task { display: flex; align-items: center; white-space: nowrap; font-size: 15pt; overflow: hidden; }
+.sheet-paper .task .eqs { margin: 0 2mm; }
+.sheet-paper .task .sic { margin-right: 2mm; display: inline-block; }
+.sheet-paper .task.compact { font-size: 13pt; }
+.sheet-paper .task.tight { font-size: 11.5pt; }
+.sheet-paper .blank {
+  display: inline-flex; align-items: flex-end; justify-content: center;
+  height: 1.15em; min-width: 16mm; margin: 0 1.5mm;
+  border-bottom: 1.2px solid var(--rule);
+}
+.sheet-paper .blank.w { min-width: 26mm; }
+.sheet-paper .blank.s { min-width: 10mm; }
+.sheet-paper .blank.g { flex: 1 1 auto; min-width: 14mm; max-width: 26mm; }
+.sheet-paper .blank.fill { flex: 1 1 auto; min-width: 11mm; margin: 0; }
+.sheet-paper .short .blank.fill { max-width: 16mm; }
+.sheet-paper .small .task { font-size: 14pt; }
+.sheet-paper .small .blank.fill { max-width: 46mm; min-width: 22mm; }
+.sheet-paper .x { font-style: italic; font-size: 1.1em; }
+
+/* written calculation on squared paper */
+.sheet-paper .colt { display: flex; align-items: flex-start; padding-top: 1mm; }
+.sheet-paper table.cg { border-collapse: collapse; font-size: 15pt; }
+.sheet-paper table.cg td {
+  width: 7mm; height: 7mm; padding: 0; line-height: 1;
+  border: 0.8px solid var(--grid); text-align: center; vertical-align: middle;
+}
+.sheet-paper table.cg tr.carry td { height: 5mm; font-size: 10pt; }
+.sheet-paper table.cg tr.res td.d { border-top: 1.8px solid var(--ink); }
+
+/* equation with two lines to write on */
+.sheet-paper .task.eq { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.sheet-paper .eq .ex { height: 9mm; display: flex; align-items: center; }
+.sheet-paper .eq .wl {
+  width: 48mm; height: 7.5mm; padding-left: 1mm;
+  display: flex; align-items: flex-end; font-size: 14pt;
+  border-bottom: 1px dotted var(--rule);
+}
+
+/* a drawing with answer lines under it */
+.sheet-paper .cell { display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; }
+.sheet-paper .cell.side { flex-direction: row; align-items: center; gap: 1mm; }
+.sheet-paper svg.fig { display: block; overflow: visible; color: var(--ink); fill: currentColor; }
+.sheet-paper svg.fig text { font-family: var(--md-font-plain); }
+.sheet-paper svg.fig .shade { fill: var(--shade); }
+.sheet-paper svg.fig .gl { stroke: var(--grid); }
+.sheet-paper .given { font-size: 12pt; height: 6mm; display: flex; align-items: center; }
+.sheet-paper .aline { font-size: 13pt; height: 7mm; width: 100%; display: flex; align-items: flex-end; gap: 3mm; white-space: nowrap; }
+.sheet-paper .aline > span { display: inline-flex; align-items: flex-end; white-space: nowrap; }
+
+/* circle the right word */
+.sheet-paper .opts { display: flex; flex-direction: column; gap: 1.2mm; font-size: 11pt; }
+.sheet-paper .opts span { padding: 0 1mm; border-radius: 3mm; border: 1.2px solid transparent; }
+.sheet-app.show-answers .sheet-paper .opts span.ok { color: var(--answer); border-color: var(--answer); font-weight: 700; }
+
+/* a table to fill in */
+.sheet-paper table.pt { border-collapse: collapse; font-size: 11.5pt; }
+.sheet-paper table.pt td, .sheet-paper table.pt th { height: 6.5mm; min-width: 8.5mm; padding: 0 1mm; border: 1px solid var(--rule); text-align: center; font-weight: 400; }
+.sheet-paper table.pt th { text-align: left; white-space: nowrap; background: var(--md-surface-container); }
+.sheet-paper .tq { font-size: 11pt; margin-top: 1.5mm; white-space: nowrap; }
+
+/* --- print: only the paper ------------------------------------------------------------------------- */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { height: auto; background: none; }
+  .sheet-app { padding: 0; }
+  .sheet-app > .md-top-bar, .sheet-tools { display: none !important; }
+  .sheet-screen { display: block; max-width: none; padding: 0; }
+  .sheet-stage { padding: 0; border-radius: 0; background: none; overflow: visible; }
+  .sheet-fit { height: auto !important; overflow: visible; }
+  .sheet-paper { height: 296mm; margin: 0; border-radius: 0; box-shadow: none; transform: none; }
+  .sheet-paper .ans, .sheet-app.show-answers .sheet-paper .ans { display: none !important; }
+  .sheet-app.show-answers .sheet-paper .opts span.ok { color: inherit; border-color: transparent; font-weight: 400; }
+  .sheet-paper table.pt th { background: none; }
+}

@@ -1,6 +1,7 @@
 /*! TeachMe — shared · start page: the list of subjects · PolyForm Noncommercial 1.0.0 */
 import { h, icon } from '../ui/dom.js';
-import { applyTheme, loadStrings } from './shell.js';
+import { loadStrings } from './shell.js';
+import { applyTheme, themeControls } from './theme.js';
 
 const LANG = document.documentElement.lang || 'bg';
 
@@ -16,7 +17,7 @@ async function start() {
       : h('div', { class: 'md-card outlined tile subject soon', 'aria-disabled': 'true' }, body);
   };
   document.getElementById('app').append(
-    h('header', { class: 'md-top-bar' }, h('h1', { class: 'title' }, t('site.title'))),
+    h('header', { class: 'md-top-bar' }, h('h1', { class: 'title' }, t('site.title')), themeControls(t)),
     h('main', { class: 'screen' },
       h('section', { class: 'hero' }, h('h2', {}, t('site.tagline')), h('p', {}, t('site.text'))),
       h('h2', { class: 'section-title' }, t('site.subjects')),

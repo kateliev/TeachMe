@@ -5,7 +5,8 @@ Ministry of Education (МОН). A child practises about 10 minutes a week. The e
 each time from data, so they cannot be learnt by heart.
 
 - No account, no server, no tracking. Progress stays in the browser and can be exported to a file.
-- Works with mouse and touch, on a phone (360 px) and on a desktop. Light and dark theme.
+- Works with mouse and touch, on a phone (360 px) and on a desktop. Light and dark mode (the system's by
+  default, one button to swap) and four colour palettes: autumn (the default), teal, berry and sky.
 - Interface in Bulgarian.
 
 ## Subjects
@@ -13,7 +14,14 @@ each time from data, so they cannot be learnt by heart.
 | Subject | Grades | State |
 |---|---|---|
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–III | playable; the word bank is a draft waiting for review |
-| Математика | – | planned |
+| [Математика](subjects/math/) | III | printable sheets (calculation, geometry); the curriculum and the app come next |
+
+## Printable sheets
+
+Besides the app, a subject can offer **sheets for print**: one A4 page of tasks, made anew each time. The
+buttons give new numbers or a new mix of task kinds, the chips choose the kinds, and the page fills itself to
+the bottom. The answers can be shown on screen; they are never printed. The sheet number in the footer and the
+link in the address bar open the same sheet again. Printing always uses the light colours.
 
 ## How it works
 
@@ -48,10 +56,13 @@ index.html, subjects.json     start page and the list of subjects
 shared/                       used by every subject
   css/m3.css                  Material Design 3 tokens and components (colour roles, type, shape, motion)
   css/app.css                 the app screens and the exercise pieces
+  css/sheet.css               printable A4 sheets: the page, the controls and the task pieces
   js/core/                    engine: skills and unlocking, progress and spaced repetition, lesson composer,
                               game registry, seeded random numbers
   js/ui/                      DOM helpers, the renderers for every exercise kind, the word puzzle
-  js/app/                     the app shell (profiles, home, lesson player, skill map, parent view), start page
+  js/app/                     the app shell (profiles, home, lesson player, skill map, parent view), start page,
+                              light/dark mode and palettes
+  js/sheets/                  printable sheets: seeded task generation (gen.js) and the sheet page (sheet.js)
   i18n/bg/app.json            interface texts
   tools/                      dev server, curriculum checker, PDF quote check
   tests/                      engine tests with a made-up subject
@@ -59,6 +70,7 @@ subjects/<id>/                one folder per subject
   index.html, js/main.js      the subject's page
   js/subject.js               the subject module the shell needs (data, skills, games, extra games)
   js/games/                   the subject's game types
+  sheet.html, js/sheets/      the subject's printable sheets, if it has any (see subjects/math/)
   css/theme.css               the subject's colours (overrides the M3 colour roles only)
   curriculum/, data/, i18n/   curriculum per grade, built JSON, subject texts
   sources/                    the official programmes (PDFs are not committed, their text is)
@@ -82,7 +94,7 @@ Children's profiles are shared by all subjects; each subject keeps its own progr
 ```
 python subjects/bel/tools/build.py --draft      # check the data and write data/*.json (--draft: also unverified entries)
 python -m pytest subjects/bel/tests              # data tests
-node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs
+node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs
 python subjects/bel/tools/review.py              # review page for the word bank
 ```
 

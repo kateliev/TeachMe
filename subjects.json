@@ -4,7 +4,7 @@
   "subjects": [
     { "id": "bel", "path": "subjects/bel/", "icon": "menu_book", "ready": true, "grades": [1, 2, 3],
       "title": { "bg": "Български език" }, "text": { "bg": "Звукове и букви, срички, правопис, части на речта, изречения." } },
-    { "id": "math", "path": "subjects/math/", "icon": "calculate", "ready": false, "grades": [1, 2, 3, 4],
-      "title": { "bg": "Математика" }, "text": { "bg": "Числа, смятане, задачи, геометрия." } }
+    { "id": "math", "path": "subjects/math/", "icon": "calculate", "ready": true, "grades": [3],
+      "title": { "bg": "Математика" }, "text": { "bg": "Листове за печат: смятане и геометрия, нови задачи всеки път." } }
   ]
 }

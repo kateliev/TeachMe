@@ -1,33 +1,77 @@
 /* TeachMe — shared · Material Design 3 tokens and components.
-   Colour roles from an M3 tonal scheme (seed #006A6A, teal) plus one custom "success" role;
-   M3 type scale, shape scale, elevation, state layers and motion. Light and dark schemes.
+   Colour: four M3 tonal palettes (reference tokens --md-ref-*) and one mapping from tones to the colour roles
+   (--md-primary …) for light and for dark. The palette is chosen with data-palette on <html> (none = autumn, the
+   default; teal, berry, sky); the mode with data-theme (none = follow the system; light; dark). Error and the custom
+   "success" role are the same in every palette, so right and wrong always look the same.
+   M3 type scale, shape scale, elevation, state layers and motion follow.
    Only this file holds raw colours; app.css uses the roles. A subject re-colours itself in its own css/theme.css. */
+
+/* --- tonal palettes: tone = L* as in HCT; p primary, s secondary, t tertiary, n neutral, nv neutral variant ------- */
+:root {   /* autumn (default): pumpkin, warm taupe, plum; cream surfaces */
+  --md-ref-p10: #311300; --md-ref-p20: #512300; --md-ref-p30: #733500; --md-ref-p40: #984800; --md-ref-p80: #ffb68a; --md-ref-p90: #ffdcc7;
+  --md-ref-s10: #28180a; --md-ref-s20: #3e2d1f; --md-ref-s30: #564334; --md-ref-s40: #6e5b4b; --md-ref-s80: #d9c2b1; --md-ref-s90: #f5decd;
+  --md-ref-t10: #350c1f; --md-ref-t20: #4e2234; --md-ref-t30: #67384b; --md-ref-t40: #815063; --md-ref-t80: #efb7cc; --md-ref-t90: #ffd8e6;
+  --md-ref-n4: #110d0a; --md-ref-n6: #17130f; --md-ref-n10: #1f1b17; --md-ref-n12: #231f1b; --md-ref-n17: #2e2925; --md-ref-n20: #34302b; --md-ref-n22: #393430;
+  --md-ref-n90: #e7e1dc; --md-ref-n92: #ede7e2; --md-ref-n94: #f3ede7; --md-ref-n95: #f6f0ea; --md-ref-n96: #f9f3ed; --md-ref-n98: #fef8f3;
+  --md-ref-nv30: #4e453f; --md-ref-nv50: #7f756e; --md-ref-nv60: #998f87; --md-ref-nv80: #cfc5bd; --md-ref-nv90: #ebe1d8;
+}
+:root[data-palette="teal"] {   /* the first TeachMe scheme, seed #006A6A */
+  --md-ref-p10: #002020; --md-ref-p20: #003737; --md-ref-p30: #004f4f; --md-ref-p40: #006a6a; --md-ref-p80: #80d5d4; --md-ref-p90: #9cf1f0;
+  --md-ref-s10: #051f1f; --md-ref-s20: #1b3534; --md-ref-s30: #324b4b; --md-ref-s40: #4a6363; --md-ref-s80: #b0cccb; --md-ref-s90: #cce8e7;
+  --md-ref-t10: #041c35; --md-ref-t20: #1c314b; --md-ref-t30: #334863; --md-ref-t40: #4b607c; --md-ref-t80: #b3c8e8; --md-ref-t90: #d3e4ff;
+  --md-ref-n4: #090f0f; --md-ref-n6: #0e1514; --md-ref-n10: #161d1d; --md-ref-n12: #1a2121; --md-ref-n17: #252b2b; --md-ref-n20: #2b3231; --md-ref-n22: #303636;
+  --md-ref-n90: #dde4e3; --md-ref-n92: #e3e9e9; --md-ref-n94: #e9efee; --md-ref-n95: #ecf2f1; --md-ref-n96: #eff5f4; --md-ref-n98: #f4fbfa;
+  --md-ref-nv30: #3f4948; --md-ref-nv50: #6f7979; --md-ref-nv60: #889392; --md-ref-nv80: #bec9c8; --md-ref-nv90: #dae5e4;
+}
+:root[data-palette="berry"] {   /* raspberry, mauve, caramel */
+  --md-ref-p10: #3c0029; --md-ref-p20: #5e0844; --md-ref-p30: #79265b; --md-ref-p40: #954074; --md-ref-p80: #ffaedb; --md-ref-p90: #ffd8ec;
+  --md-ref-s10: #281620; --md-ref-s20: #3f2a36; --md-ref-s30: #56414c; --md-ref-s40: #6f5864; --md-ref-s80: #dabfcd; --md-ref-s90: #f6dbe9;
+  --md-ref-t10: #2e1500; --md-ref-t20: #47290e; --md-ref-t30: #604025; --md-ref-t40: #79573c; --md-ref-t80: #e6bfa1; --md-ref-t90: #ffdcc1;
+  --md-ref-n4: #110d0f; --md-ref-n6: #161214; --md-ref-n10: #1f1a1d; --md-ref-n12: #231e21; --md-ref-n17: #2d292b; --md-ref-n20: #342f32; --md-ref-n22: #383336;
+  --md-ref-n90: #e7e1e4; --md-ref-n92: #ede6ea; --md-ref-n94: #f2ecef; --md-ref-n95: #f5eff2; --md-ref-n96: #f8f2f5; --md-ref-n98: #fef8fb;
+  --md-ref-nv30: #4d4449; --md-ref-nv50: #7e7479; --md-ref-nv60: #988e93; --md-ref-nv80: #cec4c9; --md-ref-nv90: #eae0e5;
+}
+:root[data-palette="sky"] {   /* clear blue, slate, lavender */
+  --md-ref-p10: #001b3d; --md-ref-p20: #003063; --md-ref-p30: #0d4686; --md-ref-p40: #295fa1; --md-ref-p80: #a0c9ff; --md-ref-p90: #d0e4ff;
+  --md-ref-s10: #121c29; --md-ref-s20: #26313f; --md-ref-s30: #3c4857; --md-ref-s40: #535f6f; --md-ref-s80: #bac8da; --md-ref-s90: #d5e4f7;
+  --md-ref-t10: #261432; --md-ref-t20: #3b2949; --md-ref-t30: #523f61; --md-ref-t40: #6b577a; --md-ref-t80: #d4bee6; --md-ref-t90: #efdbff;
+  --md-ref-n4: #0c0e12; --md-ref-n6: #111417; --md-ref-n10: #191c1f; --md-ref-n12: #1d2023; --md-ref-n17: #272a2e; --md-ref-n20: #2e3134; --md-ref-n22: #323539;
+  --md-ref-n90: #dfe3e8; --md-ref-n92: #e5e8ee; --md-ref-n94: #eaeef3; --md-ref-n95: #edf1f6; --md-ref-n96: #f0f4f9; --md-ref-n98: #f6faff;
+  --md-ref-nv30: #42474e; --md-ref-nv50: #72787f; --md-ref-nv60: #8b9199; --md-ref-nv80: #c1c7cf; --md-ref-nv90: #dde3eb;
+}
+/* the swatches of the palette picker show every palette at once: primary 40 and 80 */
+:root {
+  --md-swatch-autumn-1: #984800; --md-swatch-autumn-2: #ffb68a;
+  --md-swatch-teal-1: #006a6a;   --md-swatch-teal-2: #80d5d4;
+  --md-swatch-berry-1: #954074;  --md-swatch-berry-2: #ffaedb;
+  --md-swatch-sky-1: #295fa1;    --md-swatch-sky-2: #a0c9ff;
+}
 
 :root {
   color-scheme: light dark;
 
   /* --- colour roles, light ------------------------------------------------------------- */
-  --md-primary: #006a6a;            --md-on-primary: #ffffff;
-  --md-primary-container: #9cf1f0;  --md-on-primary-container: #002020;
-  --md-secondary: #4a6363;          --md-on-secondary: #ffffff;
-  --md-secondary-container: #cce8e7; --md-on-secondary-container: #051f1f;
-  --md-tertiary: #4b607c;           --md-on-tertiary: #ffffff;
-  --md-tertiary-container: #d3e4ff; --md-on-tertiary-container: #041c35;
-  --md-error: #ba1a1a;              --md-on-error: #ffffff;
-  --md-error-container: #ffdad6;    --md-on-error-container: #410002;
-  --md-success: #386a20;            --md-on-success: #ffffff;
-  --md-success-container: #b8f397;  --md-on-success-container: #042100;
-  --md-surface: #f4fbfa;            --md-on-surface: #161d1d;
-  --md-surface-variant: #dae5e4;    --md-on-surface-variant: #3f4948;
+  --md-primary: var(--md-ref-p40);              --md-on-primary: #ffffff;
+  --md-primary-container: var(--md-ref-p90);    --md-on-primary-container: var(--md-ref-p10);
+  --md-secondary: var(--md-ref-s40);            --md-on-secondary: #ffffff;
+  --md-secondary-container: var(--md-ref-s90);  --md-on-secondary-container: var(--md-ref-s10);
+  --md-tertiary: var(--md-ref-t40);             --md-on-tertiary: #ffffff;
+  --md-tertiary-container: var(--md-ref-t90);   --md-on-tertiary-container: var(--md-ref-t10);
+  --md-error: #ba1a1a;                          --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;                --md-on-error-container: #410002;
+  --md-success: #386a20;                        --md-on-success: #ffffff;
+  --md-success-container: #b8f397;              --md-on-success-container: #042100;
+  --md-surface: var(--md-ref-n98);              --md-on-surface: var(--md-ref-n10);
+  --md-surface-variant: var(--md-ref-nv90);     --md-on-surface-variant: var(--md-ref-nv30);
   --md-surface-container-lowest: #ffffff;
-  --md-surface-container-low: #eff5f4;
-  --md-surface-container: #e9efee;
-  --md-surface-container-high: #e3e9e9;
-  --md-surface-container-highest: #dde4e3;
-  --md-outline: #6f7979;            --md-outline-variant: #bec9c8;
-  --md-inverse-surface: #2b3231;    --md-inverse-on-surface: #ecf2f1;
-  --md-inverse-primary: #80d5d4;
-  --md-scrim: #000000;              --md-shadow: #000000;
+  --md-surface-container-low: var(--md-ref-n96);
+  --md-surface-container: var(--md-ref-n94);
+  --md-surface-container-high: var(--md-ref-n92);
+  --md-surface-container-highest: var(--md-ref-n90);
+  --md-outline: var(--md-ref-nv50);             --md-outline-variant: var(--md-ref-nv80);
+  --md-inverse-surface: var(--md-ref-n20);      --md-inverse-on-surface: var(--md-ref-n95);
+  --md-inverse-primary: var(--md-ref-p80);
+  --md-scrim: #000000;                          --md-shadow: #000000;
 
   /* --- type scale (M3) ------------------------------------------------------------------ */
   --md-font-brand: "Sofia Sans", "Roboto", system-ui, sans-serif;
@@ -62,41 +106,32 @@
   --md-dur-short: 150ms; --md-dur-medium: 300ms; --md-dur-long: 450ms;
 }
 
+/* --- colour roles, dark: the system's choice unless data-theme says otherwise (the same mapping twice) ------- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --md-primary: #80d5d4;            --md-on-primary: #003737;
-    --md-primary-container: #004f4f;  --md-on-primary-container: #9cf1f0;
-    --md-secondary: #b0cccb;          --md-on-secondary: #1b3534;
-    --md-secondary-container: #324b4b; --md-on-secondary-container: #cce8e7;
-    --md-tertiary: #b3c8e8;           --md-on-tertiary: #1c314b;
-    --md-tertiary-container: #334863; --md-on-tertiary-container: #d3e4ff;
-    --md-error: #ffb4ab;              --md-on-error: #690005;
-    --md-error-container: #93000a;    --md-on-error-container: #ffdad6;
-    --md-success: #9dd67d;            --md-on-success: #0b3900;
-    --md-success-container: #205107;  --md-on-success-container: #b8f397;
-    --md-surface: #0e1514;            --md-on-surface: #dde4e3;
-    --md-surface-variant: #3f4948;    --md-on-surface-variant: #bec9c8;
-    --md-surface-container-lowest: #090f0f;
-    --md-surface-container-low: #161d1d;
-    --md-surface-container: #1a2121;
-    --md-surface-container-high: #252b2b;
-    --md-surface-container-highest: #303636;
-    --md-outline: #889392;            --md-outline-variant: #3f4948;
-    --md-inverse-surface: #dde4e3;    --md-inverse-on-surface: #2b3231;
-    --md-inverse-primary: #006a6a;
+    --md-primary: var(--md-ref-p80); --md-on-primary: var(--md-ref-p20); --md-primary-container: var(--md-ref-p30); --md-on-primary-container: var(--md-ref-p90);
+    --md-secondary: var(--md-ref-s80); --md-on-secondary: var(--md-ref-s20); --md-secondary-container: var(--md-ref-s30); --md-on-secondary-container: var(--md-ref-s90);
+    --md-tertiary: var(--md-ref-t80); --md-on-tertiary: var(--md-ref-t20); --md-tertiary-container: var(--md-ref-t30); --md-on-tertiary-container: var(--md-ref-t90);
+    --md-error: #ffb4ab; --md-on-error: #690005; --md-error-container: #93000a; --md-on-error-container: #ffdad6;
+    --md-success: #9dd67d; --md-on-success: #0b3900; --md-success-container: #205107; --md-on-success-container: #b8f397;
+    --md-surface: var(--md-ref-n6); --md-on-surface: var(--md-ref-n90); --md-surface-variant: var(--md-ref-nv30); --md-on-surface-variant: var(--md-ref-nv80);
+    --md-surface-container-lowest: var(--md-ref-n4); --md-surface-container-low: var(--md-ref-n10); --md-surface-container: var(--md-ref-n12);
+    --md-surface-container-high: var(--md-ref-n17); --md-surface-container-highest: var(--md-ref-n22);
+    --md-outline: var(--md-ref-nv60); --md-outline-variant: var(--md-ref-nv30);
+    --md-inverse-surface: var(--md-ref-n90); --md-inverse-on-surface: var(--md-ref-n20); --md-inverse-primary: var(--md-ref-p40);
   }
 }
 :root[data-theme="dark"] {
-  --md-primary: #80d5d4; --md-on-primary: #003737; --md-primary-container: #004f4f; --md-on-primary-container: #9cf1f0;
-  --md-secondary: #b0cccb; --md-on-secondary: #1b3534; --md-secondary-container: #324b4b; --md-on-secondary-container: #cce8e7;
-  --md-tertiary: #b3c8e8; --md-on-tertiary: #1c314b; --md-tertiary-container: #334863; --md-on-tertiary-container: #d3e4ff;
+  --md-primary: var(--md-ref-p80); --md-on-primary: var(--md-ref-p20); --md-primary-container: var(--md-ref-p30); --md-on-primary-container: var(--md-ref-p90);
+  --md-secondary: var(--md-ref-s80); --md-on-secondary: var(--md-ref-s20); --md-secondary-container: var(--md-ref-s30); --md-on-secondary-container: var(--md-ref-s90);
+  --md-tertiary: var(--md-ref-t80); --md-on-tertiary: var(--md-ref-t20); --md-tertiary-container: var(--md-ref-t30); --md-on-tertiary-container: var(--md-ref-t90);
   --md-error: #ffb4ab; --md-on-error: #690005; --md-error-container: #93000a; --md-on-error-container: #ffdad6;
   --md-success: #9dd67d; --md-on-success: #0b3900; --md-success-container: #205107; --md-on-success-container: #b8f397;
-  --md-surface: #0e1514; --md-on-surface: #dde4e3; --md-surface-variant: #3f4948; --md-on-surface-variant: #bec9c8;
-  --md-surface-container-lowest: #090f0f; --md-surface-container-low: #161d1d; --md-surface-container: #1a2121;
-  --md-surface-container-high: #252b2b; --md-surface-container-highest: #303636;
-  --md-outline: #889392; --md-outline-variant: #3f4948;
-  --md-inverse-surface: #dde4e3; --md-inverse-on-surface: #2b3231; --md-inverse-primary: #006a6a;
+  --md-surface: var(--md-ref-n6); --md-on-surface: var(--md-ref-n90); --md-surface-variant: var(--md-ref-nv30); --md-on-surface-variant: var(--md-ref-nv80);
+  --md-surface-container-lowest: var(--md-ref-n4); --md-surface-container-low: var(--md-ref-n10); --md-surface-container: var(--md-ref-n12);
+  --md-surface-container-high: var(--md-ref-n17); --md-surface-container-highest: var(--md-ref-n22);
+  --md-outline: var(--md-ref-nv60); --md-outline-variant: var(--md-ref-nv30);
+  --md-inverse-surface: var(--md-ref-n90); --md-inverse-on-surface: var(--md-ref-n20); --md-inverse-primary: var(--md-ref-p40);
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
