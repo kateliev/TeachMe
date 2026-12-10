@@ -1,0 +1,19 @@
+# Official programmes: the PDFs stay local, their text dumps (*.txt) are committed
+*.pdf
+
+# Python / Node / tools
+__pycache__/
+.pytest_cache/
+node_modules/
+test-results/
+playwright-report/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local agent files
+.claude/settings.local.json
+.claude/memory/

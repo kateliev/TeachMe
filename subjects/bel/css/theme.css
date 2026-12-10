@@ -1,0 +1,5 @@
+/* TeachMe — Български език · subject theme.
+   A subject re-colours itself here by overriding the M3 colour roles from shared/css/m3.css
+   (for example --md-primary, --md-primary-container …), never by editing the shared files.
+   Български език keeps the default teal scheme, so nothing is overridden yet. */
+:root { }

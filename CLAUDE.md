@@ -1,0 +1,33 @@
+# TeachMe — notes for Claude and other agents
+
+Exercises for school children on the official МОН curricula. First subject: Български език, grades I–III
+(`subjects/bel/`, plan in `subjects/bel/PLAN.md`). More grades and subjects (Математика …) will follow:
+keep everything that is not about one subject in `shared/`.
+
+## Conventions
+
+- Static site, **no build step, no bundler**. Plain ES modules. Data pipeline and validation in Python.
+- Test through a server (`python shared/tools/serve.py`, no-cache headers), never `file://`.
+- **Shared vs subject.** `shared/` holds the engine, the app shell, the renderers, the CSS and the tools
+  that work for any subject. A subject folder holds only its own curriculum, data, games, texts and theme.
+  A subject never edits `shared/` to change its own look: it overrides M3 colour roles in its `css/theme.css`.
+- **Styling:** Material Design 3. Raw colours only in `shared/css/m3.css`; everything else uses the
+  `--md-*` roles. All CSS in external files.
+- **All visible text in JSON:** `shared/i18n/<lang>/app.json` and `subjects/<id>/i18n/<lang>/ui.json`
+  (each with a `_license` key). Item texts are made by the generators.
+- **Curriculum:** every skill has the exact quote and page from the official programme; the checker
+  must pass (`python shared/tools/curriculum.py subjects/<id>`).
+- **Data is drafted by the agent and verified by the owner.** Never set `verified: true` yourself. List
+  doubts in the subject's `REVIEW.md` files. Only verified data goes into a release build.
+- **The term rule:** an item may only use terms of skills the child has unlocked; the generator tests check it.
+- Every first-party JS file starts with a `/*! TeachMe — … · PolyForm Noncommercial 1.0.0 */` header.
+- Licence: code PolyForm Noncommercial 1.0.0, content CC BY-NC-SA 4.0, plus the teaching permission in LICENSE.
+- Commit or push only when the owner asks.
+
+## Tests
+
+```
+python subjects/bel/tools/build.py --draft
+python -m pytest subjects/bel/tests
+node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs
+```

@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "teachme", "runtimeExecutable": "python", "runtimeArgs": ["shared/tools/serve.py", "8150"], "port": 8150 }
+  ]
+}

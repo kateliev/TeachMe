@@ -1,0 +1,10 @@
+{
+  "_license": "TeachMe texts. CC BY-NC-SA 4.0 (see LICENSE-CONTENT).",
+  "_about": "The subjects shown on the start page. Add a subject here when its folder in subjects/ is ready.",
+  "subjects": [
+    { "id": "bel", "path": "subjects/bel/", "icon": "menu_book", "ready": true, "grades": [1, 2, 3],
+      "title": { "bg": "Български език" }, "text": { "bg": "Звукове и букви, срички, правопис, части на речта, изречения." } },
+    { "id": "math", "path": "subjects/math/", "icon": "calculate", "ready": false, "grades": [1, 2, 3, 4],
+      "title": { "bg": "Математика" }, "text": { "bg": "Числа, смятане, задачи, геометрия." } }
+  ]
+}
