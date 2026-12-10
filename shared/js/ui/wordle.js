@@ -13,10 +13,12 @@ export function scoreGuess(guess, word) {
 /**
  * Draw the puzzle into `root`.
  * opts: {word, valid: Set of allowed guesses, rows: keyboard rows (strings), guesses: saved guesses (mutated),
- *        tries = 6, lang, t, onChange(guesses), onEnd(won)}
+ *        tries = 6, lang, t, onChange(guesses), onEnd(won), help}
+ * help (optional): {rules: [text], example: {guess, word}, legend: {hit, near, miss}}: a "how to play" panel
+ * with the example guess coloured as if the hidden word were example.word. Open until the first guess.
  * Returns a cleanup function (removes the keyboard listener).
  */
-export function wordle(root, { word, valid, rows, guesses, tries = 6, lang, t, onChange, onEnd }) {
+export function wordle(root, { word, valid, rows, guesses, tries = 6, lang, t, onChange, onEnd, help }) {
   const n = word.length;
   let typing = '';
   const grid = h('div', { class: 'wordle', lang });
@@ -59,8 +61,27 @@ export function wordle(root, { word, valid, rows, guesses, tries = 6, lang, t, o
     else if (letters.has(e.key.toLowerCase())) press(e.key.toLowerCase());
   };
   document.addEventListener('keydown', onKey);
+  if (help) root.append(helpPanel(help, guesses.length === 0, lang, t));
   root.append(grid, kb);
   draw();
   if (over()) onEnd?.(guesses.includes(word));
   return () => document.removeEventListener('keydown', onKey);
+}
+
+/** The help texts of a subject's puzzle from its keys <p>.rule1–3, <p>.example.guess/word, <p>.hit/near/miss. */
+export const helpTexts = (t, p) => ({
+  rules: [1, 2, 3].map((i) => t(`${p}.rule${i}`)),
+  example: { guess: t(`${p}.example.guess`), word: t(`${p}.example.word`) },
+  legend: { hit: t(`${p}.hit`), near: t(`${p}.near`), miss: t(`${p}.miss`) },
+});
+
+/** The "how to play" panel: the rules, one coloured example row and what each colour means. */
+function helpPanel({ rules = [], example, legend }, open, lang, t) {
+  const tile = (c, cls) => h('span', { class: `tile-l full ${cls}` }, c);
+  const sc = example ? scoreGuess(example.guess, example.word) : [];
+  return h('details', { class: 'wordle-help md-card outlined', open, lang },
+    h('summary', { class: 'md-title-small' }, icon('help'), ' ', t('word.how')),
+    rules.map((r) => h('p', {}, r)),
+    example ? h('div', { class: 'wordle small', 'aria-hidden': 'true' }, h('div', { class: 'wrow' }, [...example.guess].map((c, i) => tile(c, sc[i])))) : null,
+    legend ? h('ul', { class: 'legend' }, ['hit', 'near', 'miss'].map((k) => h('li', {}, h('span', { class: `swatch ${k}` }), legend[k]))) : null);
 }

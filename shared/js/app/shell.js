@@ -197,7 +197,7 @@ function viewPlay(kind = 'normal', preset = null) {
   const results = [];
   const retried = new Set();
   const scored = kind === 'normal' || kind === 'weekly';
-  let shown = 0;
+  let shown = 0, skipped = 0, current = null;
 
   clear(root);
   root.className = 'app';
@@ -206,7 +206,11 @@ function viewPlay(kind = 'normal', preset = null) {
   const card = h('div', { class: 'item' });
   main.append(h('header', { class: 'md-top-bar' },
     h('button', { class: 'md-icon-btn md-state', 'aria-label': t('player.quit'), onclick: () => { if (!results.length || confirm(t('player.quit.confirm'))) go('home'); } }, icon('close')),
-    h('div', { class: 'md-linear-progress', role: 'progressbar' }, bar)), card);
+    h('div', { class: 'md-linear-progress', role: 'progressbar' }, bar),
+    h('button', { class: 'md-btn text skip', onclick: () => skip() }, icon('skip_next'), t('player.skip'))), card);
+  const skipBtn = main.querySelector('.skip');
+  // a skipped item is not scored, does not come back in this lesson, and shows no answer
+  const skip = () => { if (!current) return; current = null; skipped++; next(); };
   const sheet = h('section', { class: 'md-sheet', role: 'status', 'aria-live': 'polite' });
   root.append(main, sheet);
 
@@ -214,9 +218,13 @@ function viewPlay(kind = 'normal', preset = null) {
     sheet.classList.remove('open');
     if (!queue.length) return finish();
     const item = queue.shift();
+    current = item;
+    skipBtn.disabled = false;
     shown++;
     bar.style.width = `${Math.min(100, (shown / (total + retried.size)) * 100)}%`;
     renderItem(item, card, (r) => {
+      current = null;
+      skipBtn.disabled = true;
       if (!item.retry && !item.boss) results.push({ skill: item.skill, game: item.game, key: item.key, correct: r.correct, fact: item.fact });
       if (!r.correct && !item.retry && !item.boss && scored) {
         // the wrong item comes back once, before the boss item
@@ -230,18 +238,21 @@ function viewPlay(kind = 'normal', preset = null) {
   };
 
   function finish() {
+    skipBtn.hidden = true;
     let changes = {};
     if (scored) changes = recordSession(st.progress, results, now(), kind);
     if (kind === 'weekly') (st.weekly ||= []).push({ at: now(), n: results.length, right: results.filter((r) => r.correct).length });
     if (!scored) (st.daily[today()] ||= {})[kind] = true;
     save();
     const right = results.filter((r) => r.correct).length;
-    const stars = results.length ? Math.max(1, Math.round((right / results.length) * 3)) : 3;
+    const asked = results.length + skipped;   // skipping does not raise the stars
+    const stars = asked ? Math.max(1, Math.round((right / asked) * 3)) : 3;
     const ups = Object.entries(changes).filter(([, c]) => c.after > c.before);
     clear(card);
     put(card, h('h2', { class: 'md-headline-medium center' }, t('summary.title')),
       h('div', { class: 'stars', 'aria-label': `${stars}/3` }, '★'.repeat(stars) + '☆'.repeat(3 - stars)),
       results.length ? h('p', { class: 'md-title-medium center' }, t('summary.right', { r: right, n: results.length })) : null,
+      skipped ? h('p', { class: 'md-body-large center muted' }, t('summary.skipped', { n: skipped })) : null,
       ups.length ? h('div', { class: 'md-card outlined' }, h('p', { class: 'md-title-small' }, t('summary.up')),
         h('ul', { class: 'md-list' }, ups.map(([id, c]) => h('li', { class: 'md-list-item' }, h('span', { class: 'text' }, titleOf(SK.byId.get(id))), dots(c.after))))) : null,
       h('div', { class: 'check-row', style: { justifyContent: 'center' } }, h('button', { class: 'md-btn filled large', onclick: () => go('home') }, icon('home'), t('summary.home'))));

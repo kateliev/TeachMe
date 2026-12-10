@@ -17,6 +17,14 @@ release build (`python subjects/math/tools/build.py`); the app shows a "Черн
    two units (седмица = 7 дни, денонощие = 24 ч).
 6. **money.yaml**: euro coins and notes; the pictures are simple generic drawings made in code.
 7. **mistakes.yaml**: the 14 hint texts.
+8. **Числата до 100 и до 1000 без Строител** (`js/games/calc.js`, `js/games/numbers.js`). In grade III the builder now
+   asks only "Колко … има в числото?"; it no longer shows whole numbers to count. These are new in its place:
+   - Вярно или не: "След 399 идва 400.", "Преди 400 е 399.", "457 е между 400 и 500." (wrong forms: 300, 390, 401);
+     "457 < 475" with the same digits in another order (g2 to_100/compare_100, g3 to_1000/compare_1000).
+   - Сортировач: "по-малки от 500" / "по-големи от 500" (g2 compare_100, g3 to_1000/compare_1000).
+   Are the wordings right, and are these the slips children really make?
+9. **Думичка and Сметка-Думичка, "Как се играе"**: the rules, the examples (лодка/кукла, 5+3=8 / 3+2=5) and the
+   colour legend (`i18n/bg/ui.json` of each subject).
 
 ## Skills with fewer than 40 different items
 

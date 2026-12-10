@@ -266,13 +266,16 @@ function buildDigits(ctx) {
     explain: `${n} се пише с ${n < 10 ? 'една цифра' : 'две цифри'}.` });
 }
 
+// Grade III builds no whole numbers to count: up to 27 pieces, or 54 for two, is too much counting.
+// There the builder only asks for one place (buildPlace); the other number games take its place.
 export const build = {
   id: 'build', title: 'Строител', icon: 'view_in_ar',
   modes: {
-    ...forSkills(COUNT, buildRead),
-    ...forSkills(PLACE, (ctx) => (ctx.rng.chance(0.5) ? buildRead(ctx) : buildPlace(ctx))),
+    ...forSkills(COUNT.filter((id) => id !== 'g3.num.to_1000'), buildRead),
+    ...forSkills(['g1.num.tens_units', 'g2.num.place_value'], (ctx) => (ctx.rng.chance(0.5) ? buildRead(ctx) : buildPlace(ctx))),
+    'g3.num.place_value': buildPlace,
     ...forSkills(['g1.num.compare_5', 'g1.num.compare_10'], buildCompare),
-    ...forSkills(['g1.num.compare_20', 'g2.num.compare_100', 'g3.num.compare_1000'], (ctx) => {
+    ...forSkills(['g1.num.compare_20', 'g2.num.compare_100'], (ctx) => {
       const a = pickNumber(ctx, 11), b = pickNumber(ctx, 11), r = mark(a, b);
       return choice(ctx.rng, r, ['<', '>', '='].filter((m) => m !== r), { question: 'Сравни построените числа: лявото и дясното.', optionStyle: 'mark', key: `blk:${a}:${b}`,
         figure: `<div class="pair">${blocks(a)}${blocks(b)}</div>`, explain: `Вляво ${num(a)}, вдясно ${num(b)}: ${num(a)} ${r} ${num(b)}.` });
@@ -404,9 +407,22 @@ function ticksOf(pts) {
   return s.map((x, i) => (s.some((y, j) => j !== i && eq(x, y)) ? 1 : 0));
 }
 
+/** Numbers smaller and larger than a round ten or hundred. */
+function sortAround(ctx) {
+  const max = P(ctx).max, rng = ctx.rng, s = max >= 1000 ? 100 : 10;
+  const r = s * (2 + rng.int(max / s - 3));
+  const xs = distinctNums(rng, 6, Math.max(r - 2 * s, 0), Math.min(r + 2 * s, max - 1));
+  if (!xs || xs.includes(r)) return null;
+  const cards = xs.map((x) => ({ text: num(x), bin: x < r ? 0 : 1 }));
+  if (!cards.some((c) => c.bin === 0) || !cards.some((c) => c.bin === 1)) return null;
+  return { kind: 'sort', question: 'Подреди числата в кутиите.', bins: [`по-малки от ${num(r)}`, `по-големи от ${num(r)}`], cards,
+    key: `sort:${r}:${xs.join(',')}` };
+}
+
 export const sorter = {
   id: 'sorter', title: 'Сортировач', icon: 'category',
   modes: {
+    ...forSkills(['g2.num.compare_100', 'g3.num.to_1000', 'g3.num.compare_1000'], sortAround),
     'g1.num.one_two_digit': (ctx) => sortNumbers(ctx, ['едноцифрени', 'двуцифрени'], (x) => (x < 10 ? 0 : 1), 6, 0, 20),
     'g2.num.even_odd': (ctx) => sortNumbers(ctx, ['четни', 'нечетни'], (x) => x % 2, 6, 1, 100),
     'g1.geo.shapes': (ctx) => sortFigures(ctx, ['триъгълник', 'квадрат', 'кръг'], [[(r) => shape('triangle', r), 0], [(r) => shape('square', r), 1], [(r) => shape('circle', r), 2]]),

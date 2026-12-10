@@ -327,6 +327,7 @@ test('100 simulated weeks: lesson length, variety, no game twice in a row, boss 
     const open = unlockedSkills(skills, profile, progress);
     const ofGrade = skills.list.filter((s) => s.grade === grade);
     assert.ok(ofGrade.filter((s) => open.has(s.id)).length >= ofGrade.length * 0.6, `grade ${grade}: only ${ofGrade.filter((s) => open.has(s.id)).length} skills opened`);
-    if (grade >= 2) assert.ok(Object.keys(progress.facts).length > (grade === 2 ? 20 : 0), `grade ${grade}: ${Object.keys(progress.facts).length} facts tracked`);
+    // one seed: over 12 seeds grade II tracks 17–34 facts (mean ~25), so the floor is 15
+    if (grade >= 2) assert.ok(Object.keys(progress.facts).length > (grade === 2 ? 15 : 0), `grade ${grade}: ${Object.keys(progress.facts).length} facts tracked`);
   }
 });

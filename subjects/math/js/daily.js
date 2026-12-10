@@ -1,6 +1,6 @@
 /*! TeachMe — Математика · daily extras: Сметка-Думичка and Числото на деня · PolyForm Noncommercial 1.0.0 */
 import { makeRng, daySeed } from '../../../shared/js/core/rng.js';
-import { wordle } from '../../../shared/js/ui/wordle.js';
+import { wordle, helpTexts } from '../../../shared/js/ui/wordle.js';
 import { evaluate } from './arith.js';
 
 const OPS_OF = { '+': '+', '-': '-', '·': '*', ':': '/' };
@@ -71,6 +71,7 @@ export const nerdle = {
       word, valid: { has: (g) => isEquation(g, ops) }, rows: ['1234567890', `${ops.join('')}=`], guesses: (A.daily.nerdleGuesses ||= []), lang: 'bg',
       t: (k, v) => (k === 'word.notword' ? t('nerdle.bad') : t(k, v)),
       onChange: () => A.save(),
+      help: helpTexts(t, 'nerdle'),
       onEnd: (won) => { A.daily.nerdle = won ? 'won' : 'lost'; A.save(); msg.textContent = won ? t('nerdle.won') : t('nerdle.lost', { w: word }); },
     });
   },

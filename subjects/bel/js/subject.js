@@ -1,7 +1,7 @@
 /*! TeachMe — Български език · the subject module for the shared app shell · PolyForm Noncommercial 1.0.0 */
 // See shared/js/app/shell.js for what a subject module provides.
 import { makeSkills } from '../../../shared/js/core/skills.js';
-import { wordle } from '../../../shared/js/ui/wordle.js';
+import { wordle, helpTexts } from '../../../shared/js/ui/wordle.js';
 import { makeLex } from './data.js';
 import { registry } from './games/index.js';
 import { BASE_TERMS } from './terms.js';
@@ -26,6 +26,7 @@ const word = {
     wordle(box, {
       word: W.word, valid: W.valid, rows: KEYBOARD_BG, guesses: (A.daily.guesses ||= []), lang: 'bg', t,
       onChange: () => A.save(),
+      help: helpTexts(t, 'word'),
       onEnd: (won) => {
         A.daily.word = won ? 'won' : 'lost';
         A.save();

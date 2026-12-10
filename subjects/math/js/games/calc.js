@@ -351,6 +351,35 @@ function tfCalc(ctx) {
   return tf(ctx, `${fmt(e)} = ${num(shown)}`, ok, { explain: `${fmt(e)} = ${num(v)}` });
 }
 
+/** "След 399 идва 400.", "Преди 400 е 399.", "457 е между 400 и 500.": the numbers around a round ten or hundred. */
+function tfNeighbours(ctx) {
+  const max = P(ctx).max, rng = ctx.rng, s = max >= 1000 ? 100 : 10;
+  const r = s * (2 + rng.int(max / s - 2)), ok = rng.chance(0.5);
+  const kind = rng.int(3);
+  if (kind === 0) {
+    const shown = ok ? r : rng.pick([r - s, r + 1]);
+    return tf(ctx, `След ${num(r - 1)} идва ${num(shown)}.`, ok, { explain: `${num(r - 1)} + 1 = ${num(r)}` });
+  }
+  if (kind === 1) {
+    const shown = ok ? r - 1 : rng.pick([r - 10, r + 1]);
+    return tf(ctx, `Преди ${num(r)} е ${num(shown)}.`, ok, { explain: `${num(r)} − 1 = ${num(r - 1)}` });
+  }
+  const n = r + 1 + rng.int(s - 1), lo = ok ? r : r - s;
+  return tf(ctx, `${num(n)} е между ${num(lo)} и ${num(lo + s)}.`, ok, { explain: `${num(r)} < ${num(n)} < ${num(r + s)}` });
+}
+
+/** "457 < 475": two numbers with the same digits in another order, where children slip. */
+function tfCompareDigits(ctx) {
+  const rng = ctx.rng, three = P(ctx).max >= 1000;
+  const d = rng.sample([1, 2, 3, 4, 5, 6, 7, 8, 9], 3);
+  if (!three) d[2] = 0;
+  const [x, y, z] = d;
+  const a = three ? 100 * x + 10 * y + z : 10 * x + y;
+  const b = three ? (rng.chance(0.5) ? 100 * x + 10 * z + y : 100 * y + 10 * x + z) : 10 * y + x;
+  const rel = rng.pick(['<', '>']), ok = rel === '<' ? a < b : a > b;
+  return tf(ctx, `${num(a)} ${rel} ${num(b)}`, ok, { explain: `${num(a)} ${a < b ? '<' : '>'} ${num(b)}` });
+}
+
 function tfUnits(ctx) {
   const q = quantity(ctx);
   if (!q) return null;
@@ -443,6 +472,8 @@ export const truefalse = {
     ]),
     ...forSkills(['g1.num.split_10', 'g1.num.addends', 'g1.num.subtraction_parts', 'g2.num.unknown_addend', 'g2.num.unknown_factor', 'g2.num.div_check',
       'g3.num.unknown_minuend', 'g3.num.unknown_dividend', 'g2.num.mul_meaning'], tfCalc),
+    ...forSkills(['g2.num.to_100', 'g3.num.to_1000'], tfNeighbours),
+    ...forSkills(['g2.num.compare_100', 'g3.num.compare_1000'], tfCompareDigits),
     'g1.num.compare_expr': tfCalc,
     'g2.num.compare_expr': tfCalc,
     'g1.num.one_two_digit': (ctx) => {
