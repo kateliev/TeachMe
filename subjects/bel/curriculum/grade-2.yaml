@@ -3,6 +3,7 @@
 grade: 2
 source: sources/up_ii_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_ii_bel.pdf
+required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
 skills:
   - id: g2.phon.stress_syllable

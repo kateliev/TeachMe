@@ -14,7 +14,7 @@ each time from data, so they cannot be learnt by heart.
 | Subject | Grades | State |
 |---|---|---|
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–III | playable; the word bank is a draft waiting for review |
-| [Математика](subjects/math/) | III | printable sheets (calculation, geometry); the curriculum and the app come next |
+| [Математика](subjects/math/) | I–III | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
 
 ## Printable sheets
 
@@ -70,7 +70,8 @@ subjects/<id>/                one folder per subject
   index.html, js/main.js      the subject's page
   js/subject.js               the subject module the shell needs (data, skills, games, extra games)
   js/games/                   the subject's game types
-  sheet.html, js/sheets/      the subject's printable sheets, if it has any (see subjects/math/)
+  sheets.html, sheet.html,    the subject's printable sheets, if it has any (see subjects/math/)
+  js/sheets/
   css/theme.css               the subject's colours (overrides the M3 colour roles only)
   curriculum/, data/, i18n/   curriculum per grade, built JSON, subject texts
   sources/                    the official programmes (PDFs are not committed, their text is)
@@ -83,7 +84,7 @@ subjects/<id>/                one folder per subject
    (see `subjects/bel/curriculum/` for the format). Check it with
    `python shared/tools/curriculum.py subjects/<id>`.
 2. Write the subject's data and its games. A game is `{id, title, icon, modes: {skillId: ctx => item}}`;
-   the item kinds (choice, steps, sort, tap, borders, cut, order, groups) are drawn by `shared/js/ui/items.js`.
+   the item kinds (choice, steps, number, sort, tap, borders, cut, order, groups, grid) are drawn by `shared/js/ui/items.js`.
 3. Write `js/subject.js` (see the comment at the top of `shared/js/app/shell.js`), a page and a theme.
 4. Add the subject to `subjects.json`.
 
@@ -93,7 +94,8 @@ Children's profiles are shared by all subjects; each subject keeps its own progr
 
 ```
 python subjects/bel/tools/build.py --draft      # check the data and write data/*.json (--draft: also unverified entries)
-python -m pytest subjects/bel/tests              # data tests
+python subjects/math/tools/build.py --draft
+python -m pytest subjects/bel/tests subjects/math/tests   # data tests
 node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs
 python subjects/bel/tools/review.py              # review page for the word bank
 ```

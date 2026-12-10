@@ -217,7 +217,7 @@ function viewPlay(kind = 'normal', preset = null) {
     shown++;
     bar.style.width = `${Math.min(100, (shown / (total + retried.size)) * 100)}%`;
     renderItem(item, card, (r) => {
-      if (!item.retry && !item.boss) results.push({ skill: item.skill, game: item.game, key: item.key, correct: r.correct });
+      if (!item.retry && !item.boss) results.push({ skill: item.skill, game: item.game, key: item.key, correct: r.correct, fact: item.fact });
       if (!r.correct && !item.retry && !item.boss && scored) {
         // the wrong item comes back once, before the boss item
         const again = { ...item, retry: true, gameTitle: `${item.gameTitle} · ${t('player.again')}` };
@@ -257,6 +257,7 @@ function feedback(sheet, r, item, onNext) {
   const btn = h('button', { class: 'md-btn filled large', onclick: onNext }, t('next'));
   put(sheet, h('h3', {}, icon(r.correct ? 'check_circle' : 'cancel', true), r.correct ? t('fb.right') : t('fb.wrong')),
     !r.correct && r.answer ? h('p', { class: 'answer', lang: S.lang }, `${t('fb.answer')} ${r.answer}`) : null,
+    !r.correct && r.hint ? h('p', { class: 'hint', lang: S.lang }, icon('lightbulb'), ' ', r.hint) : null,
     item.explain && (!r.correct || item.kind === 'steps') ? h('p', { lang: S.lang }, item.explain) : null, btn);
   requestAnimationFrame(() => { sheet.classList.add('open'); btn.focus({ preventScroll: true }); });
 }

@@ -1,0 +1,49 @@
+# Units of measurement. `base`: how many of the smallest unit of the same quantity (mm, g, s) make one.
+# Time units are irregular (60, 24, 7, 12, 100) and are never used in "operations with same units" (the programmes
+# exclude them): `same_unit_ops: false`. `sg` / `count`: the word after 1 and after other numbers, where the symbol
+# is not enough. Drafted by the agent; the owner verifies.
+verified: false
+units:
+  - {id: mm, name: милиметър, symbol: мм, quantity: length, base: 1, grade: 3}
+  - {id: cm, name: сантиметър, symbol: см, quantity: length, base: 10, grade: 1}
+  - {id: dm, name: дециметър, symbol: дм, quantity: length, base: 100, grade: 2}
+  - {id: m, name: метър, symbol: м, quantity: length, base: 1000, grade: 2}
+  - {id: km, name: километър, symbol: км, quantity: length, base: 1000000, grade: 3}
+  - {id: g, name: грам, symbol: г, quantity: mass, base: 1, grade: 3}
+  - {id: kg, name: килограм, symbol: кг, quantity: mass, base: 1000, grade: 1}
+  - {id: t, name: тон, symbol: т, quantity: mass, base: 1000000, grade: 3}
+  - {id: s, name: секунда, symbol: сек., sg: секунда, count: секунди, quantity: time, base: 1, grade: 3, same_unit_ops: false}
+  - {id: min, name: минута, symbol: мин, sg: минута, count: минути, quantity: time, base: 60, grade: 2, same_unit_ops: false}
+  - {id: h, name: час, symbol: ч, sg: час, count: часа, quantity: time, base: 3600, grade: 1, same_unit_ops: false}
+  - {id: day, name: денонощие, symbol: денонощие, sg: денонощие, count: денонощия, quantity: time, base: 86400, grade: 2, same_unit_ops: false}
+  - {id: dayw, name: ден, symbol: ден, sg: ден, count: дни, quantity: calendar, base: 1, grade: 2, same_unit_ops: false}
+  - {id: week, name: седмица, symbol: седмица, sg: седмица, count: седмици, quantity: calendar, base: 7, grade: 2, same_unit_ops: false}
+  - {id: month, name: месец, symbol: месец, sg: месец, count: месеца, quantity: year, base: 1, grade: 2, same_unit_ops: false}
+  - {id: year, name: година, symbol: г., sg: година, count: години, quantity: year, base: 12, grade: 2, same_unit_ops: false}
+  - {id: century, name: век, symbol: в., sg: век, count: века, quantity: year, base: 1200, grade: 3, same_unit_ops: false}
+
+# The conversions the programmes name (grade II: час и минута; денонощие и час; седмица и ден; месец и ден;
+# година и месец. Grade III: век; секунда и минута). Month and day: the number of days depends on the month.
+conversions:
+  - {big: h, small: min, factor: 60, grade: 2}
+  - {big: day, small: h, factor: 24, grade: 2}
+  - {big: week, small: dayw, factor: 7, grade: 2}
+  - {big: year, small: month, factor: 12, grade: 2}
+  - {big: century, small: year, factor: 100, grade: 3}
+  - {big: min, small: s, factor: 60, grade: 3}
+
+months:
+  - {name: януари, days: 31}
+  - {name: февруари, days: 28, note: "29 във високосна година"}
+  - {name: март, days: 31}
+  - {name: април, days: 30}
+  - {name: май, days: 31}
+  - {name: юни, days: 30}
+  - {name: юли, days: 31}
+  - {name: август, days: 31}
+  - {name: септември, days: 30}
+  - {name: октомври, days: 31}
+  - {name: ноември, days: 30}
+  - {name: декември, days: 31}
+
+weekdays: [понеделник, вторник, сряда, четвъртък, петък, събота, неделя]

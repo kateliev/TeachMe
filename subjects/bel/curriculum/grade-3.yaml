@@ -3,6 +3,7 @@
 grade: 3
 source: sources/up_iii_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_iii_bel.pdf
+required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
 skills:
   - id: g3.spell.unstressed_vowels

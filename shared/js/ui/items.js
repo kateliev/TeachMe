@@ -2,8 +2,11 @@
 import { h, icon, rich, clear } from './dom.js';
 
 /**
- * Draw an item into `root`. When the child commits an answer, call done({correct, answer})
- * exactly once; `answer` is a short text with the right answer for the feedback sheet.
+ * Draw an item into `root`. When the child commits an answer, call done({correct, answer, hint?})
+ * exactly once; `answer` is a short text with the right answer for the feedback sheet, `hint` a note on a known
+ * mistake (see the `number` kind).
+ * Any item (and any step of a `steps` item) may carry `figure`: SVG or HTML markup made by the subject's own code
+ * (never text from the data), drawn under the question. Choice options may carry `optionFigures` the same way.
  */
 export function renderItem(item, root, done, t) {
   clear(root);
@@ -23,14 +26,26 @@ function displayBox(text, opts = {}) {
   return h('div', { class: cls.join(' '), lang: 'bg' }, rich(text, opts));
 }
 
+/** A figure made by the subject's code (SVG or HTML markup), or null. */
+function figureBox(markup, cls = 'figure') {
+  if (!markup) return null;
+  const d = h('div', { class: cls, lang: 'bg' });
+  d.innerHTML = markup;
+  return d;
+}
+
 function choiceBlock(c, root, onPick, { highlight } = {}) {
   root.append(h('p', { class: 'prompt' }, c.question));
+  const f = figureBox(c.figure);
+  if (f) root.append(f);
   const d = displayBox(c.display, { highlight: highlight || c.highlight, style: c.displayStyle });
   if (d) root.append(d);
-  const wide = c.optionStyle === 'sentence' || c.options.some((o) => o.length > 22);
-  const box = h('div', { class: `options${wide ? ' wide' : ''}`, role: 'group' });
+  const figs = c.optionFigures;
+  const wide = !figs && (c.optionStyle === 'sentence' || c.options.some((o) => o.length > 22));
+  const box = h('div', { class: `options${wide ? ' wide' : ''}${figs ? ' figures' : ''}`, role: 'group' });
   const btns = c.options.map((o, i) => h('button', {
     class: `option md-state${c.optionStyle === 'emoji' ? ' emoji' : ''}${c.optionStyle === 'mark' ? ' mark' : ''}`, lang: 'bg',
+    'aria-label': figs ? o : null,
     onclick: () => {
       btns.forEach((b) => { b.disabled = true; });
       btns[c.answer].classList.add('right');
@@ -39,9 +54,62 @@ function choiceBlock(c, root, onPick, { highlight } = {}) {
       if (gap) { gap.textContent = c.options[c.answer] === '(нищо)' ? '·' : c.options[c.answer]; gap.classList.add('filled'); }
       onPick(i === c.answer, c.options[c.answer]);
     },
-  }, o));
+  }, figs ? figureBox(figs[i], 'option-figure') : o));
   box.append(...btns);
   root.append(box);
+}
+
+/**
+ * A number answer: an on-screen pad and the keyboard digits. c: {question, figure?, display? (with "_" for the
+ * answer), answer, unit?, hints?: {wrong value: text}}. onAnswer(correct, answerText, hint).
+ */
+function numberBlock(c, root, onAnswer, t) {
+  if (c.question) root.append(h('p', { class: 'prompt' }, c.question));
+  const f = figureBox(c.figure);
+  if (f) root.append(f);
+  const d = displayBox(c.display, {});
+  if (d) root.append(d);
+  const gap = d?.querySelector('.gap');
+  const want = String(c.answer);
+  const max = Math.max(want.length + 1, 3);
+  let val = '', over = false;
+  const shown = h('span', { class: 'num-value' });
+  const field = h('div', { class: 'num-field', role: 'status', 'aria-live': 'polite' }, shown, c.unit ? h('span', { class: 'num-unit' }, c.unit) : null);
+  const draw = () => {
+    shown.textContent = val || ' ';
+    field.classList.toggle('empty', !val);
+    if (gap) gap.textContent = val || ' ';
+    ok.disabled = !val || over;
+  };
+  const press = (k) => {
+    if (over) return;
+    if (k === 'del') val = val.slice(0, -1);
+    else if (k === 'ok') { if (val) finish(); return; }
+    else if (val.length < max) val = val === '0' ? k : val + k;
+    draw();
+  };
+  const finish = () => {
+    over = true;
+    const right = val === want;
+    field.classList.add(right ? 'right' : 'wrong');
+    pad.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    document.removeEventListener('keydown', onKey);
+    onAnswer(right, want + (c.unit ? ` ${c.unit}` : ''), right ? null : c.hints?.[val] || null);
+  };
+  const key = (k, label = k, cls = '') => h('button', { class: `numkey md-state ${cls}`, 'data-k': k, 'aria-label': label, onclick: () => press(k) },
+    k === 'del' ? icon('backspace') : k === 'ok' ? icon('check') : k);
+  const ok = key('ok', t ? t('check') : 'OK', 'ok');
+  const pad = h('div', { class: 'numpad', role: 'group' },
+    ...['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => key(k)), key('del', t ? t('num.del') : '⌫', 'del'), key('0'), ok);
+  const onKey = (e) => {
+    if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+    if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (e.key === 'Backspace') press('del');
+    else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
+  };
+  document.addEventListener('keydown', onKey);
+  root.append(field, pad);
+  draw();
 }
 
 const RENDER = {
@@ -49,31 +117,45 @@ const RENDER = {
     choiceBlock(item, root, (ok, ans) => done({ correct: ok, answer: ans }));
   },
 
-  steps(item, root, done) {
+  number(item, root, done, t) {
+    numberBlock(item, root, (ok, ans, hint) => done({ correct: ok, answer: ans, hint }), t);
+  },
+
+  /** Several steps one after the other; a step is a choice or {kind: 'number', …}. The first wrong step ends the item. */
+  steps(item, root, done, t) {
+    if (item.question) root.append(h('p', { class: 'prompt' }, item.question));
+    const top = figureBox(item.figure);
+    if (top) root.append(top);
     const host = h('div', { class: 'stack' });
     root.append(host);
     const answers = [];
+    const rightOf = (s) => (s.kind === 'number' ? String(s.answer) + (s.unit ? ` ${s.unit}` : '') : s.options[s.answer]);
     const run = (i) => {
       const s = item.steps[i];
-      const box = h('div', { class: 'item' });
+      const box = h('div', { class: 'item step' });
       host.append(box);
-      choiceBlock(s, box, (ok, ans) => {
+      const next = (ok, ans, hint) => {
         answers.push(ans);
-        if (!ok) return done({ correct: false, answer: answers.join(' · ') + (item.steps[i + 1] ? ` · ${item.steps[i + 1].options[item.steps[i + 1].answer]}` : '') });
+        if (!ok) return done({ correct: false, hint, answer: [...answers, ...item.steps.slice(i + 1).map(rightOf)].join(' · ') });
         if (i + 1 < item.steps.length) setTimeout(() => run(i + 1), 450);
         else done({ correct: true, answer: answers.join(' · ') });
-      });
+      };
+      if (s.kind === 'number') numberBlock(s, box, next, t);
+      else choiceBlock(s, box, (ok, ans) => next(ok, ans));
     };
     run(0);
   },
 
   sort(item, root, done, t) {
     root.append(h('p', { class: 'prompt' }, item.question));
+    const top = figureBox(item.figure);
+    if (top) root.append(top);
     const place = new Map();
     let selected = null;
     const long = item.cards.some((c) => c.text.length > 18);
     const cardEls = item.cards.map((c, i) => {
-      const el = h('button', { class: `card md-state${long ? ' sentence' : ''}`, lang: 'bg', 'data-i': i }, c.hl ? rich(c.text, { highlight: c.hl }) : c.text);
+      const el = h('button', { class: `card md-state${long ? ' sentence' : ''}${c.figure ? ' with-figure' : ''}`, lang: 'bg', 'data-i': i, 'aria-label': c.figure ? c.text : null },
+        c.figure ? figureBox(c.figure, 'card-figure') : c.hl ? rich(c.text, { highlight: c.hl }) : c.text);
       el.addEventListener('click', () => { if (el.dataset.dragged) { delete el.dataset.dragged; return; } select(i); });
       dragable(el, (binIdx) => { place.set(i, binIdx); selected = null; draw(); });
       return el;
@@ -117,6 +199,8 @@ const RENDER = {
 
   tapword(item, root, done, t) {
     if (item.question) root.append(h('p', { class: 'prompt' }, item.question));
+    const top = figureBox(item.figure);
+    if (top) root.append(top);
     const picked = new Set();
     const box = h('div', { class: `tokens ${item.layout || 'sentence'}`, lang: 'bg' });
     const els = item.tokens.map((tok, i) => h('button', { class: 'token md-state', onclick: () => {
@@ -174,6 +258,8 @@ const RENDER = {
 
   order(item, root, done, t) {
     root.append(h('p', { class: 'prompt' }, item.question));
+    const top = figureBox(item.figure);
+    if (top) root.append(top);
     const seq = [];
     const slots = h('div', { class: 'slots', lang: 'bg' });
     const pool = h('div', { class: 'pool', lang: 'bg' });
@@ -242,6 +328,100 @@ const RENDER = {
     draw();
   },
 };
+
+RENDER.grid = gridItem;
+
+// --- drawing on squared paper ----------------------------------------------------------------------------
+/**
+ * item: {question, cols, rows (squares), given?: [[x, y, label]], target, answer (text for the feedback), unitLabel?}
+ * The child taps the nodes of the grid one after the other; tapping the first node again closes the figure.
+ * target: {type: 'segment', length} | {type: 'rect', w, h} (a square has w = h; either way round) |
+ *         {type: 'polygon', points: [[x, y] …]} (these vertices, any order of drawing) |
+ *         {type: 'angle', kind: 'right' | 'acute' | 'obtuse'} (three nodes: arm end, vertex, arm end).
+ */
+export function checkDrawing(target, pts, closed) {
+  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  if (new Set(pts.map((p) => p.join(','))).size !== pts.length) return false;
+  switch (target.type) {
+    case 'segment':
+      return !closed && pts.length === 2 && d2(pts[0], pts[1]) === target.length ** 2;
+    case 'rect': {
+      if (!closed || pts.length !== 4) return false;
+      for (let i = 0; i < 4; i++) {
+        const a = pts[i], b = pts[(i + 1) % 4];
+        if (a[0] !== b[0] && a[1] !== b[1]) return false;   // sides go along the grid lines
+      }
+      const xs = [...new Set(pts.map((p) => p[0]))], ys = [...new Set(pts.map((p) => p[1]))];
+      if (xs.length !== 2 || ys.length !== 2) return false;
+      const w = Math.abs(xs[0] - xs[1]), hh = Math.abs(ys[0] - ys[1]);
+      return (w === target.w && hh === target.h) || (w === target.h && hh === target.w);
+    }
+    case 'polygon':
+      return closed && pts.length === target.points.length && target.points.every((q) => pts.some((p) => same(p, q)));
+    case 'angle': {
+      if (closed || pts.length !== 3) return false;
+      const [a, o, b] = pts;
+      const ux = a[0] - o[0], uy = a[1] - o[1], vx = b[0] - o[0], vy = b[1] - o[1];
+      const dot = ux * vx + uy * vy, cross = ux * vy - uy * vx;
+      if (cross === 0) return false;   // a straight line or a line back on itself is not an angle
+      return target.kind === 'right' ? dot === 0 : target.kind === 'acute' ? dot > 0 : dot < 0;
+    }
+    default: return false;
+  }
+}
+
+function gridItem(item, root, done, t) {
+  root.append(h('p', { class: 'prompt' }, item.question));
+  const S = 10, M = 6, W = item.cols * S + 2 * M, H = item.rows * S + 2 * M;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grid-board', role: 'img', 'aria-label': item.question });
+  const X = (x) => M + x * S, Y = (y) => M + y * S;
+  for (let x = 0; x <= item.cols; x++) svg.append(el('line', { x1: X(x), y1: Y(0), x2: X(x), y2: Y(item.rows), class: 'gl' }));
+  for (let y = 0; y <= item.rows; y++) svg.append(el('line', { x1: X(0), y1: Y(y), x2: X(item.cols), y2: Y(y), class: 'gl' }));
+  const path = el('polyline', { class: 'drawn', fill: 'none' });
+  svg.append(path);
+  for (const [x, y, label] of item.given || []) {
+    svg.append(el('circle', { cx: X(x), cy: Y(y), r: 1.4, class: 'given' }));
+    if (label) { const tx = el('text', { x: X(x) + 2.2, y: Y(y) - 2, class: 'given-label' }); tx.textContent = label; svg.append(tx); }
+  }
+  const pts = [];
+  let closed = false, over = false;
+  const nodes = new Map();
+  for (let x = 0; x <= item.cols; x++) for (let y = 0; y <= item.rows; y++) {
+    const dot = el('circle', { cx: X(x), cy: Y(y), r: 0.9, class: 'node' });
+    const hit = el('circle', { cx: X(x), cy: Y(y), r: S / 2.2, class: 'hit' });
+    hit.addEventListener('click', () => tap([x, y]));
+    nodes.set(`${x},${y}`, dot);
+    svg.append(dot, hit);
+  }
+  function tap(p) {
+    if (over || closed) return;
+    if (pts.length >= 3 && pts[0][0] === p[0] && pts[0][1] === p[1]) closed = true;
+    else if (pts.some((q) => q[0] === p[0] && q[1] === p[1])) return;
+    else pts.push(p);
+    draw();
+  }
+  function draw() {
+    const ps = [...pts, ...(closed ? [pts[0]] : [])];
+    path.setAttribute('points', ps.map((p) => `${X(p[0])},${Y(p[1])}`).join(' '));
+    nodes.forEach((n) => n.classList.remove('on'));
+    pts.forEach((p) => nodes.get(p.join(','))?.classList.add('on'));
+    undo.disabled = over || !pts.length;
+    check.disabled = over || pts.length < 2;
+  }
+  const undo = h('button', { class: 'md-btn outlined large', onclick: () => { if (closed) closed = false; else pts.pop(); draw(); } }, icon('undo'), t('grid.undo'));
+  const check = h('button', { class: 'md-btn filled large', onclick: () => {
+    over = true;
+    const ok = checkDrawing(item.target, pts, closed);
+    svg.classList.add(ok ? 'right' : 'wrong');
+    draw();
+    done({ correct: ok, answer: item.answer });
+  } }, t('check'));
+  root.append(h('div', { class: 'figure grid-wrap' }, svg), h('p', { class: 'md-body-medium muted' }, item.hint || t('grid.hint')), h('div', { class: 'check-row' }, undo, check));
+  draw();
+}
 
 function cutText(word, ks) {
   let out = '', prev = 0;

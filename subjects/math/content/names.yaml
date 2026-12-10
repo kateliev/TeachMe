@@ -1,0 +1,24 @@
+# First names for word problems, with gender for agreement ("той/тя", "купил/купила").
+# Drafted by the agent; the owner verifies the list.
+verified: false
+names:
+  - {name: Ани, g: f}
+  - {name: Мария, g: f}
+  - {name: Елена, g: f}
+  - {name: Виктория, g: f}
+  - {name: Никол, g: f}
+  - {name: Рая, g: f}
+  - {name: Калина, g: f}
+  - {name: Деси, g: f}
+  - {name: Йоана, g: f}
+  - {name: Ива, g: f}
+  - {name: Иван, g: m}
+  - {name: Георги, g: m}
+  - {name: Петър, g: m}
+  - {name: Николай, g: m}
+  - {name: Мартин, g: m}
+  - {name: Калоян, g: m}
+  - {name: Борис, g: m}
+  - {name: Даниел, g: m}
+  - {name: Стефан, g: m}
+  - {name: Тео, g: m}

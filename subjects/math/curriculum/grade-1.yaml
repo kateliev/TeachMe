@@ -1,0 +1,520 @@
+# Учебна програма по математика за I клас (МОН), изменена със Заповед № РД09-367/29.01.2026 (евро).
+# Every skill has an exact quote and the page in the PDF. `also` holds more quotes for the same skill.
+# `order` follows the content table (Учебно съдържание), topic by topic. `area` is the programme's area.
+# `params` are the number ranges the generators read (js/arith.js), never hard-coded:
+#   max: biggest number anywhere in the item · ops: + - * / · cross: true = crosses a ten (hundred), false = does not,
+#   kinds: word-problem relations (content/problems.yaml) · measure: only problems about a unit of `units`,
+#   left out = either · tens: only 10, 20 … 100 · table/factors: × ÷ table cases · units, coins: ids from content/.
+# `facts: true`: tracked fact by fact (7 + 5, 12 − 5 …). `mistakes`: rules for a specific hint (content/mistakes.yaml).
+# Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 1
+source: sources/up_i_math.pdf
+url: https://www.mon.bg/nfs/2026/02/up_i_math_izm-zap-rd09-367-2026.pdf
+required_keys: [area]
+
+skills:
+  # --- 1. Естествените числа от 1 до 5 и нула. Събиране и изваждане на числата до 5
+  - id: g1.num.count_5
+    title_bg: "Числата до 5 и нулата"
+    quote: "Познава количествените характеристики на числата до 5, числото 0, и техните означения с цифри."
+    page: 4
+    also:
+      - {quote: "Брои до 5 в прав, в обратен ред и поредно.", page: 4}
+      - {quote: "Определя мястото на числата от 1 до 5 в редицата на естествените числа.", page: 4}
+    area: Числа
+    terms: [цифра]
+    requires: []
+    order: 1
+    params: {max: 5}
+
+  - id: g1.num.compare_5
+    title_bg: "Сравнява числата до 5"
+    quote: "Сравнява числата от 0 до 5, включително и представени като сбор или разлика."
+    page: 4
+    also:
+      - {quote: "Изразява математическите отношения „повече”, „по-малко” и „толкова, колкото” със знаците >, < и = .", page: 4}
+    area: Числа
+    terms: [сравняване]
+    requires: [g1.num.count_5]
+    order: 2
+    params: {max: 5}
+
+  - id: g1.num.addsub_5
+    title_bg: "Събира и изважда до 5"
+    quote: "Използва знаците “+” и “-“ за представяне на аритметичните действия събиране и изваждане с числата до 5."
+    page: 4
+    also:
+      - {quote: "Илюстрира с примери смисъла на аритметичните действия събиране и изваждане.", page: 4}
+      - {quote: "Използва връзката между събирането и изваждането при намиране стойността на числови изрази.", page: 4}
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g1.num.count_5]
+    order: 3
+    params: {max: 5, ops: ["+", "-"]}
+    facts: true
+    mistakes: [off_by_one, wrong_op]
+
+  - id: g1.geo.shapes
+    title_bg: "Триъгълник, квадрат, кръг"
+    quote: "Разпознава геометричните фигури триъгълник, квадрат, кръг."
+    page: 4
+    area: Геометрични фигури и тела
+    terms: [триъгълник, квадрат, кръг]
+    requires: []
+    order: 4
+    params: {shapes: [triangle, square, circle]}
+
+  # --- 2. Числата от 6 до 10. Събиране и изваждане на числата до 10
+  - id: g1.num.count_10
+    title_bg: "Числата до 10"
+    quote: "Познава количествените характеристики на числата до 10 и техните означения с цифри."
+    page: 5
+    also:
+      - {quote: "Разбира принципа за изграждане на редицата на естествените числа.", page: 5}
+      - {quote: "Брои до 10 в прав, в обратен ред и поредно.", page: 5}
+    area: Числа
+    terms: [цифра]
+    requires: [g1.num.count_5]
+    order: 5
+    params: {max: 10}
+
+  - id: g1.num.compare_10
+    title_bg: "Сравнява числата до 10"
+    quote: "Сравнява числата до 10."
+    page: 5
+    area: Числа
+    terms: [сравняване]
+    requires: [g1.num.compare_5, g1.num.count_10]
+    order: 6
+    params: {max: 10}
+
+  - id: g1.num.split_10
+    title_bg: "Числата до 10 като сбор от две числа"
+    quote: "Представя числата до 10 като сбор от две числа."
+    page: 5
+    area: Числа
+    terms: [събиране]
+    requires: [g1.num.addsub_5, g1.num.count_10]
+    order: 7
+    params: {max: 10}
+
+  - id: g1.num.addsub_10
+    title_bg: "Събира и изважда до 10"
+    quote: "Извършва действията събиране и изваждане с числата до 10."
+    page: 5
+    also:
+      - {quote: "Събира три и повече числа.", page: 5}
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g1.num.split_10]
+    order: 8
+    params: {max: 10, ops: ["+", "-"]}
+    facts: true
+    mistakes: [off_by_one, wrong_op]
+
+  - id: g1.meas.kilogram
+    title_bg: "Килограм"
+    quote: "Познава мерната единица за маса килограм и нейното означение (кг)."
+    page: 5
+    also:
+      - {quote: "Извършва действията събиране и изваждане с изучените мерни единици.", page: 5}
+    area: Измерване
+    terms: [килограм]
+    requires: [g1.num.addsub_10]
+    order: 9
+    params: {max: 10, units: [kg]}
+    mistakes: [wrong_op]
+
+  - id: g1.meas.money_10
+    title_bg: "Монети и банкноти до 10 евро"
+    quote: "Разпознава по стойност монетите от 1 евроцент/цент, 2 евроцента/цента, 5 евроцента/цента, 10 евроцента/цента, 1 евро и 2 евро и банкнотите от 5 евро и 10 евро."
+    page: 5
+    also:
+      - {quote: "Разпознава по стойност банкнотите и монетите (евро и евроцент/цент).", page: 3}
+    area: Измерване
+    terms: [евро, евроцент/цент]
+    requires: [g1.num.addsub_10]
+    order: 10
+    params: {max: 10, coins: [1, 2, 5, 10, 100, 200, 500, 1000]}
+
+  - id: g1.model.oral
+    title_bg: "Задача с едно пресмятане (устно)"
+    quote: "Решава устно текстова задача с едно пресмятане от събиране и изваждане."
+    page: 5
+    area: Моделиране
+    terms: [събиране, изваждане]
+    requires: [g1.num.addsub_10]
+    order: 11
+    params: {max: 10, steps: 1, kinds: [join, take]}
+    mistakes: [wrong_op]
+
+  # --- 3. Числата от 11 до 20
+  - id: g1.num.tens_units
+    title_bg: "Десетици и единици"
+    quote: "Представя десетицата като сбор от 10 единици."
+    page: 5
+    also:
+      - {quote: "Познава значението на цифрите според позицията им в записа на числата.", page: 5}
+    area: Числа
+    terms: [единица, десетица]
+    requires: [g1.num.count_10]
+    order: 12
+    params: {max: 20}
+    mistakes: [swapped_digits]
+
+  - id: g1.num.count_20
+    title_bg: "Числата до 20"
+    quote: "Чете и записва с цифри числата от 11 до 20."
+    page: 5
+    also:
+      - {quote: "Брои до 20 в прав, в обратен ред и поредно.", page: 5}
+      - {quote: "Познава естествените числа до 20 и принципа за изграждане на редицата на естествените числа.", page: 2}
+    area: Числа
+    terms: [цифра]
+    requires: [g1.num.tens_units]
+    order: 13
+    params: {max: 20}
+
+  - id: g1.num.compare_20
+    title_bg: "Сравнява числата до 20"
+    quote: "Сравнява числата до 20."
+    page: 5
+    area: Числа
+    terms: [сравняване]
+    requires: [g1.num.compare_10, g1.num.count_20]
+    order: 14
+    params: {max: 20}
+
+  - id: g1.num.one_two_digit
+    title_bg: "Едноцифрени и двуцифрени числа"
+    quote: "Разграничава едноцифрени и двуцифрени числа."
+    page: 2
+    area: Числа
+    terms: [едноцифрено число, двуцифрено число]
+    requires: [g1.num.count_20]
+    order: 15
+    params: {max: 20}
+
+  - id: g1.geo.segment
+    title_bg: "Точка и отсечка"
+    quote: "Разпознава точка и отсечка."
+    page: 5
+    area: Геометрични фигури и тела
+    terms: [отсечка]
+    requires: [g1.geo.shapes]
+    order: 16
+    params: {shapes: [segment]}
+
+  - id: g1.meas.measure_segment
+    title_bg: "Измерва и чертае отсечка в сантиметри"
+    quote: "Използва чертожна линия за измерване и чертане на отсечка по дадена дължина."
+    page: 5
+    also:
+      - {quote: "Записва резултата от измерването на отсечка в сантиметри.", page: 5}
+      - {quote: "Познава мерната единица за дължина сантиметър и нейното означение (см).", page: 5}
+      - {quote: "Чертае отсечка по зададена дължина в сантиметри.", page: 3}
+      - {quote: "Измерва и чертае отсечки.", page: 3}
+      - {quote: "Използва правилно чертожните инструменти (линия).", page: 3}
+    area: Измерване
+    terms: [дължина на отсечка, сантиметър]
+    requires: [g1.geo.segment]
+    order: 17
+    params: {max: 14, units: [cm]}
+
+  - id: g1.meas.cm_ops
+    title_bg: "Събира и изважда сантиметри"
+    quote: "Извършва действията събиране и изваждане с мерната единица сантиметър."
+    page: 5
+    also:
+      - {quote: "Извършва действия с изучените еднородни мерни единици (без тези за време).", page: 3}
+    area: Измерване
+    terms: [сантиметър]
+    requires: [g1.meas.measure_segment, g1.meas.kilogram]
+    order: 18
+    params: {max: 20, units: [cm, kg]}
+    mistakes: [wrong_op]
+
+  # --- 4. Събиране и изваждане на числата до 20 без преминаване
+  - id: g1.num.addsub_20
+    title_bg: "Събира и изважда до 20 без преминаване"
+    quote: "Извършва действията събиране и изваждане на числата до 20 без преминаване."
+    page: 6
+    also:
+      - {quote: "Извършва аритметичните действия събиране и изваждане с естествените числа до 20.", page: 2}
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g1.num.addsub_10, g1.num.count_20]
+    order: 19
+    params: {max: 20, ops: ["+", "-"], cross: false}
+    facts: true
+    mistakes: [off_by_ten, off_by_one, wrong_op]
+
+  - id: g1.num.compare_expr
+    title_bg: "Сравнява стойности на изрази"
+    quote: "Сравнява стойностите на числени изрази."
+    page: 6
+    area: Числа
+    terms: [сравняване]
+    requires: [g1.num.addsub_20, g1.num.compare_20]
+    order: 20
+    params: {max: 20, ops: ["+", "-"], cross: false}
+
+  - id: g1.num.addends
+    title_bg: "Събираемо и сбор"
+    quote: "Използва наименованията на компонентите и резултата при решаване на задачи от събиране."
+    page: 6
+    also:
+      - {quote: "Разбира връзката между компонентите и резултата на аритметичните действия с числата до 20.", page: 2}
+    area: Числа
+    terms: [събираемо, сбор]
+    requires: [g1.num.addsub_20]
+    order: 21
+    params: {max: 20, ops: ["+"], cross: false}
+
+  - id: g1.geo.rect_elements
+    title_bg: "Правоъгълник, страна и връх"
+    quote: "Разпознава геометричната фигура правоъгълник и елементите й страна и връх."
+    page: 6
+    also:
+      - {quote: "Разпознава елементите на триъгълник, правоъгълник и квадрат - точката като връх, отсечката като страна.", page: 6}
+      - {quote: "Разпознава геометричните фигури отсечка, квадрат, триъгълник, кръг и правоъгълник.", page: 3}
+      - {quote: "Разпознава елементите страна и връх на триъгълник, правоъгълник и квадрат.", page: 3}
+    area: Геометрични фигури и тела
+    terms: [правоъгълник, страна, връх]
+    requires: [g1.geo.segment]
+    order: 22
+    params: {shapes: [triangle, square, rectangle, circle, segment]}
+
+  - id: g1.meas.measure_sides
+    title_bg: "Измерва страните на фигура"
+    quote: "Измерва в сантиметри дължините на страните на триъгълник, квадрат и правоъгълник."
+    page: 6
+    area: Измерване
+    terms: [сантиметър, страна]
+    requires: [g1.meas.measure_segment, g1.geo.rect_elements]
+    order: 23
+    params: {max: 10, units: [cm]}
+
+  - id: g1.geo.draw_grid
+    title_bg: "Чертае правоъгълник и квадрат в мрежа"
+    quote: "Чертае правоъгълник и квадрат в квадратна мрежа."
+    page: 6
+    also:
+      - {quote: "Чертае изучени геометрични фигури (без кръг) върху квадратна мрежа.", page: 3}
+    area: Геометрични фигури и тела
+    terms: [правоъгълник, квадрат]
+    requires: [g1.geo.rect_elements]
+    order: 24
+    params: {max: 6, shapes: [square, rectangle, segment]}
+
+  - id: g1.model.word_problem
+    title_bg: "Текстова задача с едно пресмятане"
+    quote: "Решава текстова задача с едно пресмятане от събиране и изваждане."
+    page: 6
+    also:
+      - {quote: "Познава елементите на текстовата задача – условие, числови данни, въпрос.", page: 6}
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g1.model.oral, g1.num.addsub_20]
+    order: 25
+    params: {max: 20, steps: 1, cross: false, kinds: [join, take, compare_diff]}
+    mistakes: [wrong_op]
+
+  # --- 5. Събиране и изваждане на числата до 20 с преминаване
+  - id: g1.num.addsub_20_cross
+    title_bg: "Събира и изважда до 20 с преминаване"
+    quote: "Извършва действията събиране и изваждане с числата до 20 с преминаване."
+    page: 6
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g1.num.addsub_20]
+    order: 26
+    params: {max: 20, ops: ["+", "-"], cross: true}
+    facts: true
+    mistakes: [off_by_ten, off_by_one, wrong_op]
+
+  - id: g1.num.subtraction_parts
+    title_bg: "Умаляемо, умалител, разлика"
+    quote: "Използва наименованията на компонентите и резултата при решаване на задачи от изваждане."
+    page: 6
+    also:
+      - {quote: "Прави проверка на изваждането със събиране.", page: 6}
+    area: Числа
+    terms: [умаляемо, умалител, разлика]
+    requires: [g1.num.addends, g1.num.addsub_20_cross]
+    order: 27
+    params: {max: 20, ops: ["-"]}
+
+  - id: g1.meas.hour
+    title_bg: "Час. Кръгли часове"
+    quote: "Познава мерната единица за време час и нейното означение (ч)."
+    page: 6
+    also:
+      - {quote: "Определя времето по часовник в „кръгли“ часове.", page: 6}
+      - {quote: "Знае мерни единици за дължина (сантиметър), за маса (килограм), за време (час).", page: 3}
+    area: Измерване
+    terms: [час]
+    requires: [g1.num.count_20]
+    order: 28
+    params: {max: 12, minutes: [0]}
+
+  - id: g1.model.more_less
+    title_bg: "„с … повече“ и „с … по-малко“"
+    quote: "Решава текстови задачи с включени словосъчетанията „с …повече“ и „с …по-малко от“."
+    page: 6
+    also:
+      - {quote: "Моделира с числови изрази ситуации, описани с отношенията „с … повече от ...“, „с … по-малко от ...“.", page: 3}
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g1.model.word_problem]
+    order: 29
+    params: {max: 20, steps: 1, kinds: [more, less]}
+    mistakes: [wrong_op]
+
+  # --- 6. Числата 10, 20, 30, … 100. Събиране и изваждане с тях
+  - id: g1.num.round_tens
+    title_bg: "Числата 10, 20, 30 … 100"
+    quote: "Познава числата 10, 20, 30, 40, 50, 60, 70, 80, 90 , 100 и техните означения с цифри."
+    page: 7
+    also:
+      - {quote: "Познава десетицата като бройна единица.", page: 7}
+      - {quote: "Брои по десетици до 100 в прав и обратен ред.", page: 7}
+      - {quote: "Сравнява числата 10, 20, 30, 40, 50, 60, 70, 80, 90 , 100.", page: 7}
+      - {quote: "Чете и пише естествените числа 10, 20, 30, 40, 50, 60,70, 80, 90,100.", page: 2}
+    area: Числа
+    terms: [десетица]
+    requires: [g1.num.tens_units]
+    order: 30
+    params: {max: 100, tens: true}
+
+  - id: g1.num.addsub_tens
+    title_bg: "Събира и изважда кръгли десетици"
+    quote: "Извършва действията събиране и изваждане с числата 10, 20, 30, 40, 50, 60, 70, 80, 90, 100."
+    page: 7
+    also:
+      - {quote: "Извършва аритметичните действия събиране и изваждане с числата 10, 20, 30, 40 ,50, 60, 70 , 80, 90 и 100.", page: 2}
+    area: Числа
+    terms: [събиране, изваждане, десетица]
+    requires: [g1.num.round_tens, g1.num.addsub_20]
+    order: 31
+    params: {max: 100, ops: ["+", "-"], tens: true}
+    mistakes: [off_by_ten, wrong_op]
+
+  - id: g1.meas.money_100
+    title_bg: "Банкноти до 100 евро, монети от 20 и 50 цента"
+    quote: "Познава банкнотите от 20 евро, 50 евро и от 100 евро и монетите от 20 евроцента/цента"
+    page: 7
+    area: Измерване
+    terms: [евро, евроцент/цент]
+    requires: [g1.meas.money_10, g1.num.addsub_tens]
+    order: 32
+    params: {max: 100, coins: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]}
+
+  - id: g1.model.units
+    title_bg: "Задачи с мерни единици"
+    quote: "Решава текстови задачи с изучените мерни единици."
+    page: 7
+    area: Моделиране
+    terms: [текстова задача, сантиметър, килограм]
+    requires: [g1.model.more_less, g1.meas.cm_ops, g1.meas.money_10, g1.meas.kilogram]
+    order: 33
+    params: {max: 20, steps: 1, cross: false, kinds: [join, take, more, less], units: [cm, kg, eur], measure: true}
+    mistakes: [wrong_op]
+
+  - id: g1.model.info
+    title_bg: "Чете информация от картинка и схема"
+    quote: "Разчита информация от различни източници – текст, илюстрации, в т.ч. и различни схематични изображения."
+    page: 3
+    area: Моделиране
+    terms: [сравняване]
+    requires: [g1.num.compare_20]
+    order: 34
+    params: {max: 10}
+
+excluded:
+  - {quote: "Използва математически представи за пространствено ориентиране, за сравняване на число", page: 4, reason: "пространствено ориентиране — по-късна фаза (нужна е отделна игра)"}
+  - {quote: "Съставя текстова задача с едно пресмятане по илюстрация и по числов израз.", page: 6, reason: "съставяне на задача — устно или на хартия (раздел „Писмена работа“)"}
+  - {quote: "Обяснява получените резултати при решаването на даден проблем.", page: 3, reason: "обяснение с думи — устно или на хартия"}
+
+terms:
+  - term: цифра
+    definition_bg: "Знакът, с който пишем число. Цифрите са десет: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9."
+    example: "Числото 15 е записано с цифрите 1 и 5."
+  - term: сравняване
+    definition_bg: "Търсим кое число е по-голямо, кое е по-малко, или дали са равни. Пишем >, < или =."
+    example: "4 > 2, 3 < 5, 2 = 2"
+  - term: събиране
+    definition_bg: "Слагаме две количества заедно. Пишем знака +."
+    example: "2 + 3 = 5"
+  - term: изваждане
+    definition_bg: "Махаме част от едно количество. Пишем знака −."
+    example: "5 − 2 = 3"
+  - term: триъгълник
+    definition_bg: "Фигура с три страни и три върха."
+    example: "△"
+  - term: квадрат
+    definition_bg: "Фигура с четири равни страни и четири прави ъгъла."
+    example: "□"
+  - term: кръг
+    definition_bg: "Кръгла фигура без страни и без върхове."
+    example: "○"
+  - term: килограм
+    definition_bg: "Мярка за това колко е тежко нещо. Пишем кг."
+    example: "Пакетът брашно тежи 1 кг."
+  - term: евро
+    definition_bg: "Парите в България. Има монети от 1 и 2 евро и банкноти от 5, 10, 20, 50 и 100 евро."
+    example: "2 евро"
+  - term: евроцент/цент
+    definition_bg: "По-малките пари. 100 цента правят 1 евро."
+    example: "50 цента"
+  - term: единица
+    definition_bg: "Едно нещо, броено по едно."
+    example: "В числото 14 има 4 единици."
+  - term: десетица
+    definition_bg: "Десет единици заедно."
+    example: "10 единици = 1 десетица. В 14 има 1 десетица."
+  - term: едноцифрено число
+    definition_bg: "Число, записано с една цифра: от 0 до 9."
+    example: "7"
+  - term: двуцифрено число
+    definition_bg: "Число, записано с две цифри: от 10 до 99."
+    example: "17"
+  - term: отсечка
+    definition_bg: "Права черта между две точки. Тя има начало и край."
+    example: "AB"
+  - term: дължина на отсечка
+    definition_bg: "Колко е дълга отсечката. Мерим я с линия."
+    example: "Отсечката е дълга 5 см."
+  - term: сантиметър
+    definition_bg: "Мярка за дължина. Пишем см. На линията всяко голямо деление е 1 см."
+    example: "Моливът е дълъг 12 см."
+  - term: събираемо
+    definition_bg: "Числата, които събираме."
+    example: "В 4 + 3 = 7 събираемите са 4 и 3."
+  - term: сбор
+    definition_bg: "Числото, което получаваме при събиране."
+    example: "В 4 + 3 = 7 сборът е 7."
+  - term: правоъгълник
+    definition_bg: "Фигура с четири страни и четири прави ъгъла. Срещуположните страни са равни."
+    example: "▭"
+  - term: страна
+    definition_bg: "Всяка от отсечките, които ограждат фигурата."
+    example: "Триъгълникът има 3 страни."
+  - term: връх
+    definition_bg: "Точката, в която се срещат две страни на фигурата."
+    example: "Квадратът има 4 върха."
+  - term: текстова задача
+    definition_bg: "Задача с думи. Има условие, числа и въпрос."
+    example: "Ани има 3 ябълки. Купи още 2. Колко ябълки има Ани?"
+  - term: час
+    definition_bg: "Мярка за време. Пишем ч. Голямата стрелка обикаля целия часовник за 1 час."
+    example: "Училището започва в 8 часа."
+  - term: умаляемо
+    definition_bg: "Числото, от което изваждаме."
+    example: "В 9 − 4 = 5 умаляемото е 9."
+  - term: умалител
+    definition_bg: "Числото, което изваждаме."
+    example: "В 9 − 4 = 5 умалителят е 4."
+  - term: разлика
+    definition_bg: "Числото, което получаваме при изваждане."
+    example: "В 9 − 4 = 5 разликата е 5."

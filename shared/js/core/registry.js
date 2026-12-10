@@ -14,7 +14,8 @@ export function makeRegistry(games, { boss = null } = {}) {
 
   /**
    * Make one item. ctx: subject data (e.g. {lex}) plus {skills, rng, recent: keys seen in the last
-   * 7 days, used: words already used in this lesson}. Returns null when no fresh item can be made.
+   * 7 days, used: words already used in this lesson, facts: the child's fact boxes, now}.
+   * Returns null when no fresh item can be made.
    */
   function generate(gameId, skillId, ctx, tries = 30) {
     const g = GAMES[gameId];
@@ -29,7 +30,7 @@ export function makeRegistry(games, { boss = null } = {}) {
       it.game = gameId; it.skill = skillId; it.gameTitle = g.title; it.icon = g.icon;
       it.words = it.words || [];
       if (it.words.some((w) => ctx.used?.has(w))) continue;
-      if (ctx.recent?.has(it.key)) { fallback ||= it; continue; }
+      if (ctx.recent?.has(it.key) && !it.repeatOk) { fallback ||= it; continue; }   // repeatOk: facts come back by their own schedule
       return it;
     }
     return ctx.allowRepeat ? fallback : null;

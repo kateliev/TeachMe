@@ -1,0 +1,460 @@
+# Учебна програма по математика за III клас (МОН, 2023). Same rules as grade-1.yaml.
+# Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 3
+source: sources/up_iii_math.pdf
+url: https://www.mon.bg/nfs/2023/11/up_iii_math.pdf
+required_keys: [area]
+
+skills:
+  # --- 1. Числата до 1000
+  - id: g3.num.to_1000
+    title_bg: "Числата до 1000"
+    quote: "Брои в прав и обратен ред от произволно избрано число - по единици, десетици и стотици."
+    page: 3
+    also:
+      - {quote: "Познава естествените числа до 1000 и десетичната позиционна бройна система.", page: 2}
+    area: Числа
+    terms: [хиляда, многоцифрено число]
+    requires: [g2.num.to_100]
+    order: 1
+    params: {max: 1000}
+
+  - id: g3.num.place_value
+    title_bg: "Стотици, десетици и единици"
+    quote: "Представя числата до 1000 като сбор на единици от различни редове."
+    page: 3
+    area: Числа
+    terms: [ред на стотиците, стотица]
+    requires: [g3.num.to_1000, g2.num.place_value]
+    order: 2
+    params: {max: 1000}
+    mistakes: [swapped_digits]
+
+  - id: g3.num.compare_1000
+    title_bg: "Сравнява числата до 1000"
+    quote: "Сравнява числата до 1000, като използва знаците >, < и =."
+    page: 3
+    area: Числа
+    terms: [сравняване]
+    requires: [g3.num.place_value, g2.num.compare_100]
+    order: 3
+    params: {max: 1000}
+
+  - id: g3.geo.lines
+    title_bg: "Права линия, крива линия, лъч"
+    quote: "Разпознава геометричните фигури: лъч, права линия и крива линия."
+    page: 3
+    also:
+      - {quote: "Разпознава геометричните фигури права линия, крива линия, лъч, ъгъл и елементите на ъгъла.", page: 2}
+    area: Геометрични фигури и тела
+    terms: [права линия, крива линия, лъч]
+    requires: [g1.geo.segment]
+    order: 4
+    params: {shapes: [line, ray, segment, curve]}
+
+  # --- 2. Събиране и изваждане на числата до 1000 без преминаване
+  - id: g3.num.addsub_1000
+    title_bg: "Събира и изважда до 1000 без преминаване"
+    quote: "Извършва аритметичните действия събиране и изваждане с числата до 1000 без преминаване."
+    page: 3
+    also:
+      - {quote: "Извършва аритметичните действия събиране и изваждане с естествените числа до 1000.", page: 2}
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g3.num.place_value, g2.num.addsub_100]
+    order: 5
+    params: {max: 1000, ops: ["+", "-"], cross: false}
+    mistakes: [off_by_ten, off_by_hundred, swapped_digits, wrong_op]
+
+  - id: g3.num.unknown_minuend
+    title_bg: "Неизвестно умаляемо"
+    quote: "Намира неизвестно умаляемо, като използва зависимостите между компонентите и резултата при действие изваждане."
+    page: 3
+    also:
+      - {quote: "Намира неизвестно умаляемо и неизвестно делимо.", page: 2}
+    area: Числа
+    terms: [неизвестно умаляемо]
+    requires: [g3.num.addsub_1000, g1.num.subtraction_parts]
+    order: 6
+    params: {max: 1000, ops: ["-"], cross: false}
+    mistakes: [wrong_op]
+
+  - id: g3.geo.angle
+    title_bg: "Ъгъл: прав, остър, тъп"
+    quote: "Разпознава видовете ъгли – прав, остър, тъп."
+    page: 3
+    also:
+      - {quote: "Познава геометричната фигура ъгъл и елементите й: ъгъл, връх, рамо.", page: 3}
+      - {quote: "Чертае ъгъл в квадратна мрежа.", page: 3}
+    area: Геометрични фигури и тела
+    terms: [ъгъл, прав ъгъл, тъп ъгъл, остър ъгъл]
+    requires: [g3.geo.lines, g1.geo.rect_elements]
+    order: 7
+    params: {shapes: [right, acute, obtuse]}
+
+  - id: g3.geo.naming
+    title_bg: "Именува фигури с главни букви"
+    quote: "Именува с главни букви геометрични фигури."
+    page: 3
+    area: Геометрични фигури и тела
+    terms: [геометрична фигура, отсечка]
+    requires: [g3.geo.lines, g1.geo.rect_elements]
+    order: 8
+    params: {shapes: [segment, triangle, rectangle]}
+
+  - id: g3.meas.mm_km
+    title_bg: "Милиметър и километър"
+    quote: "Познава мерните единици за дължина милиметър (мм) и километър (км) и"
+    page: 3
+    also:
+      - {quote: "връзката между милиметър и сантиметър, сантиметър и метър, метър и", page: 3}
+    area: Измерване
+    terms: [милиметър, километър]
+    requires: [g2.meas.dm_m, g3.num.to_1000]
+    order: 9
+    params: {max: 1000, units: [mm, cm, dm, m, km]}
+    mistakes: [unit_mix]
+
+  - id: g3.meas.unit_ops
+    title_bg: "Действия с мерни единици"
+    quote: "Извършва действия с изучените мерни единици (без тези за време)."
+    page: 3
+    also:
+      - {quote: "Извършва действия с изучените еднородни мерни единици (без тези за време).", page: 2}
+    area: Измерване
+    terms: [милиметър, километър]
+    requires: [g3.meas.mm_km, g3.num.addsub_1000, g1.meas.kilogram]
+    order: 10
+    params: {max: 1000, ops: ["+", "-"], units: [mm, cm, dm, m, km, kg]}
+    mistakes: [unit_mix, wrong_op]
+
+  - id: g3.model.three_step
+    title_bg: "Задачи с три пресмятания (права форма)"
+    quote: "Решава текстови задачи в права форма с три пресмятания."
+    page: 3
+    also:
+      - {quote: "Представя графично текстова задача.", page: 3}
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g3.num.addsub_1000, g2.model.two_step]
+    order: 11
+    params: {max: 1000, steps: 3, cross: false, kinds: [more_total, less_total, more_less_sum]}
+    mistakes: [wrong_op, one_step_only]
+
+  # --- 3. Събиране и изваждане с преминаване
+  - id: g3.num.addsub_1000_cross
+    title_bg: "Събира и изважда до 1000 с преминаване"
+    quote: "Извършва аритметичните действия събиране и изваждане с числата до 1000 с"
+    page: 4
+    also:
+      - {quote: "Обяснява алгоритмите за събиране и за изваждане на числата до 1000 с", page: 4}
+    area: Числа
+    terms: [събиране, изваждане]
+    requires: [g3.num.addsub_1000, g2.num.addsub_100_cross]
+    order: 12
+    params: {max: 1000, ops: ["+", "-"], cross: true}
+    mistakes: [off_by_ten, off_by_hundred, carry_forgot, wrong_op]
+
+  - id: g3.geo.triangle_angles
+    title_bg: "Видове триъгълници според ъглите"
+    quote: "Разпознава видовете триъгълници според ъглите."
+    page: 4
+    also:
+      - {quote: "Определя вида на фигурите – ъгъл и триъгълник според ъглите.", page: 2}
+    area: Геометрични фигури и тела
+    terms: [правоъгълен триъгълник, тъпоъгълен триъгълник, остроъгълен триъгълник]
+    requires: [g3.geo.angle, g2.geo.triangle_sides]
+    order: 13
+    params: {shapes: [right, acute, obtuse]}
+
+  - id: g3.geo.draw_triangle
+    title_bg: "Чертае триъгълник в мрежа"
+    quote: "Чертае триъгълник върху квадратна мрежа по дадени върхове."
+    page: 4
+    area: Геометрични фигури и тела
+    terms: [триъгълник, връх]
+    requires: [g2.geo.draw_grid, g3.geo.triangle_angles]
+    order: 14
+    params: {max: 8, shapes: [triangle, angle]}
+
+  - id: g3.geo.square_rect
+    title_bg: "Квадратът е вид правоъгълник"
+    quote: "Определя квадрата като вид правоъгълник."
+    page: 4
+    area: Геометрични фигури и тела
+    terms: [квадрат, правоъгълник]
+    requires: [g3.geo.angle]
+    order: 15
+    params: {shapes: [square, rectangle, triangle]}
+
+  - id: g3.meas.century
+    title_bg: "Век"
+    quote: "Познава мерната единица за време век (в.)."
+    page: 4
+    area: Измерване
+    terms: [век]
+    requires: [g2.meas.time_units]
+    order: 16
+    params: {max: 1000, units: [year, century]}
+    mistakes: [time_base]
+
+  - id: g3.model.indirect
+    title_bg: "Задачи в косвена форма"
+    quote: "Решава текстова задача в косвена форма с до две пресмятания."
+    page: 4
+    also:
+      - {quote: "Представя графично и със съкратен запис текстова задача в косвена форма.", page: 4}
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g3.model.three_step]
+    order: 17
+    params: {max: 1000, steps: 2, kinds: [more_indirect, less_indirect, more_indirect_total]}
+    mistakes: [indirect]
+
+  - id: g3.model.relations
+    title_bg: "„с … повече“ и „… пъти повече“ заедно"
+    quote: "Моделира с числени изрази ситуации, описани с отношенията „с … повече от …“, „с … по-малко от …“, „… пъти"
+    page: 2
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g3.model.indirect, g2.model.times]
+    order: 18
+    params: {max: 1000, steps: 3, factors: [2, 9], kinds: [more, less, times_more, times_less, times_total, more_times]}
+    mistakes: [more_vs_times, wrong_op]
+
+  # --- 4. Умножение на двуцифрено и трицифрено число с едноцифрено число
+  - id: g3.num.mul_sum
+    title_bg: "Умножение на сбор с число"
+    quote: "Обяснява умножението на сбор с едноцифрено число."
+    page: 4
+    area: Числа
+    terms: [разпределително свойство]
+    requires: [g2.num.mul_properties, g3.num.addsub_1000_cross]
+    order: 19
+    params: {max: 1000, ops: ["*"]}
+
+  - id: g3.num.mul_1digit
+    title_bg: "Умножава с едноцифрено число"
+    quote: "Умножава двуцифрено и трицифрено число с едноцифрено, включително с 0."
+    page: 4
+    also:
+      - {quote: "Извършва аритметичните действия умножение и деление с числата до 1000 с едноцифрено число.", page: 2}
+    area: Числа
+    terms: [умножение]
+    requires: [g3.num.mul_sum]
+    order: 20
+    params: {max: 1000, ops: ["*"], digits: [2, 3], factors: [0, 9]}
+    mistakes: [carry_forgot, off_by_ten]
+
+  - id: g3.num.order_ops
+    title_bg: "Изрази с до три пресмятания"
+    quote: "Намира стойности на числени изрази до три пресмятания, като спазва реда на действията."
+    page: 4
+    area: Числа
+    terms: [ред на действие, числов израз]
+    requires: [g3.num.mul_1digit, g2.num.order_ops]
+    order: 21
+    params: {max: 1000, ops: ["+", "-", "*", "/"], factors: [2, 9], steps: 3}
+    mistakes: [order_ops]
+
+  - id: g3.model.compound
+    title_bg: "Съставни задачи с три пресмятания"
+    quote: "Решава съставна текстова задача с три пресмятания, зададена в права или косвена форма."
+    page: 4
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g3.model.relations, g3.num.mul_1digit, g1.meas.money_100]
+    order: 22
+    params: {max: 1000, steps: 3, factors: [2, 9], kinds: [groups_plus, times_total, more_times, price_change], units: [eur]}
+    mistakes: [wrong_op, one_step_only]
+
+  # --- 5. Деление на двуцифрено и трицифрено число с едноцифрено число
+  - id: g3.num.div_sum
+    title_bg: "Деление на сбор с число"
+    quote: "Обяснява делението на сбор с едноцифрено число."
+    page: 4
+    area: Числа
+    terms: [деление, разпределително свойство]
+    requires: [g3.num.mul_sum]
+    order: 23
+    params: {max: 1000, ops: ["/"]}
+
+  - id: g3.num.div_1digit
+    title_bg: "Дели с едноцифрено число"
+    quote: "Дели двуцифрено и трицифрено число с едноцифрено."
+    page: 4
+    area: Числа
+    terms: [деление]
+    requires: [g3.num.div_sum, g3.num.mul_1digit]
+    order: 24
+    params: {max: 1000, ops: ["/"], digits: [2, 3], factors: [2, 9]}
+    mistakes: [off_by_ten, neighbour_fact]
+
+  - id: g3.num.unknown_dividend
+    title_bg: "Неизвестно делимо"
+    quote: "Намира неизвестно делимо, като използва зависимостите между компонентите и"
+    page: 5
+    area: Числа
+    terms: [неизвестно делимо]
+    requires: [g3.num.div_1digit, g2.num.mul_parts]
+    order: 25
+    params: {max: 1000, ops: ["/"], digits: [2, 3], factors: [2, 9]}
+    mistakes: [wrong_op]
+
+  - id: g3.num.fractions
+    title_bg: "Половинка, третинка, четвъртинка, десетинка"
+    quote: "Разпознава половинката, третинката, четвъртинката и десетинката на дадено число като части от цяло и съответните им означения с дробно число – 1/2, 1/3, 1/4, 1/10."
+    page: 5
+    also:
+      - {quote: "Разпознава половинка, третинка, четвъртинка и десетинка като части от цяло.", page: 2}
+    area: Числа
+    terms: [половинка, третинка, четвъртинка, десетинка]
+    requires: [g3.num.div_1digit]
+    order: 26
+    params: {max: 1000, parts: [2, 3, 4, 10]}
+
+  - id: g3.meas.g_t
+    title_bg: "Грам и тон"
+    quote: "Познава мерните единици за маса грам и тон и връзките между грам (г) и килограм, килограм (кг) и тон (т)."
+    page: 5
+    area: Измерване
+    terms: [грам, тон]
+    requires: [g3.meas.unit_ops, g1.meas.kilogram]
+    order: 27
+    params: {max: 1000, units: [g, kg, t]}
+    mistakes: [unit_mix]
+
+  - id: g3.meas.second
+    title_bg: "Секунда"
+    quote: "Познава мерната единица за време секунда (сек.) и връзката с мерната единица минута."
+    page: 5
+    also:
+      - {quote: "Знае мерните единици за дължина (милиметър, километър), маса (грам, тон), време (век, секунда) и връзката между тях.", page: 2}
+    area: Измерване
+    terms: [секунда]
+    requires: [g2.meas.time_units]
+    order: 28
+    params: {max: 1000, units: [s, min, h]}
+    mistakes: [time_base]
+
+  - id: g3.model.four_ops
+    title_bg: "Задачи с четирите действия до 1000"
+    quote: "Решава съставни текстови задачи (до три пресмятания), зададени в права или косвена форма, като използва четирите аритметични действия с числата до 1000."
+    page: 5
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g3.model.compound, g3.num.div_1digit]
+    order: 29
+    params: {max: 1000, steps: 3, factors: [2, 9], kinds: [share, groups_plus, times_less, more_indirect, less_indirect, price_change], units: [eur]}
+    mistakes: [wrong_op, more_vs_times, indirect]
+
+  - id: g3.model.shop
+    title_bg: "Покупки и обиколки"
+    quote: "Знае да описва ситуации от заобикалящия го реален свят с математически модел (задачи от покупко-продажби и"
+    page: 2
+    area: Моделиране
+    terms: [евро, обиколка]
+    requires: [g3.model.compound, g1.meas.money_100, g2.meas.perimeter, g2.meas.dm_m]
+    order: 30
+    params: {max: 1000, steps: 2, factors: [2, 9], kinds: [price, price_change, perimeter_fence, perimeter_square], units: [eur, m], measure: true}
+    mistakes: [wrong_op]
+
+  - id: g3.model.info
+    title_bg: "Информация от таблици и чертежи"
+    quote: "Извлича информация от различни източници – таблици и чертежи."
+    page: 2
+    area: Моделиране
+    terms: [таблица]
+    requires: [g2.model.info, g3.num.compare_1000]
+    order: 31
+    params: {max: 1000}
+
+excluded:
+  - {quote: "Съставя текстови задачи по зададени данни.", page: 4, reason: "съставяне на задача — на хартия (раздел „Писмена работа“)"}
+  - {quote: "Съставя текстова задача по зададени или самостоятелно събрани данни.", page: 5, reason: "съставяне на задача — на хартия"}
+  - {quote: "Преобразува текстова задача.", page: 5, reason: "преобразуване на задача — на хартия"}
+  - {quote: "Обосновава получените резултати при решаването на даден проблем.", page: 2, reason: "обосноваване с думи — устно или на хартия"}
+
+terms:
+  - term: многоцифрено число
+    definition_bg: "Число с повече цифри, например трицифрено: от 100 до 999."
+    example: "345"
+  - term: хиляда
+    definition_bg: "Десет стотици: 1000."
+    example: "10 стотици = 1000"
+  - term: ред на стотиците
+    definition_bg: "Третата цифра отдясно наляво показва колко стотици има в числото."
+    example: "В 476 цифрата 4 е в реда на стотиците."
+  - term: права линия
+    definition_bg: "Права черта без начало и без край."
+    example: "права a"
+  - term: крива линия
+    definition_bg: "Линия, която не е права."
+    example: "〰"
+  - term: лъч
+    definition_bg: "Права черта с начало, но без край."
+    example: "лъч OA"
+  - term: неизвестно умаляемо
+    definition_bg: "Умаляемо, което не знаем. Намираме го, като съберем разликата и умалителя."
+    example: "x − 40 = 25, x = 25 + 40 = 65"
+  - term: ъгъл
+    definition_bg: "Два лъча с общо начало. Началото е връх, лъчите са рамене."
+    example: "ъгъл AOB"
+  - term: прав ъгъл
+    definition_bg: "Ъгъл като ъгъла на лист хартия."
+    example: "ъгълът на квадрата"
+  - term: остър ъгъл
+    definition_bg: "Ъгъл, по-малък от правия."
+    example: "върхът на ножица, леко отворена"
+  - term: тъп ъгъл
+    definition_bg: "Ъгъл, по-голям от правия, но още не права линия."
+    example: "отворен лаптоп, наклонен назад"
+  - term: милиметър
+    definition_bg: "Най-малкото деление на линията. Пишем мм. 1 см = 10 мм."
+    example: "Мравката е дълга около 5 мм."
+  - term: километър
+    definition_bg: "Мярка за голямо разстояние. Пишем км. 1 км = 1000 м."
+    example: "До селото има 3 км."
+  - term: правоъгълен триъгълник
+    definition_bg: "Триъгълник с един прав ъгъл."
+    example: "половинка от правоъгълник, срязан по диагонала"
+  - term: тъпоъгълен триъгълник
+    definition_bg: "Триъгълник с един тъп ъгъл."
+    example: "много плосък триъгълник"
+  - term: остроъгълен триъгълник
+    definition_bg: "Триъгълник, на който и трите ъгъла са остри."
+    example: "равностранният триъгълник"
+  - term: век
+    definition_bg: "100 години. Пишем в."
+    example: "1 в. = 100 г."
+  - term: разпределително свойство
+    definition_bg: "Сбор умножаваме с число, като умножим всяко събираемо и съберем."
+    example: "(20 + 3) · 4 = 20 · 4 + 3 · 4"
+  - term: неизвестно делимо
+    definition_bg: "Делимо, което не знаем. Намираме го, като умножим частното и делителя."
+    example: "x : 4 = 9, x = 9 · 4 = 36"
+  - term: грам
+    definition_bg: "Малка мярка за маса. Пишем г. 1 кг = 1000 г."
+    example: "Ябълката тежи около 200 г."
+  - term: тон
+    definition_bg: "Голяма мярка за маса. Пишем т. 1 т = 1000 кг."
+    example: "Колата тежи около 1 т."
+  - term: секунда
+    definition_bg: "Много кратка мярка за време. Пишем сек. 1 мин = 60 сек."
+    example: "Сърцето бие около веднъж в секунда."
+  - term: половинка
+    definition_bg: "Едната от две равни части на цялото. Пишем 1/2."
+    official: false
+    example: "1/2 от 10 е 5"
+  - term: третинка
+    definition_bg: "Едната от три равни части на цялото. Пишем 1/3."
+    official: false
+    example: "1/3 от 9 е 3"
+  - term: четвъртинка
+    definition_bg: "Едната от четири равни части на цялото. Пишем 1/4."
+    official: false
+    example: "1/4 от 12 е 3"
+  - term: десетинка
+    definition_bg: "Едната от десет равни части на цялото. Пишем 1/10."
+    official: false
+    example: "1/10 от 50 е 5"

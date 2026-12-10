@@ -9,7 +9,7 @@ const DAY = 86400000;
 export const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
 
 export function newProgress() {
-  return { skills: {}, items: {}, sessions: [], streak: { days: [], freezes: 2 } };
+  return { skills: {}, items: {}, facts: {}, sessions: [], streak: { days: [], freezes: 2 } };
 }
 
 function skillState(p, id) {
@@ -33,8 +33,34 @@ export function decay(p, now) {
   }
 }
 
+// --- facts: small sub-items (7 + 5, 6 · 8 …) with their own spaced repetition ------------------------------
+// A result may carry `fact`. A right answer moves the fact one box up, a wrong one back to box 0.
+export const FACT_DAYS = [0, 1, 2, 4, 9, 21];   // days until a fact in this box is due again
+
+export function recordFact(p, fact, correct, now) {
+  const f = ((p.facts ||= {})[fact] ||= { box: 0, last: 0, right: 0, wrong: 0 });
+  if (correct) { f.box = Math.min(f.box + 1, FACT_DAYS.length - 1); f.right++; }
+  else { f.box = 0; f.wrong++; }
+  f.last = now;
+}
+
+/** How much a fact wants to be practised now: weak and due facts most, new ones next, fresh ones little but never 0. */
+export function factWeight(f, now) {
+  if (!f) return 2;
+  if (f.box === 0) return 6;
+  return now - f.last >= FACT_DAYS[f.box] * DAY ? 3 : 0.15;
+}
+
+/** Pick one of `keys` (fact ids) by weight; `facts` is progress.facts. */
+export function pickFact(rng, keys, facts = {}, now = Date.now()) {
+  const w = keys.map((k) => factWeight(facts[k], now));
+  let x = rng.next() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x < 0) return keys[i]; }
+  return keys[keys.length - 1];
+}
+
 /**
- * Record one finished session. results: [{skill, game, key, correct}].
+ * Record one finished session. results: [{skill, game, key, correct, fact?}].
  * Per skill: +1 level for ≥80% correct; a level above 3 needs success in ≥3 game types on ≥3 days.
  * Returns {skillId: {before, after}}.
  */
@@ -51,6 +77,7 @@ export function recordSession(p, results, now, kind = 'normal') {
     r.correct ? st.right++ : st.wrong++;
     const g = (st.byGame[r.game] ||= { right: 0, wrong: 0 });
     r.correct ? g.right++ : g.wrong++;
+    if (r.fact) recordFact(p, r.fact, r.correct, now);
   }
   const changes = {};
   for (const [id, s] of Object.entries(per)) {

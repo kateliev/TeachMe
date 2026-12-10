@@ -5,6 +5,7 @@
 grade: 1
 source: sources/up_i_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_i_bel.pdf
+required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
 skills:
   - id: g1.phon.sound_letter

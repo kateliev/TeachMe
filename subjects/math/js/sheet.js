@@ -8,8 +8,8 @@ const LANG = document.documentElement.lang || 'bg';
 async function start() {
   const t = await strings(LANG);
   const entry = SHEETS.find((s) => s.id === new URLSearchParams(location.search).get('id'));
-  if (!entry) { location.replace('index.html'); return; }
+  if (!entry) { location.replace('sheets.html'); return; }
   const { sheet } = await entry.load();
-  await startSheet(sheet, { t, back: { href: 'index.html', label: t('subject.title') } });
+  await startSheet(sheet, { t, back: { href: 'sheets.html', label: t('sheets.title') } });
 }
 start();

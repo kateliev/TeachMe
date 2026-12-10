@@ -1,14 +1,9 @@
 /*! TeachMe — Български език · daily word and daily groups · PolyForm Noncommercial 1.0.0 */
-import { makeRng } from '../../../shared/js/core/rng.js';
+import { makeRng, daySeed } from '../../../shared/js/core/rng.js';
 import { generate } from './games/index.js';
 import { choice } from './games/util.js';
 
-/** The same seed for everyone on the same day (and profile), so the puzzle does not change on reload. */
-export function daySeed(day, salt = '') {
-  let x = 2166136261;
-  for (const c of day + salt) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); }
-  return x >>> 0;
-}
+export { daySeed };
 
 /** Word of the day: a 4–6 letter common noun the child's grade can have; plus one follow-up question. */
 export function wordOfDay(lex, grade, day, open) {

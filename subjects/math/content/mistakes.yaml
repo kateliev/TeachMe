@@ -1,0 +1,18 @@
+# Short hints shown when a wrong answer matches a known mistake. Skills list the rules they use (`mistakes:` in the
+# curriculum). Drafted by the agent; the owner verifies the wording.
+verified: false
+mistakes:
+  off_by_one: "Почти! Преброй още веднъж."
+  off_by_ten: "Провери преминаването през десетицата."
+  off_by_hundred: "Провери преминаването през стотицата."
+  swapped_digits: "Внимавай кои цифри са десетици и кои — единици."
+  wrong_op: "Провери действието: кой знак трябва тук?"
+  carry_forgot: "Не забравяй числото, което се пренася в следващия ред."
+  neighbour_fact: "Близо си! Провери пак сметката."
+  order_ops: "Спомни си реда на действията: първо скобите, после · и :, накрая + и −."
+  more_vs_times: "„С 3 повече“ значи + 3. „3 пъти повече“ значи · 3."
+  indirect: "Прочети пак: кой има повече? Ако А има с 3 повече от Б, то Б има с 3 по-малко от А."
+  one_step_only: "Това е само първата стъпка. Какво пита въпросът?"
+  missing_side: "Събери дължините на всички страни, не само на две."
+  unit_mix: "Провери колко малки мерки има в една голяма."
+  time_base: "Времето не се брои по 10: 1 ч = 60 мин, 1 денонощие = 24 ч, 1 година = 12 месеца."

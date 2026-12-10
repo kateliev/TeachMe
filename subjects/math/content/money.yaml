@@ -1,0 +1,21 @@
+# Coins and banknotes. The grade-I programme (changed 29.01.2026) names евро and евроцент/цент.
+# `value` is in cents. Pictures are simple generic drawings made in code (js/draw.js), not the official designs.
+# Another currency (BGN) can be added as a second block with the same shape.
+verified: false
+currency: EUR
+main: {sg: евро, count: евро, symbol: €}
+cent: {sg: цент, count: цента}
+items:
+  - {value: 1, kind: coin}
+  - {value: 2, kind: coin}
+  - {value: 5, kind: coin}
+  - {value: 10, kind: coin}
+  - {value: 20, kind: coin}
+  - {value: 50, kind: coin}
+  - {value: 100, kind: coin}
+  - {value: 200, kind: coin}
+  - {value: 500, kind: note}
+  - {value: 1000, kind: note}
+  - {value: 2000, kind: note}
+  - {value: 5000, kind: note}
+  - {value: 10000, kind: note}

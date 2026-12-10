@@ -1,0 +1,325 @@
+/*! TeachMe — Математика · on-screen manipulatives as SVG: dots, blocks, number line, clock, money, ruler, shapes · PolyForm Noncommercial 1.0.0 */
+// Every function returns markup made from numbers only (no text from the data), for item.figure.
+// Strokes use currentColor; fills use the classes in shared/css/app.css (.shade, .accent, .coin, .note, .muted-fill).
+import { polygon, n2 } from './sheets/figures.js';
+import { num } from './arith.js';
+
+export const svg = (w, h, body, cls = '') => `<svg viewBox="0 0 ${n2(w)} ${n2(h)}" class="${cls}" font-size="5" aria-hidden="true">${body}</svg>`;
+const line = (x1, y1, x2, y2, w = 0.6, extra = '') => `<line x1="${n2(x1)}" y1="${n2(y1)}" x2="${n2(x2)}" y2="${n2(y2)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"${extra}/>`;
+const text = (x, y, s, size = 5, extra = '', anchor = 'middle') => `<text x="${n2(x)}" y="${n2(y)}" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central"${extra}>${s}</text>`;
+const circle = (x, y, r, cls = '', extra = '') => `<circle cx="${n2(x)}" cy="${n2(y)}" r="${n2(r)}" class="${cls}"${extra}/>`;
+
+/** n counters in rows of five (a "ten frame" feel); `cls` per counter, e.g. a second colour for the added ones. */
+export function dots(n, { per = 5, marked = 0 } = {}) {
+  const R = 4, G = 11, rows = Math.max(1, Math.ceil(n / per));
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = 7 + (i % per) * G + (i % per >= 5 ? 4 : 0), y = 7 + Math.floor(i / per) * G;
+    s += circle(x, y, R, i >= n - marked ? 'shade' : 'accent', ' stroke="currentColor" stroke-width="0.4"');
+  }
+  return svg(Math.min(n, per) * G + 4 + (per > 5 && n > 5 ? 4 : 0), rows * G + 3, s);
+}
+
+/** Two groups of counters, for "5 and 3" or comparing. */
+export function twoGroups(a, b) {
+  const g = (n, ox, cls) => Array.from({ length: n }, (_, i) => circle(ox + 6 + (i % 5) * 9, 6 + Math.floor(i / 5) * 9, 3.4, cls, ' stroke="currentColor" stroke-width="0.4"')).join('');
+  const w = 5 * 9 + 6, h = Math.max(Math.ceil(a / 5), Math.ceil(b / 5), 1) * 9 + 3;
+  return svg(2 * w + 8, h, g(a, 0, 'accent') + line(w + 4, 1, w + 4, h - 1, 0.4, ' stroke-dasharray="1.5 1.5"') + g(b, w + 8, 'shade'));
+}
+
+/** Base-ten blocks: hundreds (10 × 10 squares), tens (rods) and units (cubes). */
+export function blocks(n) {
+  const H = Math.floor(n / 100), T = Math.floor((n % 100) / 10), U = n % 10, c = 2.4;
+  let s = '', x = 2;
+  for (let i = 0; i < H; i++) {
+    s += `<rect x="${n2(x)}" y="2" width="${10 * c}" height="${10 * c}" class="shade" stroke="currentColor" stroke-width="0.4"/>`;
+    for (let k = 1; k < 10; k++) s += line(x + k * c, 2, x + k * c, 2 + 10 * c, 0.15) + line(x, 2 + k * c, x + 10 * c, 2 + k * c, 0.15);
+    x += 10 * c + 3;
+  }
+  for (let i = 0; i < T; i++) {
+    s += `<rect x="${n2(x)}" y="2" width="${c}" height="${10 * c}" class="accent" stroke="currentColor" stroke-width="0.4" fill-opacity="0.75"/>`;
+    for (let k = 1; k < 10; k++) s += line(x, 2 + k * c, x + c, 2 + k * c, 0.15);
+    x += c + 1.6;
+  }
+  if (T) x += 2;
+  for (let i = 0; i < U; i++) {
+    s += `<rect x="${n2(x + (i % 2) * (c + 1))}" y="${n2(2 + 10 * c - c - Math.floor(i / 2) * (c + 1))}" width="${c}" height="${c}" class="muted-fill" stroke="currentColor" stroke-width="0.4"/>`;
+  }
+  if (U) x += 2 * (c + 1);
+  return svg(Math.max(x + 2, 30), 10 * c + 4, s);
+}
+
+/**
+ * A number line from `from` to `to`, a tick every `step`, labels every `label` (default: every tick, or the ends).
+ * marks: [{v, text}] numbers shown; point: v marked with "?"; jumps: [{from, to, text}] arcs above the line.
+ */
+export function numberLine({ from, to, step = 1, label = null, marks = [], point = null, jumps = [], showAll = false }) {
+  const W = 200, L = 8, Rr = W - 8, y = 30;
+  const X = (v) => L + ((v - from) / (to - from)) * (Rr - L);
+  const ticks = Math.round((to - from) / step);
+  const lab = label ?? (ticks <= 20 ? step : (to - from) / 2);
+  let s = line(L - 4, y, Rr + 4, y, 0.6) + `<path d="M ${Rr + 4} ${y} l -2.5 -1.6 v 3.2 z" fill="currentColor"/>`;
+  const fs = ticks > 15 ? 4 : 5;
+  for (let i = 0; i <= ticks; i++) {
+    const v = from + i * step, x = X(v), big = (v - from) % lab === 0;
+    s += line(x, y - (big ? 3 : 2), x, y + (big ? 3 : 2), big ? 0.5 : 0.35);
+    const shown = marks.find((m) => m.v === v);
+    if (shown) s += text(x, y + 8, shown.text ?? num(v), fs, ' font-weight="700"');
+    else if (point !== v && (showAll || (big && !marks.length) || v === from || v === to)) s += text(x, y + 8, num(v), fs);
+  }
+  if (point != null) s += circle(X(point), y, 2, 'accent') + text(X(point), y + 9, '?', 6, ' font-weight="700"');
+  for (const j of jumps) {
+    const x1 = X(j.from), x2 = X(j.to), mx = (x1 + x2) / 2, hh = Math.min(18, 6 + Math.abs(x2 - x1) / 4);
+    s += `<path d="M ${n2(x1)} ${y - 3} Q ${n2(mx)} ${n2(y - 3 - 2 * hh)} ${n2(x2)} ${y - 3}" fill="none" class="accent-stroke" stroke="currentColor" stroke-width="0.7"/>`;
+    s += `<path d="M ${n2(x2)} ${y - 3} l ${x2 > x1 ? -2.4 : 2.4} -2 l ${x2 > x1 ? 0.6 : -0.6} 2.8 z" fill="currentColor"/>`;
+    if (j.text) s += text(mx, y - 4 - hh, j.text, 4.5, ' font-weight="700"');
+  }
+  return svg(W, 44, s);
+}
+
+/** An analog clock showing h:m. */
+export function clock(h, m) {
+  const C = 30, R = 26;
+  let s = circle(C, C, R, 'muted-fill', ' stroke="currentColor" stroke-width="1"');
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * 2 * Math.PI, big = i % 5 === 0;
+    s += line(C + Math.sin(a) * (R - (big ? 3.5 : 1.5)), C - Math.cos(a) * (R - (big ? 3.5 : 1.5)), C + Math.sin(a) * (R - 0.6), C - Math.cos(a) * (R - 0.6), big ? 0.7 : 0.25);
+  }
+  for (let i = 1; i <= 12; i++) {
+    const a = (i / 12) * 2 * Math.PI;
+    s += text(C + Math.sin(a) * (R - 8), C - Math.cos(a) * (R - 8), i, 5);
+  }
+  const ah = (((h % 12) + m / 60) / 12) * 2 * Math.PI, am = (m / 60) * 2 * Math.PI;
+  s += line(C, C, C + Math.sin(ah) * 13, C - Math.cos(ah) * 13, 2.2);
+  s += line(C, C, C + Math.sin(am) * 20, C - Math.cos(am) * 20, 1.2, ' class="accent-stroke"');
+  s += circle(C, C, 1.6, '', ' fill="currentColor"');
+  return svg(60, 60, s);
+}
+
+const coinLabel = (v) => (v >= 100 ? [`${v / 100}`, 'евро'] : [`${v}`, v === 1 ? 'цент' : 'цента']);
+/** Coins and notes (values in cents), generic drawings. */
+export function money(values) {
+  let s = '', x = 2, rowH = 0;
+  const items = values.map((v) => {
+    const [a, b] = coinLabel(v);
+    if (v >= 500) return { w: 40, h: 22, body: (ox) => `<rect x="${ox}" y="2" width="38" height="20" rx="2" class="note" stroke-width="0.6"/>` + text(ox + 19, 10, a, 8, ' font-weight="700"') + text(ox + 19, 17.5, b, 4) };
+    const r = v >= 100 ? 10 : v >= 10 ? 9 : 7.5;
+    return { w: 2 * r + 2, h: 2 * r + 4, body: (ox) => circle(ox + r, 2 + r, r, v >= 10 && v < 100 ? 'coin gold' : 'coin', ' stroke-width="0.7"') + text(ox + r, 2 + r - 1.6, a, r > 8 ? 7 : 6, ' font-weight="700"') + text(ox + r, 2 + r + 4.4, b, 3.2) };
+  });
+  for (const it of items) { s += it.body(x); x += it.w + 2; rowH = Math.max(rowH, it.h); }
+  return svg(x, rowH + 2, s);
+}
+
+/**
+ * A segment of `len` cm (or mm when mm = true) above a ruler. start: where on the ruler it begins (0 for a fair
+ * measurement; another start is the classic trick). Scale: 1 cm = 10 units.
+ */
+export function ruler(len, { start = 0, total = null, mm = false, unitText = 'см' } = {}) {
+  const cmLen = mm ? len / 10 : len;
+  const T = total ?? Math.max(10, Math.ceil(start + cmLen) + 1), S = 10, ox = 6, W = T * S + 12;
+  let s = `<rect x="${ox - 3}" y="18" width="${T * S + 6}" height="16" rx="1.5" class="muted-fill" stroke="currentColor" stroke-width="0.4"/>`;
+  for (let i = 0; i <= T * 10; i++) {
+    const x = ox + i, big = i % 10 === 0, half = i % 5 === 0;
+    if (!mm && !big && !half) continue;
+    s += line(x, 18, x, 18 + (big ? 6 : half ? 4.5 : 2.5), big ? 0.4 : 0.2);
+    if (big) s += text(x, 28.5, i / 10, 4);
+  }
+  s += text(ox + T * S - 4, 31.5, unitText, 3);
+  const x1 = ox + start * S, x2 = x1 + cmLen * S;
+  s += line(x1, 12, x2, 12, 1.2, ' class="accent-stroke"') + circle(x1, 12, 1.2, '', ' fill="currentColor"') + circle(x2, 12, 1.2, '', ' fill="currentColor"');
+  s += line(x1, 12, x1, 18, 0.2, ' stroke-dasharray="1 1"') + line(x2, 12, x2, 18, 0.2, ' stroke-dasharray="1 1"');
+  return svg(W, 36, s);
+}
+
+/** A segment drawn on squared paper, `len` squares long (1 square = 1 cm), for "how long is it?". */
+export function gridSegment(len, { cols = 12, rows = 3, vertical = false } = {}) {
+  const S = 8, W = cols * S + 4, H = rows * S + 4;
+  let s = '';
+  for (let x = 0; x <= cols; x++) s += line(2 + x * S, 2, 2 + x * S, H - 2, 0.2, ' opacity="0.5"');
+  for (let y = 0; y <= rows; y++) s += line(2, 2 + y * S, W - 2, 2 + y * S, 0.2, ' opacity="0.5"');
+  const x0 = 2 + S * Math.floor((cols - (vertical ? 0 : len)) / 2), y0 = 2 + S * Math.floor((rows - (vertical ? len : 0)) / 2) + (vertical ? 0 : S);
+  const x1 = vertical ? x0 : x0 + len * S, y1 = vertical ? y0 + len * S : y0;
+  s += line(x0, y0, x1, y1, 1.4, ' class="accent-stroke"') + circle(x0, y0, 1.4, '', ' fill="currentColor"') + circle(x1, y1, 1.4, '', ' fill="currentColor"');
+  return svg(W, H, s);
+}
+
+// --- shapes ------------------------------------------------------------------------------------------------
+const D = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+/** The angle at vertex o (degrees). */
+export const angleAt = (a, o, b) => {
+  const u = [a[0] - o[0], a[1] - o[1]], v = [b[0] - o[0], b[1] - o[1]];
+  return (Math.acos((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI;
+};
+export const sidesOf = (pts) => pts.map((p, i) => D(p, pts[(i + 1) % pts.length]));
+export const anglesOf = (pts) => pts.map((p, i) => angleAt(pts[(i + pts.length - 1) % pts.length], p, pts[(i + 1) % pts.length]));
+
+const rot = (pts, a) => pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+/** Triangle points of a kind: by sides (equilateral, isosceles, scalene) or by angles (right, acute, obtuse). */
+export function trianglePts(kind, rng) {
+  for (let t = 0; t < 200; t++) {
+    let pts;
+    switch (kind) {
+      case 'equilateral': pts = [[0, 0], [30, 0], [15, 15 * Math.sqrt(3)]]; break;
+      case 'isosceles': { const b = 18 + rng.int(14), hh = 18 + rng.int(16); pts = [[0, 0], [b, 0], [b / 2, -hh]]; break; }
+      case 'scalene': pts = [[0, 0], [24 + rng.int(14), 0], [6 + rng.int(22), -(14 + rng.int(18))]]; break;
+      case 'right': { const a = 16 + rng.int(18), b = 14 + rng.int(16); pts = [[0, 0], [a, 0], [0, -b]]; break; }
+      case 'acute': pts = [[0, 0], [28 + rng.int(8), 0], [10 + rng.int(14), -(22 + rng.int(10))]]; break;
+      case 'obtuse': pts = [[0, 0], [24 + rng.int(12), 0], [-(6 + rng.int(12)), -(9 + rng.int(10))]]; break;
+      default: throw new Error(kind);
+    }
+    pts = rot(pts, (rng.int(4) * Math.PI) / 2 + (kind === 'right' ? 0 : (rng.next() - 0.5) * 0.5));
+    if (triangleKind(pts, kind)) return pts;
+  }
+  throw new Error(`no triangle ${kind}`);
+}
+
+/** Does the triangle match its declared kind (with a tolerance that keeps every kind clearly visible)? */
+export function triangleKind(pts, kind) {
+  const s = sidesOf(pts).sort((a, b) => a - b), a = anglesOf(pts);
+  const eq = (x, y) => Math.abs(x - y) / Math.max(x, y) < 0.01, far = (x, y) => Math.abs(x - y) / Math.max(x, y) > 0.12;
+  switch (kind) {
+    case 'equilateral': return eq(s[0], s[2]);
+    case 'isosceles': return (eq(s[0], s[1]) || eq(s[1], s[2])) && !eq(s[0], s[2]) && far(s[0], s[2]);
+    case 'scalene': return far(s[0], s[1]) && far(s[1], s[2]);
+    case 'right': return a.some((x) => Math.abs(x - 90) < 0.5);
+    case 'acute': return a.every((x) => x < 78);
+    case 'obtuse': return a.some((x) => x > 102);
+    default: return false;
+  }
+}
+
+/** A polygon figure from points (any units), scaled into a box, with optional side labels and equal-side ticks. */
+export function figure(pts, o = {}) {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const w = Math.max(...xs) - Math.min(...xs) || 1, h = Math.max(...ys) - Math.min(...ys) || 1;
+  const k = Math.min(70 / w, 46 / h), M = 9;
+  const q = pts.map(([x, y]) => [M + (x - Math.min(...xs)) * k, M + (y - Math.min(...ys)) * k]);
+  const right = o.rightAngles ? q.map((p, i) => (Math.abs(angleAt(q[(i + q.length - 1) % q.length], p, q[(i + 1) % q.length]) - 90) < 0.5 ? rightMark(q[(i + q.length - 1) % q.length], p, q[(i + 1) % q.length]) : '')).join('') : '';
+  return svg(w * k + 2 * M, h * k + 2 * M, polygon(q, { fill: o.fill || 'none', labels: o.labels, ticks: o.ticks, vlabels: o.vlabels }) + right, 'shape');
+}
+
+function rightMark(a, o, b, r = 3) {
+  const u = [(a[0] - o[0]) / D(a, o), (a[1] - o[1]) / D(a, o)], v = [(b[0] - o[0]) / D(b, o), (b[1] - o[1]) / D(b, o)];
+  const p1 = [o[0] + u[0] * r, o[1] + u[1] * r], p2 = [p1[0] + v[0] * r, p1[1] + v[1] * r], p3 = [o[0] + v[0] * r, o[1] + v[1] * r];
+  return `<polyline points="${[p1, p2, p3].map((p) => p.map(n2).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="0.35"/>`;
+}
+
+/** Simple shapes by name, for recognising them. */
+export function shape(name, rng) {
+  const jit = () => (rng ? rng.next() * 0.6 - 0.3 : 0);
+  switch (name) {
+    case 'circle': return svg(60, 50, circle(30, 25, 18 + 4 * jit(), '', ' fill="none" stroke="currentColor" stroke-width="0.8"'), 'shape');
+    case 'square': return figure(rot([[0, 0], [30, 0], [30, 30], [0, 30]], rng && rng.chance(0.3) ? Math.PI / 4 : 0), { rightAngles: true });
+    case 'rectangle': { const w = 40 + 8 * jit(), h = 20 + 6 * jit(); return figure([[0, 0], [w, 0], [w, h], [0, h]], { rightAngles: true }); }
+    case 'triangle': return figure(trianglePts(rng ? rng.pick(['scalene', 'isosceles', 'right', 'acute']) : 'acute', rng || { int: () => 0, next: () => 0.5 }));
+    case 'segment': return linear('segment');
+    default: throw new Error(name);
+  }
+}
+
+/** A straight line (no ends), a ray (one end), a segment (two ends) or a curve, with letters. */
+export function linear(kind, letters = ['A', 'B']) {
+  const y = 20;
+  let s = '';
+  if (kind === 'curve') s = `<path d="M 8 26 C 30 2, 50 38, 70 14 S 100 10, 112 22" fill="none" stroke="currentColor" stroke-width="0.9"/>`;
+  else {
+    const x1 = kind === 'line' || kind === 'ray' ? 4 : 20, x2 = kind === 'segment' ? 100 : 116;
+    s = line(kind === 'ray' ? 20 : x1, y, x2, y, 0.9);
+    if (kind === 'segment' || kind === 'ray') s += circle(20, y, 1.4, '', ' fill="currentColor"') + text(20, y + 7, letters[0], 5.5);
+    if (kind === 'segment') s += circle(100, y, 1.4, '', ' fill="currentColor"') + text(100, y + 7, letters[1], 5.5);
+    if (kind === 'ray') s += circle(70, y, 1.4, '', ' fill="currentColor"') + text(70, y + 7, letters[1], 5.5) + `<path d="M 118 ${y} l -3 -1.8 v 3.6 z" fill="currentColor"/>`;
+    if (kind === 'line') s += text(110, y - 6, 'a', 5.5, ' font-style="italic"') + `<path d="M 118 ${y} l -3 -1.8 v 3.6 z" fill="currentColor"/><path d="M 2 ${y} l 3 -1.8 v 3.6 z" fill="currentColor"/>`;
+  }
+  return svg(120, 34, s, 'shape');
+}
+
+/** An angle of a kind (right, acute, obtuse), vertex O, arms OA and OB. */
+export function angle(kind, rng) {
+  const deg = kind === 'right' ? 90 : kind === 'acute' ? 30 + rng.int(40) : 110 + rng.int(45);
+  const base = rng.int(4) * 90 + (kind === 'right' ? 0 : rng.int(30) - 15);
+  const r = (d) => (d * Math.PI) / 180, O = [40, 34], L = 28;
+  const A = [O[0] + L * Math.cos(r(base)), O[1] - L * Math.sin(r(base))], B = [O[0] + L * Math.cos(r(base + deg)), O[1] - L * Math.sin(r(base + deg))];
+  let s = line(...O, ...A, 0.8) + line(...O, ...B, 0.8) + circle(...O, 1.2, '', ' fill="currentColor"');
+  if (kind === 'right') s += rightMark(A, O, B, 4);
+  else s += `<path d="M ${n2(O[0] + 7 * Math.cos(r(base)))} ${n2(O[1] - 7 * Math.sin(r(base)))} A 7 7 0 0 0 ${n2(O[0] + 7 * Math.cos(r(base + deg)))} ${n2(O[1] - 7 * Math.sin(r(base + deg)))}" fill="none" stroke="currentColor" stroke-width="0.4"/>`;
+  return { markup: svg(80, 68, s, 'shape'), deg };
+}
+
+/** A shape cut into `parts` equal parts with `shaded` of them shaded: circle (sectors) or bar. */
+export function fraction(parts, shaded = 1, kind = 'circle') {
+  let s = '';
+  if (kind === 'circle') {
+    const C = 25, R = 21;
+    for (let i = 0; i < parts; i++) {
+      const a0 = (i / parts) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / parts) * 2 * Math.PI - Math.PI / 2;
+      const p0 = [C + R * Math.cos(a0), C + R * Math.sin(a0)], p1 = [C + R * Math.cos(a1), C + R * Math.sin(a1)];
+      s += `<path d="M ${C} ${C} L ${n2(p0[0])} ${n2(p0[1])} A ${R} ${R} 0 ${parts === 1 ? 1 : 0} 1 ${n2(p1[0])} ${n2(p1[1])} Z" class="${i < shaded ? 'shade' : 'muted-fill'}" stroke="currentColor" stroke-width="0.6"/>`;
+    }
+    return svg(50, 50, s);
+  }
+  const W = 100, H = 18;
+  for (let i = 0; i < parts; i++) s += `<rect x="${n2(2 + (i * W) / parts)}" y="2" width="${n2(W / parts)}" height="${H}" class="${i < shaded ? 'shade' : 'muted-fill'}" stroke="currentColor" stroke-width="0.6"/>`;
+  return svg(W + 4, H + 4, s);
+}
+
+/** Bar model: bars [{len (units), label, brace?: {from, to, text}}], one per row, with a name on the left. */
+export function bars(rows, unit = 4) {
+  const max = Math.max(...rows.map((r) => r.len + (r.extra || 0)));
+  const k = Math.min(unit, 80 / max), ox = rows.some((r) => r.name) ? 30 : 4;
+  let s = '', y = 4;
+  for (const r of rows) {
+    s += text(ox - 3, y + 5, r.name, 5, '', 'end');
+    const parts = r.parts || [r.len];
+    let x = ox;
+    parts.forEach((p, i) => { s += `<rect x="${n2(x)}" y="${y}" width="${n2(p * k)}" height="10" class="${i % 2 ? 'shade' : 'accent'}" fill-opacity="0.6" stroke="currentColor" stroke-width="0.5"/>`; x += p * k; });
+    if (r.extra) s += `<rect x="${n2(x)}" y="${y}" width="${n2(r.extra * k)}" height="10" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1.5 1.2"/>`;
+    if (r.brace) {
+      const x1 = ox + r.brace.from * k, x2 = ox + r.brace.to * k;
+      s += `<path d="M ${n2(x1)} ${y + 12} q 0 2 2 2 h ${n2(Math.max(0, (x2 - x1) / 2 - 4))} l 2 2 l 2 -2 h ${n2(Math.max(0, (x2 - x1) / 2 - 4))} q 2 0 2 -2" fill="none" stroke="currentColor" stroke-width="0.4"/>`;
+      s += text((x1 + x2) / 2, y + 20.5, r.brace.text, 5, ' font-weight="700"');
+      y += 10;
+    }
+    y += 15;
+  }
+  return svg(ox + max * k + 6, y, s);
+}
+
+/** A small table (HTML). head: column titles; rows: arrays of cells. Cells are numbers or short words from code. */
+export function table(head, rows) {
+  const esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  return `<table><thead><tr>${head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td>${esc(x)}</td>` : `<th>${esc(x)}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/** A picture chart: one row per name, `icon` symbols (a few letters or an emoji) repeated `n` times. */
+export function pictureChart(rows, symbol) {
+  return `<table class="chart">${rows.map(([name, n]) => `<tr><th>${name}</th><td style="text-align:left;letter-spacing:2px">${symbol.repeat(n)}</td></tr>`).join('')}</table>`;
+}
+
+/** A written column calculation (+, −, ·) with the result row empty. */
+export function column(a, op, b) {
+  const w = Math.max(String(a).length, String(b).length, String(op === '*' ? a * b : op === '+' ? a + b : a - b).length) + 1;
+  const pad = (x) => String(x).padStart(w, ' ').split('');
+  const row = (cells, cls = '') => `<tr class="${cls}">${cells.map((c) => `<td>${c === ' ' ? '' : c}</td>`).join('')}</tr>`;
+  const sym = { '+': '+', '-': '−', '*': '·' }[op];
+  const second = pad(b);
+  second[0] = sym;
+  return `<table class="column-calc">${row(pad(a))}${row(second, 'line')}${row(Array(w).fill(' '), 'res')}</table>`;
+}
+
+/** A polygon on squared paper: pts in squares, with optional vertex letters. */
+export function gridPoly(pts, { cols = 12, rows = 8, letters = null, closed = true } = {}) {
+  const S = 8, M = 4, W = cols * S + 2 * M, H = rows * S + 2 * M;
+  let s = '';
+  for (let x = 0; x <= cols; x++) s += line(M + x * S, M, M + x * S, H - M, 0.2, ' opacity="0.5"');
+  for (let y = 0; y <= rows; y++) s += line(M, M + y * S, W - M, M + y * S, 0.2, ' opacity="0.5"');
+  const q = pts.map(([x, y]) => [M + x * S, M + y * S]);
+  s += `<${closed ? 'polygon' : 'polyline'} points="${q.map((p) => p.map(n2).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.1" class="accent-stroke" stroke-linejoin="round"/>`;
+  if (letters) {
+    const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cy = q.reduce((a, p) => a + p[1], 0) / q.length;
+    q.forEach((p, i) => {
+      const dx = p[0] - cx, dy = p[1] - cy, L = Math.hypot(dx, dy) || 1;
+      s += circle(p[0], p[1], 1.1, '', ' fill="currentColor"') + text(p[0] + (dx / L) * 4.5, p[1] + (dy / L) * 4.5, letters[i], 5, ' font-weight="700"');
+    });
+  }
+  return svg(W, H, s);
+}

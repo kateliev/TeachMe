@@ -14,7 +14,9 @@ import yaml
 
 ID_RE = re.compile(r"^g\d+\.[a-z]+\.[a-z0-9_]+$")
 SKILL_KEYS = {"id", "title_bg", "quote", "page", "also", "terms", "requires", "order",
-              "lexicon_needs", "blocked", "nvo"}
+              "lexicon_needs", "blocked", "nvo",
+              "area", "params", "facts", "mistakes"}   # mathematics: area of the programme, number ranges, facts, hints
+REQUIRED = ("title_bg", "quote", "page", "terms", "requires", "order")
 
 
 def load(root: pathlib.Path) -> list[dict]:
@@ -103,7 +105,7 @@ def check(root: pathlib.Path, grades: list[dict] | None = None, check_quotes: bo
             seen_ids.add(sid)
             if not ID_RE.match(sid) or not sid.startswith(f"g{g['grade']}."):
                 errs.append(f"{sid}: id must look like g{g['grade']}.<area>.<name>")
-            for k in ("title_bg", "quote", "page", "terms", "requires", "order", "lexicon_needs"):
+            for k in REQUIRED + tuple(g.get("required_keys", [])):
                 if k not in s:
                     errs.append(f"{sid}: missing {k}")
             extra = set(s) - SKILL_KEYS

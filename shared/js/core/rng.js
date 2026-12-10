@@ -27,3 +27,10 @@ export function makeRng(seed = Date.now()) {
   };
   return rng;
 }
+
+/** The same seed for everyone on the same day (plus a salt), so a daily puzzle does not change on reload. */
+export function daySeed(day, salt = '') {
+  let x = 2166136261;
+  for (const c of day + salt) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); }
+  return x >>> 0;
+}

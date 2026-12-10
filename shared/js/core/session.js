@@ -54,12 +54,12 @@ export function composeSession({ skills, registry, data = {}, progress, profile,
   for (const sid of plan) {
     let item = null;
     for (const g of pickGame(registry, sid, prev, used, progress, rng)) {
-      item = generate(g, sid, { ...data, skills, rng, recent, used: usedWords });
+      item = generate(g, sid, { ...data, skills, rng, recent, facts: progress.facts || {}, now, used: usedWords });
       if (item) break;
     }
     if (!item) {
       for (const g of pickGame(registry, sid, prev, used, progress, rng)) {
-        item = generate(g, sid, { ...data, skills, rng, recent, used: usedWords, allowRepeat: true });
+        item = generate(g, sid, { ...data, skills, rng, recent, facts: progress.facts || {}, now, used: usedWords, allowRepeat: true });
         if (item) break;
       }
     }
@@ -74,17 +74,17 @@ export function composeSession({ skills, registry, data = {}, progress, profile,
   for (let t = 0; items.length < want && t < 40 && P.ids.length; t++) {
     const sid = rng.pick(P.ids);
     const g = pickGame(registry, sid, prev, used, progress, rng)[0];
-    const item = generate(g, sid, { ...data, skills, rng, recent, used: usedWords });
+    const item = generate(g, sid, { ...data, skills, rng, recent, facts: progress.facts || {}, now, used: usedWords });
     if (!item) continue;
     item.words.forEach((w) => usedWords.add(w));
     used[item.game] = (used[item.game] || 0) + 1;
     prev = item.game;
     items.push(item);
   }
-  ensureVariety(items, { registry, data, skills, rng, recent, usedWords });
+  ensureVariety(items, { registry, data, skills, rng, recent, usedWords, facts: progress.facts || {}, now });
   const ordered = noRepeatsInRow(items, rng);
   if (withBoss && kind === 'normal') {
-    const b = registry.boss({ ...data, skills, rng }, P.open);
+    const b = registry.boss({ ...data, skills, rng, facts: progress.facts || {}, now }, P.open);
     if (b) ordered.push(b);
   }
   return { items: ordered, pools: P, kind };
@@ -99,7 +99,7 @@ function ensureVariety(items, c) {
     if (counts[items[i].game] < 2) continue;
     for (const g of c.registry.gamesFor(items[i].skill)) {
       if (kinds().has(g)) continue;
-      const it = c.registry.generate(g, items[i].skill, { ...c.data, skills: c.skills, rng: c.rng, recent: c.recent, used: c.usedWords, allowRepeat: true });
+      const it = c.registry.generate(g, items[i].skill, { ...c.data, skills: c.skills, rng: c.rng, recent: c.recent, facts: c.facts, now: c.now, used: c.usedWords, allowRepeat: true });
       if (it) { items[i] = it; break; }
     }
   }

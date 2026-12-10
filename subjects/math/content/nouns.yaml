@@ -1,0 +1,71 @@
+# Nouns for word problems. Drafted by the agent; the owner verifies every form (`verified: true`, never set by the agent).
+#   sg     one thing:                1 молив, 1 ябълка
+#   pl     plural:                   моливи, ябълки
+#   count  after a number or "колко" (бройна форма). Masculine non-persons take it ("5 молива", "колко молива");
+#          feminine, neuter and male persons use the plural ("5 ябълки", "5 ученици").
+#   gender m | f | n;  person: true for people (no count form after digits).
+#   tags   which templates may use the noun (see problems.yaml `items:`).
+nouns:
+  # fruit and food
+  - {id: apple, sg: ябълка, pl: ябълки, count: ябълки, gender: f, tags: [fruit, food], verified: false}
+  - {id: pear, sg: круша, pl: круши, count: круши, gender: f, tags: [fruit, food], verified: false}
+  - {id: plum, sg: слива, pl: сливи, count: сливи, gender: f, tags: [fruit, food], verified: false}
+  - {id: lemon, sg: лимон, pl: лимони, count: лимона, gender: m, tags: [buy, food], verified: false}
+  - {id: tomato, sg: домат, pl: домати, count: домата, gender: m, tags: [vegetable, food], verified: false}
+  - {id: cucumber, sg: краставица, pl: краставици, count: краставици, gender: f, tags: [vegetable, food], verified: false}
+  - {id: walnut, sg: орех, pl: орехи, count: ореха, gender: m, tags: [nut], verified: false}
+  - {id: chestnut, sg: кестен, pl: кестени, count: кестена, gender: m, tags: [nut], verified: false}
+  - {id: egg, sg: яйце, pl: яйца, count: яйца, gender: n, tags: [food], verified: false}
+  - {id: candy, sg: бонбон, pl: бонбони, count: бонбона, gender: m, tags: [sweet, food], verified: false}
+  - {id: cookie, sg: бисквита, pl: бисквити, count: бисквити, gender: f, tags: [sweet, food], verified: false}
+  - {id: muffin, sg: мъфин, pl: мъфини, count: мъфина, gender: m, tags: [sweet, food], verified: false}
+  - {id: banitsa, sg: баничка, pl: банички, count: банички, gender: f, tags: [sweet, food], verified: false}
+  # school
+  - {id: pencil, sg: молив, pl: моливи, count: молива, gender: m, tags: [school, shop], verified: false}
+  - {id: notebook, sg: тетрадка, pl: тетрадки, count: тетрадки, gender: f, tags: [school, shop], verified: false}
+  - {id: book, sg: книга, pl: книги, count: книги, gender: f, tags: [school, shop, read], verified: false}
+  - {id: eraser, sg: гумичка, pl: гумички, count: гумички, gender: f, tags: [school, shop], verified: false}
+  - {id: pen, sg: химикалка, pl: химикалки, count: химикалки, gender: f, tags: [school, shop], verified: false}
+  - {id: sticker, sg: стикер, pl: стикери, count: стикера, gender: m, tags: [school, toy, collect], verified: false}
+  - {id: page, sg: страница, pl: страници, count: страници, gender: f, tags: [read], verified: false}
+  # toys and play
+  - {id: ball, sg: топка, pl: топки, count: топки, gender: f, tags: [toy, sport, shop], verified: false}
+  - {id: balloon, sg: балон, pl: балони, count: балона, gender: m, tags: [toy, party], verified: false}
+  - {id: toycar, sg: количка, pl: колички, count: колички, gender: f, tags: [toy], verified: false}
+  - {id: doll, sg: кукла, pl: кукли, count: кукли, gender: f, tags: [toy], verified: false}
+  - {id: cube, sg: кубче, pl: кубчета, count: кубчета, gender: n, tags: [toy], verified: false}
+  - {id: marble, sg: топче, pl: топчета, count: топчета, gender: n, tags: [toy, collect], verified: false}
+  - {id: card, sg: картичка, pl: картички, count: картички, gender: f, tags: [collect, party], verified: false}
+  - {id: puzzle_piece, sg: пъзел, pl: пъзели, count: пъзела, gender: m, tags: [toy, shop], verified: false}
+  # nature and garden
+  - {id: flower, sg: цвете, pl: цветя, count: цветя, gender: n, tags: [garden, party], verified: false}
+  - {id: tulip, sg: лале, pl: лалета, count: лалета, gender: n, tags: [garden], verified: false}
+  - {id: rose, sg: роза, pl: рози, count: рози, gender: f, tags: [garden], verified: false}
+  - {id: tree, sg: дърво, pl: дървета, count: дървета, gender: n, tags: [plant], verified: false}
+  - {id: seedling, sg: разсад, pl: разсади, count: разсада, gender: m, tags: [plant], verified: false}
+  - {id: leaf, sg: листо, pl: листа, count: листа, gender: n, tags: [nature], verified: false}
+  - {id: shell, sg: мида, pl: миди, count: миди, gender: f, tags: [collect, nature], verified: false}
+  - {id: stone, sg: камъче, pl: камъчета, count: камъчета, gender: n, tags: [collect, nature], verified: false}
+  # animals
+  - {id: hen, sg: кокошка, pl: кокошки, count: кокошки, gender: f, tags: [animal, farm], verified: false}
+  - {id: duck, sg: патица, pl: патици, count: патици, gender: f, tags: [animal, farm], verified: false}
+  - {id: sheep, sg: овца, pl: овце, count: овце, gender: f, tags: [animal, farm], verified: false}
+  - {id: rabbit, sg: зайче, pl: зайчета, count: зайчета, gender: n, tags: [animal], verified: false}
+  - {id: fish, sg: рибка, pl: рибки, count: рибки, gender: f, tags: [animal], verified: false}
+  - {id: bird, sg: птичка, pl: птички, count: птички, gender: f, tags: [animal, nature], verified: false}
+  # people (male persons: no count form after digits)
+  - {id: pupil, sg: ученик, pl: ученици, count: ученици, gender: m, person: true, tags: [people], verified: false}
+  - {id: child, sg: дете, pl: деца, count: деца, gender: n, person: true, tags: [people], verified: false}
+  - {id: girl, sg: момиче, pl: момичета, count: момичета, gender: n, person: true, tags: [people], verified: false}
+  - {id: boy, sg: момче, pl: момчета, count: момчета, gender: n, person: true, tags: [people], verified: false}
+  - {id: passenger, sg: пътник, pl: пътници, count: пътници, gender: m, person: true, tags: [people, travel], verified: false}
+  # containers (for groups and sharing)
+  - {id: box, sg: кутия, pl: кутии, count: кутии, gender: f, tags: [container], verified: false}
+  - {id: bag, sg: торбичка, pl: торбички, count: торбички, gender: f, tags: [container], verified: false}
+  - {id: basket, sg: кошница, pl: кошници, count: кошници, gender: f, tags: [container], verified: false}
+  - {id: shelf, sg: рафт, pl: рафтове, count: рафта, gender: m, tags: [shelf], verified: false}
+  - {id: vase, sg: ваза, pl: вази, count: вази, gender: f, tags: [vase], verified: false}
+  - {id: row, sg: ред, pl: редове, count: реда, gender: m, tags: [row], verified: false}
+  - {id: team, sg: отбор, pl: отбори, count: отбора, gender: m, tags: [team], verified: false}
+  - {id: bus, sg: автобус, pl: автобуси, count: автобуса, gender: m, tags: [vehicle], verified: false}
+  - {id: table, sg: маса, pl: маси, count: маси, gender: f, tags: [table], verified: false}

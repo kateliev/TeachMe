@@ -1,8 +1,8 @@
 # TeachMe — notes for Claude and other agents
 
 Exercises for school children on the official МОН curricula. First subject: Български език, grades I–III
-(`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, so far only printable sheets for
-grade III (`subjects/math/`, plan in `subjects/math/PLAN.md`). More grades and subjects will follow:
+(`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–III: the app and printable sheets
+(`subjects/math/`, plan in `subjects/math/PLAN.md`). More grades and subjects will follow:
 keep everything that is not about one subject in `shared/`.
 
 ## Conventions
@@ -29,6 +29,7 @@ keep everything that is not about one subject in `shared/`.
 
 ```
 python subjects/bel/tools/build.py --draft
-python -m pytest subjects/bel/tests
+python subjects/math/tools/build.py --draft
+python -m pytest subjects/bel/tests subjects/math/tests
 node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs
 ```

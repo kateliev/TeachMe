@@ -217,3 +217,55 @@
 a.tile { text-decoration: none; color: inherit; }
 .tile.subject .md-chip { justify-self: start; margin-top: 8px; }
 .tile.soon { opacity: .6; }
+
+/* --- figures made in code (SVG), number pad, drawing grid ------------------------------------ */
+.figure { display: grid; place-items: center; padding: 12px; border-radius: var(--md-shape-lg); background: var(--md-surface-container); color: var(--md-on-surface); }
+.figure svg { width: 100%; max-width: 520px; height: auto; max-height: 300px; overflow: visible; }
+:is(.figure, .option-figure, .card-figure) svg text { fill: currentColor; font-family: inherit; }
+.figure table { border-collapse: collapse; font: var(--md-title-medium); }
+.figure th, .figure td { border: 1px solid var(--md-outline-variant); padding: 6px 12px; text-align: center; }
+.figure th { background: var(--md-surface-container-high); font: var(--md-title-small); }
+.figure .muted-fill { fill: var(--md-surface-container-highest); }
+.figure .shade, .option-figure .shade, .card-figure .shade { fill: var(--md-tertiary-container); }
+.figure .accent, .option-figure .accent, .card-figure .accent { fill: var(--md-primary); }
+.figure .accent-stroke { stroke: var(--md-primary); }
+.figure .coin { fill: var(--md-secondary-container); stroke: var(--md-secondary); }
+.figure .coin.gold { fill: var(--md-tertiary-container); stroke: var(--md-tertiary); }
+.figure .note { fill: var(--md-primary-container); stroke: var(--md-primary); }
+.options.figures { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.option-figure, .card-figure { display: grid; place-items: center; color: inherit; }
+.option-figure svg { width: 100%; max-width: 260px; height: auto; max-height: 160px; }
+.card.with-figure { padding: 4px; }
+.card-figure svg { width: 104px; height: 76px; }
+.num-field { justify-self: center; display: flex; align-items: baseline; gap: 8px; min-width: 120px; min-height: 64px; padding: 8px 20px;
+  border-radius: var(--md-shape-lg); border: 2px solid var(--md-primary); background: var(--md-surface-container-lowest); font: var(--md-display-small); justify-content: center; }
+.num-field.empty .num-value::after { content: ""; display: inline-block; width: 2px; height: 1em; background: var(--md-primary); animation: blink 1s steps(1) infinite; }
+.num-field .num-unit { font: var(--md-title-large); color: var(--md-on-surface-variant); }
+.num-field.right { background: var(--md-success-container); color: var(--md-on-success-container); border-color: transparent; }
+.num-field.wrong { background: var(--md-error-container); color: var(--md-on-error-container); border-color: transparent; }
+@keyframes blink { 50% { opacity: 0; } }
+.numpad { justify-self: center; display: grid; grid-template-columns: repeat(3, 72px); gap: 8px; }
+.numkey { height: 56px; border: 0; border-radius: var(--md-shape-md); background: var(--md-surface-container-high); color: var(--md-on-surface); font: var(--md-headline-small); cursor: pointer; }
+.numkey.ok { background: var(--md-primary); color: var(--md-on-primary); }
+.numkey.del { background: var(--md-surface-container-highest); }
+.numkey:disabled { opacity: .45; cursor: default; }
+.item.step { padding-top: 0; }
+.md-sheet .hint { display: flex; align-items: center; gap: 4px; font: var(--md-title-small); }
+.grid-wrap { padding: 8px; }
+.grid-board { width: 100%; max-width: 560px; touch-action: manipulation; }
+.grid-board .gl { stroke: var(--md-outline); stroke-width: .3; opacity: .55; }
+.grid-board .node { fill: var(--md-outline); }
+.grid-board .node.on { fill: var(--md-primary); r: 1.5; }
+.grid-board .hit { fill: transparent; cursor: pointer; }
+.grid-board .drawn { stroke: var(--md-primary); stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; }
+.grid-board.right .drawn { stroke: var(--md-success); }
+.grid-board.wrong .drawn { stroke: var(--md-error); }
+.grid-board .given { fill: var(--md-tertiary); }
+.grid-board .given-label { font-size: 4.5px; fill: var(--md-on-surface); font-weight: 700; }
+@media (max-width: 400px) { .numpad { grid-template-columns: repeat(3, 64px); } .num-field { font: var(--md-headline-large); } }
+.figure .pair { display: flex; gap: 24px; align-items: end; justify-content: center; flex-wrap: wrap; width: 100%; }
+.figure .pair svg { width: auto; max-width: 45%; }
+.figure table.column-calc { font: var(--md-headline-small); font-variant-numeric: tabular-nums; }
+.figure table.column-calc td { border: 0; padding: 2px 8px; min-width: 1.2em; }
+.figure table.column-calc tr.line td { border-bottom: 2px solid currentColor; }
+.figure table.column-calc tr.res td { height: 1.3em; }
