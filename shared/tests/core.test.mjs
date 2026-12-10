@@ -5,7 +5,7 @@ import { makeRng } from '../js/core/rng.js';
 import { makeSkills, unlockedSkills, makeTermMatcher } from '../js/core/skills.js';
 import { makeRegistry } from '../js/core/registry.js';
 import { composeSession, noRepeatsInRow } from '../js/core/session.js';
-import { newProgress, recordSession, decay, MASTERED, isDue, streakWeeks, exportJson, importJson } from '../js/core/progress.js';
+import { newProgress, recordSession, decay, openSkills, MASTERED, isDue, streakWeeks, exportJson, importJson } from '../js/core/progress.js';
 
 const DAY = 86400000;
 const curriculum = {
@@ -18,7 +18,9 @@ const curriculum = {
     { id: 'g2.n.font', grade: 2, order: 3, requires: [], terms: ['число'], blocked: 'test' },
   ],
   terms: [],
+  topics: [{ id: 'g1.t1', grade: 1, title_bg: 'Числа' }, { id: 'g2.t1', grade: 2, title_bg: 'Умножение' }],
 };
+curriculum.skills.forEach((s) => { s.topic = `g${s.grade}.t1`; });
 const skills = makeSkills(curriculum, { baseTerms: ['число'] });
 const mode = (op) => (ctx) => {
   const a = 1 + ctx.rng.int(9), b = 1 + ctx.rng.int(9);
@@ -58,6 +60,31 @@ test('lessons from any subject: length, three game types, no game twice in a row
     now += 7 * DAY;
   }
   assert.ok(unlockedSkills(skills, { grade: 2 }, progress).has('g2.n.div'), 'practice opens the next skill');
+});
+
+test('topics list their skills in order', () => {
+  assert.deepEqual(skills.topicById.get('g1.t1').skills, ['g1.n.count', 'g1.n.add', 'g1.n.sub']);
+  assert.deepEqual(skills.topics.map((t) => t.id), ['g1.t1', 'g2.t1']);
+});
+
+test('unlocking: the next skill opens at level 2, not only at mastery; a parent can open any skill', () => {
+  const p = newProgress();
+  p.skills['g2.n.mul'] = { level: 2, games: [], days: [], byGame: {} };
+  assert.ok(unlockedSkills(skills, { grade: 2 }, p).has('g2.n.div'));
+  p.skills['g2.n.mul'].level = 1;
+  assert.ok(!unlockedSkills(skills, { grade: 2 }, p).has('g2.n.div'));
+  openSkills(p, ['g2.n.div', 'g2.n.font']);
+  const open = unlockedSkills(skills, { grade: 2 }, p);
+  assert.ok(open.has('g2.n.div') && !open.has('g2.n.font'), 'opened by a parent; blocked stays closed');
+});
+
+test('a topic lesson: only the topic, the length asked for, no final item; nothing if none of it is open', () => {
+  const p = newProgress(), rng = makeRng(3), now = Date.parse('2026-09-15');
+  assert.equal(composeSession({ skills, registry, progress: p, profile: { grade: 2 }, rng, now, kind: 'topic', n: 10, focus: ['g2.n.div'] }).items.length, 0);
+  const s = composeSession({ skills, registry, progress: p, profile: { grade: 2 }, rng, now, kind: 'topic', n: 10, focus: skills.topicById.get('g1.t1').skills });
+  assert.equal(s.items.length, 10);
+  assert.ok(s.items.every((i) => ['g1.n.count', 'g1.n.add', 'g1.n.sub'].includes(i.skill) && !i.boss));
+  assert.deepEqual(new Set(s.items.map((i) => i.skill)).size, 3, 'every skill of the topic comes');
 });
 
 test('noRepeatsInRow keeps all items', () => {

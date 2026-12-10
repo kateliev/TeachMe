@@ -16,7 +16,8 @@ keep everything that is not about one subject in `shared/`.
   `--md-*` roles. All CSS in external files.
 - **All visible text in JSON:** `shared/i18n/<lang>/app.json` and `subjects/<id>/i18n/<lang>/ui.json`
   (each with a `_license` key). Item texts are made by the generators.
-- **Curriculum:** every skill has the exact quote and page from the official programme; the checker
+- **Curriculum:** every skill has the exact quote and page from the official programme and names its `topic`
+  (the programme's own topics, `topics:` at the top of each grade file, also with quote and page); the checker
   must pass (`python shared/tools/curriculum.py subjects/<id>`).
 - **Data is drafted by the agent and verified by the owner.** Never set `verified: true` yourself. List
   doubts in the subject's `REVIEW.md` files. Only verified data goes into a release build.

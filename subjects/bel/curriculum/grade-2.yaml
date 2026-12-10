@@ -5,6 +5,24 @@ source: sources/up_ii_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_ii_bel.pdf
 required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g2.t1
+    title_bg: "Гласните и съгласните звукове в българския език"
+    quote: "Гласните и съгласните звукове в българския език"
+    page: 5
+  - id: g2.t2
+    title_bg: "Думата като част на речта"
+    quote: "Думата като част на речта"
+    page: 6
+  - id: g2.t3
+    title_bg: "Думата като речникова единица"
+    quote: "Думата като речникова единица"
+    page: 6
+  - id: g2.t4
+    title_bg: "Изречението като езикова единица"
+    quote: "Изречението като езикова единица"
+    page: 7
+
 skills:
   - id: g2.phon.stress_syllable
     title_bg: "Намира ударената сричка"
@@ -13,6 +31,7 @@ skills:
     terms: [ударена и неударена сричка, ударение]
     requires: [g1.syll.split]
     order: 1
+    topic: g2.t1
     lexicon_needs: [syllables, stress]
 
   - id: g2.phon.stressed_words
@@ -24,6 +43,7 @@ skills:
     terms: [ударение]
     requires: [g2.phon.stress_syllable]
     order: 2
+    topic: g2.t1
     lexicon_needs: [sentences, clitics]
 
   - id: g2.spell.separate_words
@@ -33,6 +53,7 @@ skills:
     terms: [дума]
     requires: [g2.phon.stressed_words]
     order: 3
+    topic: g2.t1
     lexicon_needs: [sentences, clitics]
 
   - id: g2.phon.narrow_wide
@@ -44,6 +65,7 @@ skills:
     terms: [тесни и широки гласни]
     requires: [g1.phon.vowel_consonant]
     order: 4
+    topic: g2.t1
     lexicon_needs: [letters]
 
   - id: g2.spell.unstressed_vowels
@@ -55,6 +77,7 @@ skills:
     terms: [ударена и неударена сричка, тесни и широки гласни]
     requires: [g2.phon.stress_syllable, g2.phon.narrow_wide, g1.spell.check_by_other_words]
     order: 5
+    topic: g2.t1
     lexicon_needs: [stress, check_forms]
 
   - id: g2.syll.hyphenation_long
@@ -64,6 +87,7 @@ skills:
     terms: [сричка]
     requires: [g1.syll.hyphenation]
     order: 6
+    topic: g2.t1
     lexicon_needs: [hyphenation]
 
   - id: g2.spell.special_letters
@@ -73,6 +97,7 @@ skills:
     terms: [буква, звук]
     requires: [g1.spell.yo_yo, g1.spell.ya_yu_sht, g1.spell.dzh_dz]
     order: 7
+    topic: g2.t1
     lexicon_needs: [letters]
 
   - id: g2.phon.voiced_voiceless
@@ -82,6 +107,7 @@ skills:
     terms: [звучни и беззвучни съгласни]
     requires: [g1.phon.vowel_consonant]
     order: 8
+    topic: g2.t1
     lexicon_needs: [letters]
 
   - id: g2.spell.voiced_word_end
@@ -93,6 +119,7 @@ skills:
     terms: [звучни и беззвучни съгласни]
     requires: [g2.phon.voiced_voiceless, g1.spell.check_by_other_words]
     order: 9
+    topic: g2.t1
     lexicon_needs: [check_forms]
 
   - id: g2.spell.voiced_before_voiceless
@@ -104,6 +131,7 @@ skills:
     terms: [звучни и беззвучни съгласни]
     requires: [g2.spell.voiced_word_end]
     order: 10
+    topic: g2.t1
     lexicon_needs: [check_forms]
 
   - id: g2.pos.verb
@@ -113,6 +141,7 @@ skills:
     terms: [част на речта, глагол]
     requires: [g1.word.meaning]
     order: 11
+    topic: g2.t2
     lexicon_needs: [pos]
 
   - id: g2.verb.number
@@ -122,6 +151,7 @@ skills:
     terms: [глагол, число]
     requires: [g2.pos.verb]
     order: 12
+    topic: g2.t2
     lexicon_needs: [verb_forms]
 
   - id: g2.verb.forms
@@ -131,6 +161,7 @@ skills:
     terms: [глагол, число]
     requires: [g2.verb.number]
     order: 13
+    topic: g2.t2
     lexicon_needs: [verb_forms]
 
   - id: g2.pos.noun
@@ -140,6 +171,7 @@ skills:
     terms: [част на речта, съществително име]
     requires: [g1.word.meaning]
     order: 14
+    topic: g2.t2
     lexicon_needs: [pos]
 
   - id: g2.noun.proper_common
@@ -149,6 +181,7 @@ skills:
     terms: [съществително собствено име, съществително нарицателно име]
     requires: [g2.pos.noun, g1.spell.capital_names]
     order: 15
+    topic: g2.t2
     lexicon_needs: [proper_nouns]
 
   - id: g2.noun.gender
@@ -160,6 +193,7 @@ skills:
     terms: [съществително име, род]
     requires: [g2.pos.noun]
     order: 16
+    topic: g2.t2
     lexicon_needs: [noun_gender]
 
   - id: g2.noun.number
@@ -169,6 +203,7 @@ skills:
     terms: [съществително име, число]
     requires: [g2.pos.noun]
     order: 17
+    topic: g2.t2
     lexicon_needs: [noun_plural]
 
   - id: g2.noun.plural_vowel_drop
@@ -178,6 +213,7 @@ skills:
     terms: [съществително име, число]
     requires: [g2.noun.number]
     order: 18
+    topic: g2.t2
     lexicon_needs: [noun_plural]
 
   - id: g2.noun.diminutive
@@ -187,6 +223,7 @@ skills:
     terms: [умалително съществително име]
     requires: [g2.pos.noun]
     order: 19
+    topic: g2.t2
     lexicon_needs: [diminutive]
 
   - id: g2.pos.adjective
@@ -196,6 +233,7 @@ skills:
     terms: [част на речта, прилагателно име]
     requires: [g2.pos.noun]
     order: 20
+    topic: g2.t2
     lexicon_needs: [pos]
 
   - id: g2.adj.gender_number
@@ -205,6 +243,7 @@ skills:
     terms: [прилагателно име, род, число]
     requires: [g2.pos.adjective, g2.noun.gender, g2.noun.number]
     order: 21
+    topic: g2.t2
     lexicon_needs: [adj_forms]
 
   - id: g2.adj.agreement
@@ -216,6 +255,7 @@ skills:
     terms: [прилагателно име, съществително име, род, число]
     requires: [g2.adj.gender_number]
     order: 22
+    topic: g2.t2
     lexicon_needs: [adj_forms, noun_gender]
 
   - id: g2.adj.vowel_drop
@@ -227,6 +267,7 @@ skills:
     terms: [прилагателно име, род, число]
     requires: [g2.adj.gender_number]
     order: 23
+    topic: g2.t2
     lexicon_needs: [adj_forms]
 
   - id: g2.pos.three_parts
@@ -238,6 +279,7 @@ skills:
     terms: [част на речта, глагол, съществително име, прилагателно име]
     requires: [g2.pos.verb, g2.pos.noun, g2.pos.adjective]
     order: 24
+    topic: g2.t2
     lexicon_needs: [pos]
 
   - id: g2.dict.alphabetical
@@ -249,6 +291,7 @@ skills:
     terms: [азбучен ред, правописен речник]
     requires: [g1.letter.alphabet_order]
     order: 25
+    topic: g2.t3
     lexicon_needs: []
 
   - id: g2.dict.meaning
@@ -260,6 +303,7 @@ skills:
     terms: [дума]
     requires: [g1.word.meaning]
     order: 26
+    topic: g2.t3
     lexicon_needs: [gloss]
 
   - id: g2.dict.speech_vs_spelling
@@ -271,6 +315,7 @@ skills:
     terms: [правописен речник]
     requires: [g2.spell.unstressed_vowels, g2.spell.voiced_word_end]
     order: 27
+    topic: g2.t3
     lexicon_needs: [check_forms]
 
   - id: g2.sent.phrase_vs_sentence
@@ -282,6 +327,7 @@ skills:
     terms: [словосъчетание, изречение]
     requires: [g1.word.word_vs_sentence]
     order: 28
+    topic: g2.t4
     lexicon_needs: [sentences, adj_forms]
 
   - id: g2.sent.boundaries
@@ -291,6 +337,7 @@ skills:
     terms: [изречение, текст]
     requires: [g1.sent.boundaries]
     order: 29
+    topic: g2.t4
     lexicon_needs: [sentences]
 
   - id: g2.sent.decl_interrog
@@ -302,6 +349,7 @@ skills:
     terms: [съобщително изречение, въпросително изречение]
     requires: [g1.sent.purpose]
     order: 30
+    topic: g2.t4
     lexicon_needs: [sentences]
 
   - id: g2.sent.question_forms
@@ -313,6 +361,7 @@ skills:
     terms: [съобщително изречение, въпросително изречение]
     requires: [g2.sent.decl_interrog]
     order: 31
+    topic: g2.t4
     lexicon_needs: [sentences]
 
   - id: g2.punct.decl_interrog
@@ -322,6 +371,7 @@ skills:
     terms: [съобщително изречение, въпросително изречение]
     requires: [g2.sent.decl_interrog, g1.punct.end_marks]
     order: 32
+    topic: g2.t4
     lexicon_needs: [sentences]
 
 terms:

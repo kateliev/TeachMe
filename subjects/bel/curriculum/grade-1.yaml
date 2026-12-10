@@ -7,6 +7,20 @@ source: sources/up_i_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_i_bel.pdf
 required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g1.t1
+    title_bg: "Звуковете и буквите в българския език"
+    quote: "Звуковете и буквите в българския език"
+    page: 6
+  - id: g1.t2
+    title_bg: "Дума и изречение"
+    quote: "Дума и изречение"
+    page: 7
+  - id: g1.t3
+    title_bg: "Текст и общуване"
+    quote: "Текст и общуване"
+    page: 7
+
 skills:
   - id: g1.phon.sound_letter
     title_bg: "Различава звук и буква"
@@ -18,6 +32,7 @@ skills:
     terms: [звук, буква]
     requires: []
     order: 1
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.phon.vowel_consonant
@@ -29,6 +44,7 @@ skills:
     terms: [гласен и съгласен звук]
     requires: [g1.phon.sound_letter]
     order: 2
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.phon.y_vs_i
@@ -38,6 +54,7 @@ skills:
     terms: [гласен и съгласен звук]
     requires: [g1.phon.vowel_consonant]
     order: 3
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.letter.upper_lower
@@ -47,6 +64,7 @@ skills:
     terms: [главна и малка буква]
     requires: []
     order: 4
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.letter.print_hand
@@ -58,6 +76,7 @@ skills:
     terms: [печатна и ръкописна буква]
     requires: [g1.letter.upper_lower]
     order: 5
+    topic: g1.t1
     lexicon_needs: [letters, handwriting_font]
     blocked: "Нужен е ръкописен шрифт с български форми — избира собственикът."
 
@@ -68,6 +87,7 @@ skills:
     terms: [азбука]
     requires: [g1.phon.sound_letter]
     order: 6
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.syll.split
@@ -79,6 +99,7 @@ skills:
     terms: [сричка]
     requires: [g1.phon.vowel_consonant]
     order: 7
+    topic: g1.t1
     lexicon_needs: [syllables]
 
   - id: g1.spell.y_short
@@ -88,6 +109,7 @@ skills:
     terms: [буква]
     requires: [g1.phon.y_vs_i]
     order: 8
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.spell.yo_yo
@@ -97,6 +119,7 @@ skills:
     terms: [буква, гласен и съгласен звук]
     requires: [g1.spell.y_short]
     order: 9
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.spell.ya_yu_sht
@@ -106,6 +129,7 @@ skills:
     terms: [буква, звук]
     requires: [g1.phon.sound_letter]
     order: 10
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.spell.dzh_dz
@@ -115,6 +139,7 @@ skills:
     terms: [буква, звук]
     requires: [g1.phon.sound_letter]
     order: 11
+    topic: g1.t1
     lexicon_needs: [letters]
 
   - id: g1.word.word_vs_sentence
@@ -127,6 +152,7 @@ skills:
     terms: [дума, изречение]
     requires: []
     order: 12
+    topic: g1.t2
     lexicon_needs: [sentences]
 
   - id: g1.word.meaning
@@ -136,6 +162,7 @@ skills:
     terms: [дума]
     requires: []
     order: 13
+    topic: g1.t2
     lexicon_needs: [emoji, gloss]
 
   - id: g1.spell.capital_names
@@ -145,6 +172,7 @@ skills:
     terms: [главна и малка буква]
     requires: [g1.letter.upper_lower]
     order: 14
+    topic: g1.t2
     lexicon_needs: [proper_nouns, sentences]
 
   - id: g1.spell.check_by_other_words
@@ -154,6 +182,7 @@ skills:
     terms: [дума]
     requires: [g1.phon.sound_letter]
     order: 15
+    topic: g1.t2
     lexicon_needs: [check_forms]
 
   - id: g1.sent.boundaries
@@ -167,6 +196,7 @@ skills:
     terms: [изречение, текст]
     requires: [g1.word.word_vs_sentence]
     order: 16
+    topic: g1.t2
     lexicon_needs: [sentences]
 
   - id: g1.punct.end_marks
@@ -176,6 +206,7 @@ skills:
     terms: [изречение, точка, въпросителен знак]
     requires: [g1.sent.boundaries]
     order: 17
+    topic: g1.t2
     lexicon_needs: [sentences]
 
   - id: g1.sent.purpose
@@ -185,6 +216,7 @@ skills:
     terms: [изречение]
     requires: [g1.punct.end_marks]
     order: 18
+    topic: g1.t2
     lexicon_needs: [sentences]
 
   - id: g1.spell.v_vav_s_sas
@@ -194,6 +226,7 @@ skills:
     terms: [звук, дума]
     requires: [g1.phon.sound_letter]
     order: 19
+    topic: g1.t2
     lexicon_needs: [first_sound]
 
   - id: g1.syll.hyphenation
@@ -205,6 +238,7 @@ skills:
     terms: [сричка]
     requires: [g1.syll.split]
     order: 20
+    topic: g1.t3
     lexicon_needs: [hyphenation]
 
   - id: g1.text.units
@@ -214,6 +248,7 @@ skills:
     terms: [звук, дума, изречение, текст]
     requires: [g1.sent.boundaries]
     order: 21
+    topic: g1.t3
     lexicon_needs: [sentences]
 
   - id: g1.text.communication
@@ -226,6 +261,7 @@ skills:
     terms: [общуване]
     requires: []
     order: 22
+    topic: g1.t3
     lexicon_needs: [situations]
 
 terms:

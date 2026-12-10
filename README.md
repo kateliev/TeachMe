@@ -45,7 +45,12 @@ word bank; for Математика, the number ranges of each skill and word-pr
 tests: an exercise uses only terms the child has already met.
 
 The **engine** is shared by all subjects:
-- a skill opens when the skills it needs are mastered, in the order of the school year;
+- the skills are grouped in the programme's own **topics** (Математика: the topics of the МОН programme, for
+  example "Събиране и изваждане на числата до 100 без преминаване"; Български език: the topics of its content table);
+- a skill opens when the skills it needs are practised well (level 2), in the order of the school year, so a child
+  can go through several topics a day; a parent can also open any topic at once from the **Теми** screen;
+- a parent chooses the topic to practise: a lesson of 10 items from that topic alone, then "Още веднъж" or
+  "Следваща тема"; the chosen topic stays on the home screen next to the mixed lesson of the day;
 - mastery needs success in at least 3 different game types on 3 different days;
 - reviews come back after 1, 3, 7, 14 and 30 days;
 - a lesson has 10–12 items: about half reviews, a third the current skills, the rest surprises,

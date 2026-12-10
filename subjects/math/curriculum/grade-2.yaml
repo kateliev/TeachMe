@@ -5,6 +5,24 @@ source: sources/up_ii_math.pdf
 url: https://www.mon.bg/nfs/2023/11/up_ii_math.pdf
 required_keys: [area]
 
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g2.t1
+    title_bg: "Числата 21, 22, 23, ..., 99, 100"
+    quote: "Числата 21, 22, 23, ..., 99, 100"
+    page: 1
+  - id: g2.t2
+    title_bg: "Събиране и изваждане на числата до 100 без преминаване"
+    quote: "Събиране и изваждане на числата до 100 без преминаване"
+    page: 1
+  - id: g2.t3
+    title_bg: "Събиране и изваждане на числата до 100 с преминаване"
+    quote: "Събиране и изваждане на числата до 100 с преминаване"
+    page: 1
+  - id: g2.t4
+    title_bg: "Таблично умножение и деление"
+    quote: "Таблично умножение и деление"
+    page: 1
+
 skills:
   # --- 1. Числата 21, 22, 23, ..., 99, 100
   - id: g2.num.to_100
@@ -19,6 +37,7 @@ skills:
     terms: [стотица]
     requires: [g1.num.round_tens, g1.num.count_20]
     order: 1
+    topic: g2.t1
     params: {max: 100}
 
   - id: g2.num.place_value
@@ -31,6 +50,7 @@ skills:
     terms: [единица, десетица, двуцифрено число]
     requires: [g2.num.to_100, g1.num.tens_units]
     order: 2
+    topic: g2.t1
     params: {max: 100}
     mistakes: [swapped_digits]
 
@@ -42,6 +62,7 @@ skills:
     terms: [сравняване]
     requires: [g2.num.place_value, g1.num.compare_20]
     order: 3
+    topic: g2.t1
     params: {max: 100}
 
   - id: g2.meas.dm_m
@@ -56,6 +77,7 @@ skills:
     terms: [дециметър, метър]
     requires: [g1.meas.measure_segment, g2.num.to_100]
     order: 4
+    topic: g2.t1
     params: {max: 100, units: [cm, dm, m]}
     mistakes: [unit_mix]
 
@@ -70,6 +92,7 @@ skills:
     terms: [дециметър, метър]
     requires: [g2.meas.dm_m]
     order: 5
+    topic: g2.t1
     params: {max: 100, units: [cm, dm, m]}
     mistakes: [wrong_op, unit_mix]
 
@@ -84,6 +107,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g2.num.place_value, g1.num.addsub_20]
     order: 6
+    topic: g2.t2
     params: {max: 100, ops: ["+", "-"], cross: false}
     mistakes: [off_by_ten, swapped_digits, wrong_op]
 
@@ -97,6 +121,7 @@ skills:
     terms: [скоби, числов израз, ред на действие]
     requires: [g2.num.addsub_100]
     order: 7
+    topic: g2.t2
     params: {max: 100, ops: ["+", "-"], cross: false, steps: 2}
     mistakes: [order_ops]
 
@@ -110,6 +135,7 @@ skills:
     terms: [разместително свойство, съдружително свойство]
     requires: [g2.num.brackets, g1.num.addends]
     order: 8
+    topic: g2.t2
     params: {max: 100, ops: ["+"]}
 
   - id: g2.num.compare_expr
@@ -120,6 +146,7 @@ skills:
     terms: [числов израз, сравняване]
     requires: [g2.num.addsub_100, g2.num.compare_100]
     order: 9
+    topic: g2.t2
     params: {max: 100, ops: ["+", "-"], cross: false}
 
   - id: g2.num.unknown_addend
@@ -132,6 +159,7 @@ skills:
     terms: [неизвестно събираемо]
     requires: [g2.num.addsub_100, g1.num.addends]
     order: 10
+    topic: g2.t2
     params: {max: 100, ops: ["+"], cross: false}
     mistakes: [wrong_op]
 
@@ -145,6 +173,7 @@ skills:
     terms: [обиколка, геометрична фигура]
     requires: [g2.num.addsub_100, g1.meas.measure_sides]
     order: 11
+    topic: g2.t2
     params: {max: 100, units: [cm, dm, m]}
     mistakes: [missing_side]
 
@@ -159,6 +188,7 @@ skills:
     terms: [текстова задача]
     requires: [g2.num.addsub_100, g1.model.more_less]
     order: 12
+    topic: g2.t2
     params: {max: 100, steps: 2, cross: false, kinds: [join, take, more, less, more_total, less_total]}
     mistakes: [wrong_op, one_step_only]
 
@@ -173,6 +203,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g2.num.addsub_100, g1.num.addsub_20_cross]
     order: 13
+    topic: g2.t3
     params: {max: 100, ops: ["+", "-"], cross: true}
     mistakes: [off_by_ten, swapped_digits, wrong_op]
 
@@ -187,6 +218,7 @@ skills:
     terms: [равностранен триъгълник, равнобедрен триъгълник, разностранен триъгълник]
     requires: [g1.geo.rect_elements, g1.meas.measure_sides]
     order: 14
+    topic: g2.t3
     params: {max: 20}
 
   - id: g2.geo.grid_lengths
@@ -199,6 +231,7 @@ skills:
     terms: [страна, геометрична фигура]
     requires: [g2.meas.perimeter]
     order: 15
+    topic: g2.t3
     params: {max: 10, units: [cm]}
 
   - id: g2.meas.missing_side
@@ -209,6 +242,7 @@ skills:
     terms: [обиколка]
     requires: [g2.meas.perimeter, g2.num.addsub_100_cross]
     order: 16
+    topic: g2.t3
     params: {max: 100, units: [cm, dm]}
     mistakes: [wrong_op]
 
@@ -220,6 +254,7 @@ skills:
     terms: [правоъгълник, квадрат, триъгълник]
     requires: [g1.geo.draw_grid, g2.geo.grid_lengths]
     order: 17
+    topic: g2.t3
     params: {max: 8, shapes: [square, rectangle, triangle]}
 
   # --- 4. Таблично умножение и деление
@@ -231,6 +266,7 @@ skills:
     terms: [умножение, деление]
     requires: [g2.num.addsub_100_cross]
     order: 18
+    topic: g2.t4
     params: {max: 50, ops: ["*", "/"], table: true, factors: [2, 5]}
 
   - id: g2.num.mul_table
@@ -243,6 +279,7 @@ skills:
     terms: [умножение, деление, таблица]
     requires: [g2.num.mul_meaning]
     order: 19
+    topic: g2.t4
     params: {max: 100, ops: ["*", "/"], table: true, factors: [1, 10]}
     facts: true
     mistakes: [neighbour_fact, wrong_op]
@@ -255,6 +292,7 @@ skills:
     terms: [множител, произведение, делимо, делител, частно]
     requires: [g2.num.mul_table]
     order: 20
+    topic: g2.t4
     params: {max: 100, ops: ["*", "/"], table: true, factors: [2, 10]}
 
   - id: g2.num.mul_properties
@@ -267,6 +305,7 @@ skills:
     terms: [разместително свойство, съдружително свойство, умножение]
     requires: [g2.num.mul_table, g2.num.add_properties]
     order: 21
+    topic: g2.t4
     params: {max: 100, ops: ["*"], table: true, factors: [2, 10]}
 
   - id: g2.num.zero
@@ -277,6 +316,7 @@ skills:
     terms: [умножение, деление]
     requires: [g2.num.mul_table]
     order: 22
+    topic: g2.t4
     params: {max: 100, ops: ["*", "/"], table: true, factors: [0, 10]}
 
   - id: g2.num.even_odd
@@ -287,6 +327,7 @@ skills:
     terms: [четно и нечетно число]
     requires: [g2.num.mul_table]
     order: 23
+    topic: g2.t4
     params: {max: 100}
 
   - id: g2.num.div_check
@@ -297,6 +338,7 @@ skills:
     terms: [деление, умножение]
     requires: [g2.num.mul_table]
     order: 24
+    topic: g2.t4
     params: {max: 100, ops: ["/"], table: true, factors: [2, 10]}
 
   - id: g2.num.order_ops
@@ -307,6 +349,7 @@ skills:
     terms: [ред на действие, числов израз]
     requires: [g2.num.brackets, g2.num.mul_table]
     order: 25
+    topic: g2.t4
     params: {max: 100, ops: ["+", "-", "*", "/"], table: true, factors: [2, 10], steps: 2}
     mistakes: [order_ops]
 
@@ -318,6 +361,7 @@ skills:
     terms: [неизвестен множител]
     requires: [g2.num.mul_parts]
     order: 26
+    topic: g2.t4
     params: {max: 100, ops: ["*"], table: true, factors: [2, 10]}
     mistakes: [wrong_op]
 
@@ -332,6 +376,7 @@ skills:
     terms: [минута, денонощие, седмица, месец, година]
     requires: [g1.meas.hour, g2.num.mul_table]
     order: 27
+    topic: g2.t4
     params: {max: 100, units: [min, h, day, week, month, year]}
     mistakes: [time_base]
 
@@ -343,6 +388,7 @@ skills:
     terms: [час, минута]
     requires: [g2.meas.time_units]
     order: 28
+    topic: g2.t4
     params: {max: 12, minutes: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]}
 
   - id: g2.meas.unit_ops
@@ -353,6 +399,7 @@ skills:
     terms: [сантиметър, дециметър, метър, килограм]
     requires: [g2.meas.dm_m_ops, g2.num.mul_table]
     order: 29
+    topic: g2.t4
     params: {max: 100, ops: ["+", "-", "*", "/"], table: true, factors: [2, 10], units: [cm, dm, m, kg]}
     mistakes: [wrong_op]
 
@@ -366,6 +413,7 @@ skills:
     terms: [обиколка, умножение]
     requires: [g2.meas.missing_side, g2.num.mul_table]
     order: 30
+    topic: g2.t4
     params: {max: 100, units: [cm, dm]}
     mistakes: [missing_side, wrong_op]
 
@@ -379,6 +427,7 @@ skills:
     terms: [умножение, деление]
     requires: [g2.num.mul_table, g1.model.more_less]
     order: 31
+    topic: g2.t4
     params: {max: 100, steps: 1, table: true, factors: [2, 10], kinds: [times_more, times_less]}
     mistakes: [more_vs_times, wrong_op]
 
@@ -390,6 +439,7 @@ skills:
     terms: [текстова задача, умножение, деление]
     requires: [g2.model.times, g2.model.two_step]
     order: 32
+    topic: g2.t4
     params: {max: 100, steps: 2, table: true, factors: [2, 10], kinds: [groups, share, times_more, times_less, times_total, groups_plus]}
     mistakes: [more_vs_times, wrong_op, one_step_only]
 
@@ -401,6 +451,7 @@ skills:
     terms: [таблица]
     requires: [g2.num.compare_100]
     order: 33
+    topic: g2.t4
     params: {max: 100}
 
 excluded:

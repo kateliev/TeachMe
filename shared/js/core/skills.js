@@ -1,5 +1,6 @@
 /*! TeachMe — shared engine · skill graph, unlocking, term matcher · PolyForm Noncommercial 1.0.0 */
-// Works for any subject whose curriculum JSON has skills {id, grade, order, requires, terms, blocked?}.
+// Works for any subject whose curriculum JSON has skills {id, grade, order, requires, terms, topic?, blocked?}
+// and optionally topics {id, grade, title_bg}.
 
 /**
  * The skill graph of one subject. baseTerms: terms a child knows before any skill names them
@@ -20,17 +21,23 @@ export function makeSkills(curriculum, { baseTerms = [] } = {}) {
   };
   /** The terms a child surely knows once this skill is open: its own, its prerequisites', and the base words. */
   const allowedTerms = (id) => new Set([...baseTerms, ...[...closure(id)].flatMap((s) => byId.get(s).terms)]);
-  return { list, byId, closure, allowedTerms, terms: curriculum.terms };
+  // the programme's topics, each with its skills in order
+  const topics = (curriculum.topics || []).map((t) => ({ ...t, skills: list.filter((s) => s.topic === t.id).sort((a, b) => a.order - b.order).map((s) => s.id) }));
+  const topicById = new Map(topics.map((t) => [t.id, t]));
+  return { list, byId, closure, allowedTerms, terms: curriculum.terms, topics, topicById };
 }
 
 /**
  * Which skills are open for a profile.
  * - Skills of earlier grades, and skills up to profile.reachedOrder in the child's grade, are "assumed known".
- * - Another skill of the child's grade opens when all its prerequisites are mastered or assumed and every
- *   skill before it in that grade has been practised (level ≥ 2), so the year goes in programme order.
+ * - Another skill of the child's grade opens when all its prerequisites are practised well (level ≥ OPEN_AT) or
+ *   assumed and every skill before it in that grade is too, so the year goes in programme order. It does not wait
+ *   for mastery (3 days): the spaced reviews take care of that, and a child can go through several topics a day.
+ * - Skills a parent opened (progress.opened) are open whatever comes before them.
  * - Blocked skills (e.g. a missing font) never open.
  */
-export function unlockedSkills(skills, profile, progress, MASTERED = 4) {
+export const OPEN_AT = 2;
+export function unlockedSkills(skills, profile, progress) {
   const lvl = (id) => progress.skills[id]?.level || 0;
   const assumed = (s) => s.grade < profile.grade || (s.grade === profile.grade && s.order <= (profile.reachedOrder || 0));
   const open = new Set();
@@ -38,14 +45,12 @@ export function unlockedSkills(skills, profile, progress, MASTERED = 4) {
   for (const s of byGrade) {
     if (s.blocked) continue;
     if (assumed(s)) { open.add(s.id); continue; }
-    const reqOk = s.requires.every((r) => {
-      const rs = skills.byId.get(r);
-      return assumed(rs) || lvl(r) >= MASTERED;
-    });
+    const reqOk = s.requires.every((r) => assumed(skills.byId.get(r)) || lvl(r) >= OPEN_AT);
     const before = byGrade.filter((t) => t.grade === s.grade && t.order < s.order && !t.blocked && !assumed(t));
-    const paceOk = before.every((t) => lvl(t.id) >= 2);
+    const paceOk = before.every((t) => lvl(t.id) >= OPEN_AT);
     if (reqOk && paceOk) open.add(s.id);
   }
+  for (const id of progress.opened || []) if (skills.byId.has(id) && !skills.byId.get(id).blocked) open.add(id);
   // the first not-yet-open skill of the grade is always open, so the child is never stuck
   if (![...open].some((id) => skills.byId.get(id).grade === profile.grade && !assumed(skills.byId.get(id)))) {
     const first = byGrade.find((s) => s.grade === profile.grade && !s.blocked && !assumed(s));

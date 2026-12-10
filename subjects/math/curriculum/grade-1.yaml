@@ -12,6 +12,32 @@ source: sources/up_i_math.pdf
 url: https://www.mon.bg/nfs/2026/02/up_i_math_izm-zap-rd09-367-2026.pdf
 required_keys: [area]
 
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g1.t1
+    title_bg: "Естествените числа от 1 до 5 и 0. Събиране и изваждане с числата до 5"
+    quote: "Естествените числа от 1 до 5 и 0. Събиране и изваждане с числата до 5"
+    page: 1
+  - id: g1.t2
+    title_bg: "Числата от 6 до 10. Събиране и изваждане с числата до 10"
+    quote: "Числата от 6 до 10. Събиране и изваждане с числата до 10"
+    page: 1
+  - id: g1.t3
+    title_bg: "Числата от 11 до 20"
+    quote: "Числата от 11 до 20"
+    page: 1
+  - id: g1.t4
+    title_bg: "Събиране и изваждане на числата до 20 без преминаване"
+    quote: "Събиране и изваждане на числата до 20 без преминаване"
+    page: 1
+  - id: g1.t5
+    title_bg: "Събиране и изваждане на числата до 20 с преминаване"
+    quote: "Събиране и изваждане на числата до 20 с преминаване"
+    page: 1
+  - id: g1.t6
+    title_bg: "Числата 10, 20, 30,… 100. Събиране и изваждане с тях"
+    quote: "Числата 10, 20, 30,… 100. Събиране и изваждане с тях"
+    page: 1
+
 skills:
   # --- 1. Естествените числа от 1 до 5 и нула. Събиране и изваждане на числата до 5
   - id: g1.num.count_5
@@ -25,6 +51,7 @@ skills:
     terms: [цифра]
     requires: []
     order: 1
+    topic: g1.t1
     params: {max: 5}
 
   - id: g1.num.compare_5
@@ -37,6 +64,7 @@ skills:
     terms: [сравняване]
     requires: [g1.num.count_5]
     order: 2
+    topic: g1.t1
     params: {max: 5}
 
   - id: g1.num.addsub_5
@@ -50,6 +78,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g1.num.count_5]
     order: 3
+    topic: g1.t1
     params: {max: 5, ops: ["+", "-"]}
     facts: true
     mistakes: [off_by_one, wrong_op]
@@ -62,6 +91,7 @@ skills:
     terms: [триъгълник, квадрат, кръг]
     requires: []
     order: 4
+    topic: g1.t1
     params: {shapes: [triangle, square, circle]}
 
   # --- 2. Числата от 6 до 10. Събиране и изваждане на числата до 10
@@ -76,6 +106,7 @@ skills:
     terms: [цифра]
     requires: [g1.num.count_5]
     order: 5
+    topic: g1.t2
     params: {max: 10}
 
   - id: g1.num.compare_10
@@ -86,6 +117,7 @@ skills:
     terms: [сравняване]
     requires: [g1.num.compare_5, g1.num.count_10]
     order: 6
+    topic: g1.t2
     params: {max: 10}
 
   - id: g1.num.split_10
@@ -96,6 +128,7 @@ skills:
     terms: [събиране]
     requires: [g1.num.addsub_5, g1.num.count_10]
     order: 7
+    topic: g1.t2
     params: {max: 10}
 
   - id: g1.num.addsub_10
@@ -108,6 +141,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g1.num.split_10]
     order: 8
+    topic: g1.t2
     params: {max: 10, ops: ["+", "-"]}
     facts: true
     mistakes: [off_by_one, wrong_op]
@@ -122,6 +156,7 @@ skills:
     terms: [килограм]
     requires: [g1.num.addsub_10]
     order: 9
+    topic: g1.t2
     params: {max: 10, units: [kg]}
     mistakes: [wrong_op]
 
@@ -135,6 +170,7 @@ skills:
     terms: [евро, евроцент/цент]
     requires: [g1.num.addsub_10]
     order: 10
+    topic: g1.t2
     params: {max: 10, coins: [1, 2, 5, 10, 100, 200, 500, 1000]}
 
   - id: g1.model.oral
@@ -145,6 +181,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g1.num.addsub_10]
     order: 11
+    topic: g1.t2
     params: {max: 10, steps: 1, kinds: [join, take]}
     mistakes: [wrong_op]
 
@@ -159,6 +196,7 @@ skills:
     terms: [единица, десетица]
     requires: [g1.num.count_10]
     order: 12
+    topic: g1.t3
     params: {max: 20}
     mistakes: [swapped_digits]
 
@@ -173,6 +211,7 @@ skills:
     terms: [цифра]
     requires: [g1.num.tens_units]
     order: 13
+    topic: g1.t3
     params: {max: 20}
 
   - id: g1.num.compare_20
@@ -183,6 +222,7 @@ skills:
     terms: [сравняване]
     requires: [g1.num.compare_10, g1.num.count_20]
     order: 14
+    topic: g1.t3
     params: {max: 20}
 
   - id: g1.num.one_two_digit
@@ -193,6 +233,7 @@ skills:
     terms: [едноцифрено число, двуцифрено число]
     requires: [g1.num.count_20]
     order: 15
+    topic: g1.t3
     params: {max: 20}
 
   - id: g1.geo.segment
@@ -203,6 +244,7 @@ skills:
     terms: [отсечка]
     requires: [g1.geo.shapes]
     order: 16
+    topic: g1.t3
     params: {shapes: [segment]}
 
   - id: g1.meas.measure_segment
@@ -219,6 +261,7 @@ skills:
     terms: [дължина на отсечка, сантиметър]
     requires: [g1.geo.segment]
     order: 17
+    topic: g1.t3
     params: {max: 14, units: [cm]}
 
   - id: g1.meas.cm_ops
@@ -231,6 +274,7 @@ skills:
     terms: [сантиметър]
     requires: [g1.meas.measure_segment, g1.meas.kilogram]
     order: 18
+    topic: g1.t3
     params: {max: 20, units: [cm, kg]}
     mistakes: [wrong_op]
 
@@ -245,6 +289,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g1.num.addsub_10, g1.num.count_20]
     order: 19
+    topic: g1.t4
     params: {max: 20, ops: ["+", "-"], cross: false}
     facts: true
     mistakes: [off_by_ten, off_by_one, wrong_op]
@@ -257,6 +302,7 @@ skills:
     terms: [сравняване]
     requires: [g1.num.addsub_20, g1.num.compare_20]
     order: 20
+    topic: g1.t4
     params: {max: 20, ops: ["+", "-"], cross: false}
 
   - id: g1.num.addends
@@ -269,6 +315,7 @@ skills:
     terms: [събираемо, сбор]
     requires: [g1.num.addsub_20]
     order: 21
+    topic: g1.t4
     params: {max: 20, ops: ["+"], cross: false}
 
   - id: g1.geo.rect_elements
@@ -283,6 +330,7 @@ skills:
     terms: [правоъгълник, страна, връх]
     requires: [g1.geo.segment]
     order: 22
+    topic: g1.t4
     params: {shapes: [triangle, square, rectangle, circle, segment]}
 
   - id: g1.meas.measure_sides
@@ -293,6 +341,7 @@ skills:
     terms: [сантиметър, страна]
     requires: [g1.meas.measure_segment, g1.geo.rect_elements]
     order: 23
+    topic: g1.t4
     params: {max: 10, units: [cm]}
 
   - id: g1.geo.draw_grid
@@ -305,6 +354,7 @@ skills:
     terms: [правоъгълник, квадрат]
     requires: [g1.geo.rect_elements]
     order: 24
+    topic: g1.t4
     params: {max: 6, shapes: [square, rectangle, segment]}
 
   - id: g1.model.word_problem
@@ -317,6 +367,7 @@ skills:
     terms: [текстова задача]
     requires: [g1.model.oral, g1.num.addsub_20]
     order: 25
+    topic: g1.t4
     params: {max: 20, steps: 1, cross: false, kinds: [join, take, compare_diff]}
     mistakes: [wrong_op]
 
@@ -329,6 +380,7 @@ skills:
     terms: [събиране, изваждане]
     requires: [g1.num.addsub_20]
     order: 26
+    topic: g1.t5
     params: {max: 20, ops: ["+", "-"], cross: true}
     facts: true
     mistakes: [off_by_ten, off_by_one, wrong_op]
@@ -343,6 +395,7 @@ skills:
     terms: [умаляемо, умалител, разлика]
     requires: [g1.num.addends, g1.num.addsub_20_cross]
     order: 27
+    topic: g1.t5
     params: {max: 20, ops: ["-"]}
 
   - id: g1.meas.hour
@@ -356,6 +409,7 @@ skills:
     terms: [час]
     requires: [g1.num.count_20]
     order: 28
+    topic: g1.t5
     params: {max: 12, minutes: [0]}
 
   - id: g1.model.more_less
@@ -368,6 +422,7 @@ skills:
     terms: [текстова задача]
     requires: [g1.model.word_problem]
     order: 29
+    topic: g1.t5
     params: {max: 20, steps: 1, kinds: [more, less]}
     mistakes: [wrong_op]
 
@@ -385,6 +440,7 @@ skills:
     terms: [десетица]
     requires: [g1.num.tens_units]
     order: 30
+    topic: g1.t6
     params: {max: 100, tens: true}
 
   - id: g1.num.addsub_tens
@@ -397,6 +453,7 @@ skills:
     terms: [събиране, изваждане, десетица]
     requires: [g1.num.round_tens, g1.num.addsub_20]
     order: 31
+    topic: g1.t6
     params: {max: 100, ops: ["+", "-"], tens: true}
     mistakes: [off_by_ten, wrong_op]
 
@@ -408,6 +465,7 @@ skills:
     terms: [евро, евроцент/цент]
     requires: [g1.meas.money_10, g1.num.addsub_tens]
     order: 32
+    topic: g1.t6
     params: {max: 100, coins: [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]}
 
   - id: g1.model.units
@@ -418,6 +476,7 @@ skills:
     terms: [текстова задача, сантиметър, килограм]
     requires: [g1.model.more_less, g1.meas.cm_ops, g1.meas.money_10, g1.meas.kilogram]
     order: 33
+    topic: g1.t6
     params: {max: 20, steps: 1, cross: false, kinds: [join, take, more, less], units: [cm, kg, eur], measure: true}
     mistakes: [wrong_op]
 
@@ -429,6 +488,7 @@ skills:
     terms: [сравняване]
     requires: [g1.num.compare_20]
     order: 34
+    topic: g1.t6
     params: {max: 10}
 
 excluded:

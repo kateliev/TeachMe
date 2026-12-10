@@ -9,7 +9,12 @@ const DAY = 86400000;
 export const dayKey = (t) => new Date(t).toISOString().slice(0, 10);
 
 export function newProgress() {
-  return { skills: {}, items: {}, facts: {}, sessions: [], streak: { days: [], freezes: 2 } };
+  return { skills: {}, items: {}, facts: {}, sessions: [], streak: { days: [], freezes: 2 }, opened: [] };
+}
+
+/** A parent opens skills (a whole topic) without the ones before them. */
+export function openSkills(p, ids) {
+  p.opened = [...new Set([...(p.opened || []), ...ids])];
 }
 
 function skillState(p, id) {

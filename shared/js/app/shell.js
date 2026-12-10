@@ -10,7 +10,7 @@
 import { makeRng } from '../core/rng.js';
 import { unlockedSkills } from '../core/skills.js';
 import { composeSession } from '../core/session.js';
-import { newProgress, recordSession, decay, loadAll, saveAll, exportJson, importJson, streakWeeks, dayKey, MASTERED } from '../core/progress.js';
+import { newProgress, recordSession, decay, loadAll, saveAll, exportJson, importJson, streakWeeks, dayKey, openSkills, MASTERED } from '../core/progress.js';
 import { renderItem } from '../ui/items.js';
 import { h, icon, clear, put, snackbar } from '../ui/dom.js';
 import { applyTheme, themeControls, modeChoice } from './theme.js';
@@ -44,7 +44,8 @@ const learner = (p = child()) => ({ grade: Math.min(p.grade, maxGrade()), reache
 export { applyTheme };
 
 // --- routing ------------------------------------------------------------------------------------
-const ROUTES = { profiles: viewProfiles, home: viewHome, skills: viewSkills, parent: viewParent, play: viewPlay, x: viewExtra };
+const ROUTES = { profiles: viewProfiles, home: viewHome, topics: viewTopics, skills: viewTopics, parent: viewParent, play: viewPlay, x: viewExtra,
+  topic: (id) => viewPlay('topic', null, id) };
 function go(route, arg) { location.hash = arg ? `#/${route}/${arg}` : `#/${route}`; }
 function route() {
   const [, name = '', arg] = location.hash.split('/');
@@ -57,7 +58,7 @@ function shell(active, ...content) {
   clear(root);
   root.className = 'app has-nav';
   const nav = h('nav', { class: 'md-nav-bar', 'aria-label': t('nav.label') },
-    [['home', 'home', t('nav.home')], ['skills', 'route', t('nav.skills')], ['parent', 'family_restroom', t('nav.parent')]].map(([r, ic, label]) =>
+    [['home', 'home', t('nav.home')], ['topics', 'menu_book', t('nav.topics')], ['parent', 'family_restroom', t('nav.parent')]].map(([r, ic, label]) =>
       h('button', { class: 'md-nav-item', 'aria-current': active === r ? 'page' : null, onclick: () => go(r) },
         h('span', { class: 'pill' }, icon(ic)), label)));
   put(root, ...content, nav);
@@ -164,6 +165,40 @@ function api() {
   };
 }
 
+// --- topics -------------------------------------------------------------------------------------
+/** The skills a profile knows from school: earlier grades, and its grade up to "Докъде сте стигнали". */
+const assumedFor = (L) => (s) => s.grade < L.grade || (s.grade === L.grade && s.order <= (L.reachedOrder || 0));
+
+/** How far a child is in a topic: {status: locked | learning | assumed | mastered, mastered, total}. */
+function topicInfo(tp, open, L, progress) {
+  const ids = tp.skills.filter((id) => !SK.byId.get(id).blocked);
+  const lv = (id) => progress.skills[id]?.level || 0;
+  const mastered = ids.filter((id) => lv(id) >= MASTERED).length;
+  const assumed = assumedFor(L);
+  const status = ids.length && mastered === ids.length ? 'mastered' : !ids.some((id) => open.has(id)) ? 'locked'
+    : ids.every((id) => assumed(SK.byId.get(id))) && !ids.some(lv) ? 'assumed' : 'learning';
+  return { status, mastered, total: ids.length };
+}
+
+/** The topic the year has reached: the first of the child's grade that is open and not mastered yet. */
+function currentTopic(L, open, progress) {
+  return SK.topics.find((tp) => tp.grade === L.grade && topicInfo(tp, open, L, progress).status === 'learning')
+    || SK.topics.find((tp) => tp.grade === L.grade && topicInfo(tp, open, L, progress).status === 'locked') || null;
+}
+
+/** The topic after this one in the programme (the next grade's first after the last). */
+const nextTopic = (id) => { const i = SK.topics.findIndex((x) => x.id === id); return i >= 0 ? SK.topics[i + 1] || null : null; };
+
+/** Practise a topic now: a parent's choice, so a locked topic is opened first. It becomes the topic on the home screen. */
+function practiseTopic(tp) {
+  const st = state();
+  const open = unlockedSkills(SK, learner(), st.progress);
+  if (!tp.skills.some((id) => open.has(id))) openSkills(st.progress, tp.skills);
+  st.focus = tp.id;
+  save();
+  if (location.hash === `#/topic/${tp.id}`) viewPlay('topic', null, tp.id); else go('topic', tp.id);
+}
+
 // --- home ---------------------------------------------------------------------------------------
 function viewHome() {
   const p = child(), st = state(p);
@@ -185,10 +220,27 @@ function viewHome() {
         h('h2', {}, t('home.lesson')),
         h('p', {}, playedToday ? t('home.lesson.done') : t('home.lesson.text', { n: 11 })),
         h('button', { class: 'md-btn filled large', onclick: () => go('play', 'normal') }, icon('play_arrow', true), playedToday ? t('home.again') : t('home.start'))),
+      topicCard(p, st),
       h('h2', { class: 'section-title' }, t('home.extras')),
       h('div', { class: 'grid-2' },
         (S.extras || []).filter((x) => !x.available || x.available(A)).map((x) => tile(x.icon, t(x.title), t(x.text), () => go('x', x.id), x.done?.(A))),
         tile('emoji_events', t('home.weekly'), t('home.weekly.text'), () => go('play', 'weekly'), weeklyDone))));
+}
+
+/** The topic on the home screen: the one a parent chose, else the one the year has reached. */
+function topicCard(p, st) {
+  if (!SK.topics.length) return null;
+  const L = learner(p), open = unlockedSkills(SK, L, st.progress);
+  const chosen = st.focus && SK.topicById.get(st.focus);
+  const tp = chosen || currentTopic(L, open, st.progress);
+  const info = tp && topicInfo(tp, open, L, st.progress);
+  return h('section', { class: 'md-card outlined topic-card' },
+    h('div', { class: 'md-label-large muted' }, chosen ? t('home.topic') : t('home.topic.year')),
+    tp ? h('h3', { class: 'md-title-large', lang: S.lang }, titleOf(tp)) : h('p', {}, t('home.topic.none')),
+    tp ? h('p', { class: 'md-body-medium muted' }, t('topics.grade', { g: tp.grade }), ' · ', t('topics.count', { m: info.mastered, n: info.total })) : null,
+    h('div', { class: 'row' },
+      tp ? h('button', { class: 'md-btn filled', onclick: () => practiseTopic(tp) }, icon('play_arrow', true), t('topics.practise')) : null,
+      h('button', { class: 'md-btn text', onclick: () => go('topics') }, icon('menu_book'), t('home.topic.choose'))));
 }
 
 function viewExtra(id) {
@@ -198,16 +250,19 @@ function viewExtra(id) {
 }
 
 // --- player -------------------------------------------------------------------------------------
-function viewPlay(kind = 'normal', preset = null) {
+function viewPlay(kind = 'normal', preset = null, topicId = null) {
   const p = child(), st = state(p);
   const rng = makeRng(now() & 0xffffffff);
   decay(st.progress, now());
-  const session = preset || composeSession({ skills: SK, registry: S.registry, data: DATA, progress: st.progress, profile: learner(p), rng, now: now(), kind });
+  const tp = kind === 'topic' ? SK.topicById.get(topicId) : null;
+  if (kind === 'topic' && !tp) return go('topics');
+  const session = preset || composeSession({ skills: SK, registry: S.registry, data: DATA, progress: st.progress, profile: learner(p), rng, now: now(), kind,
+    n: kind === 'topic' ? 10 : 11, focus: tp?.skills });
   const queue = session.items.slice();
   const total = queue.length;
   const results = [];
   const retried = new Set();
-  const scored = kind === 'normal' || kind === 'weekly';
+  const scored = kind === 'normal' || kind === 'weekly' || kind === 'topic';
   let shown = 0, skipped = 0, current = null;
 
   clear(root);
@@ -251,7 +306,7 @@ function viewPlay(kind = 'normal', preset = null) {
   function finish() {
     skipBtn.hidden = true;
     let changes = {};
-    if (scored) changes = recordSession(st.progress, results, now(), kind);
+    if (scored && results.length) changes = recordSession(st.progress, results, now(), kind);   // all skipped: not a lesson
     if (kind === 'weekly') (st.weekly ||= []).push({ at: now(), n: results.length, right: results.filter((r) => r.correct).length });
     if (!scored) (st.daily[today()] ||= {})[kind] = true;
     save();
@@ -266,9 +321,24 @@ function viewPlay(kind = 'normal', preset = null) {
       skipped ? h('p', { class: 'md-body-large center muted' }, t('summary.skipped', { n: skipped })) : null,
       ups.length ? h('div', { class: 'md-card outlined' }, h('p', { class: 'md-title-small' }, t('summary.up')),
         h('ul', { class: 'md-list' }, ups.map(([id, c]) => h('li', { class: 'md-list-item' }, h('span', { class: 'text' }, titleOf(SK.byId.get(id))), dots(c.after))))) : null,
-      h('div', { class: 'check-row', style: { justifyContent: 'center' } }, h('button', { class: 'md-btn filled large', onclick: () => go('home') }, icon('home'), t('summary.home'))));
+      h('div', { class: 'check-row', style: { justifyContent: 'center' } }, ...endButtons()));
     bar.style.width = '100%';
   }
+  /** After a topic: again, or the next topic; after the lesson of the day: another one, or choose a topic. */
+  function endButtons() {
+    const home = h('button', { class: 'md-btn text large', onclick: () => go('home') }, icon('home'), t('summary.home'));
+    if (kind === 'topic') {
+      const nx = nextTopic(tp.id);
+      return [home,
+        h('button', { class: 'md-btn outlined large', onclick: () => viewPlay('topic', null, tp.id) }, icon('replay'), t('home.again')),
+        nx ? h('button', { class: 'md-btn filled large', onclick: () => practiseTopic(nx) }, icon('skip_next'), t('summary.nextTopic')) : null].filter(Boolean);
+    }
+    if (kind === 'normal') return [home,
+      h('button', { class: 'md-btn outlined large', onclick: () => go('topics') }, icon('menu_book'), t('home.topic.choose')),
+      h('button', { class: 'md-btn filled large', onclick: () => viewPlay('normal') }, icon('replay'), t('home.again'))];
+    return [home];
+  }
+  if (kind === 'topic') card.before(h('p', { class: 'md-label-large muted topic-line', lang: S.lang }, icon('menu_book'), ' ', titleOf(tp)));
   if (!queue.length) return finish();
   next();
 }
@@ -286,25 +356,40 @@ function feedback(sheet, r, item, onNext) {
 
 const dots = (lvl) => h('span', { class: 'level-dots', 'aria-label': `${lvl}/5` }, [1, 2, 3, 4, 5].map((i) => h('i', { class: i <= lvl ? 'on' : '' })));
 
-// --- skill map ----------------------------------------------------------------------------------
-function viewSkills() {
+// --- topics: the parent chooses what to practise ---------------------------------------------------
+function viewTopics() {
   const p = child(), st = state(p), L = learner(p);
   const open = unlockedSkills(SK, L, st.progress);
-  const assumed = (s) => s.grade < L.grade || (s.grade === L.grade && s.order <= (L.reachedOrder || 0));
-  const grades = [...new Set(SK.list.map((s) => s.grade))].filter((g) => g <= L.grade).sort();
-  const sections = grades.map((g) => {
-    const items = SK.list.filter((s) => s.grade === g).map((s) => {
-      const lvl = st.progress.skills[s.id]?.level || 0;
-      const kind = s.blocked ? 'blocked' : lvl >= MASTERED ? 'mastered' : open.has(s.id) ? (assumed(s) && !lvl ? 'assumed' : 'learning') : 'locked';
-      const ic = { blocked: 'hourglass_empty', mastered: 'verified', learning: 'school', assumed: 'task_alt', locked: 'lock' }[kind];
-      return h('div', { class: `skill-item ${kind === 'locked' || kind === 'blocked' ? 'locked' : 'open'} ${kind}` }, icon(ic, kind === 'mastered'),
-        h('div', { class: 'text' }, h('div', { class: 'md-title-small', lang: S.lang }, titleOf(s)),
-          h('div', { class: 'supporting' }, t(`skills.${kind}`), ' · ', S.registry.gamesFor(s.id).map((g) => S.registry.GAMES[g].title).join(', '))),
-        kind !== 'locked' && kind !== 'blocked' ? dots(lvl) : null);
-    });
-    return [h('h2', { class: 'section-title' }, t('skills.grade', { g })), ...items];
-  });
-  shell('skills', topBar(t('skills.title')), h('main', { class: 'screen' }, sections));
+  const assumed = assumedFor(L);
+  const skillRow = (s) => {
+    const lvl = st.progress.skills[s.id]?.level || 0;
+    const kind = s.blocked ? 'blocked' : lvl >= MASTERED ? 'mastered' : open.has(s.id) ? (assumed(s) && !lvl ? 'assumed' : 'learning') : 'locked';
+    const ic = { blocked: 'hourglass_empty', mastered: 'verified', learning: 'school', assumed: 'task_alt', locked: 'lock' }[kind];
+    return h('div', { class: `skill-item ${kind === 'locked' || kind === 'blocked' ? 'locked' : 'open'} ${kind}` }, icon(ic, kind === 'mastered'),
+      h('div', { class: 'text' }, h('div', { class: 'md-title-small', lang: S.lang }, titleOf(s)),
+        h('div', { class: 'supporting' }, t(`skills.${kind}`), ' · ', S.registry.gamesFor(s.id).map((g) => S.registry.GAMES[g].title).join(', '))),
+      kind !== 'locked' && kind !== 'blocked' ? dots(lvl) : null);
+  };
+  const ic = { locked: 'lock', learning: 'school', assumed: 'task_alt', mastered: 'verified' };
+  const topicCardOf = (tp) => {
+    const info = topicInfo(tp, open, L, st.progress), focus = st.focus === tp.id;
+    return h('section', { class: `md-card outlined topic ${info.status}${focus ? ' focus' : ''}` },
+      h('div', { class: 'topic-head' }, icon(ic[info.status], info.status === 'mastered'),
+        h('div', { class: 'text' }, h('h3', { class: 'md-title-medium', lang: S.lang }, titleOf(tp)),
+          h('div', { class: 'supporting' }, t(`topics.${info.status}`), ' · ', t('topics.count', { m: info.mastered, n: info.total }))),
+        focus ? h('span', { class: 'md-chip assist' }, t('topics.chosen')) : null),
+      h('div', { class: 'meter wide' }, h('span', { style: { width: `${info.total ? (info.mastered / info.total) * 100 : 0}%` } })),
+      h('div', { class: 'row' },
+        h('button', { class: `md-btn ${info.status === 'locked' ? 'outlined' : 'filled'}`, onclick: () => practiseTopic(tp) },
+          icon(info.status === 'locked' ? 'lock_open' : 'play_arrow'), t(info.status === 'locked' ? 'topics.openPractise' : 'topics.practise'))),
+      h('details', { class: 'topic-skills' }, h('summary', { class: 'md-label-large' }, t('topics.skills', { n: tp.skills.length })),
+        tp.skills.map((id) => skillRow(SK.byId.get(id)))));
+  };
+  const grades = [...new Set(SK.topics.map((x) => x.grade))].filter((g) => g <= L.grade).sort();
+  // the child's grade first: that is what a parent looks for; earlier grades below, for revision
+  const sections = [L.grade, ...grades.filter((g) => g !== L.grade).reverse()].filter((g) => grades.includes(g)).map((g) =>
+    [h('h2', { class: 'section-title' }, t('skills.grade', { g })), ...SK.topics.filter((x) => x.grade === g).map(topicCardOf)]);
+  shell('topics', topBar(t('topics.title')), h('main', { class: 'screen stack' }, h('p', { class: 'md-body-medium muted' }, t('topics.hint')), sections));
 }
 
 // --- parent view --------------------------------------------------------------------------------
@@ -331,6 +416,9 @@ function viewParent() {
     h('main', { class: 'screen' },
       h('div', { class: 'md-card outlined profile-card' }, h('span', { class: 'avatar large' }, p.avatar),
         h('div', {}, h('div', { class: 'md-title-large' }, p.name), h('div', { class: 'muted' }, t('profiles.grade', { g: p.grade }), ' · ', t('subject.title')))),
+      SK.topics.length ? [h('h2', { class: 'section-title' }, t('parent.topics')),
+        h('div', { class: 'md-card filled stack' }, h('p', { class: 'md-body-medium' }, t('parent.topics.text')),
+          h('div', { class: 'row' }, h('button', { class: 'md-btn filled', onclick: () => go('topics') }, icon('menu_book'), t('home.topic.choose'))))] : null,
       h('h2', { class: 'section-title' }, t('parent.activity')),
       h('div', { class: 'md-card filled' }, h('div', { class: 'bars' }, weeks.map((w, i) => {
         const n = w.reduce((a, s) => a + s.n, 0);

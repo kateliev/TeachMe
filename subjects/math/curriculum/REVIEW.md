@@ -37,3 +37,6 @@ numbers matter, `params`. Lines the app does not train are under `excluded:` wit
    `g3.geo.angle` needs `g1.geo.rect_elements` (vertex).
 6. **Mistake rules** (`mistakes:`) per skill: which typical mistakes get a specific hint. Texts in `content/mistakes.yaml`.
 7. **Definitions** (`definition_bg`) of all 82 terms are mine, at child level. Please read them all.
+8. **Topics** (`topics:` in each grade file): the topics the programme names on its first page (6 in grade I, 4 in II,
+   5 in III), with the exact names. Each skill belongs to the topic it was listed under before. `g1.t6` is written
+   "Числата 10, 20, 30,… 100" as in the PDF. A parent chooses the topic to practise on the Теми screen.

@@ -8,7 +8,7 @@ import { BASE_TERMS } from '../../js/terms.js';
 import { registry } from '../../js/games/index.js';
 import { makeRng } from '../../../../shared/js/core/rng.js';
 import { composeSession } from '../../../../shared/js/core/session.js';
-import { newProgress, recordSession, decay } from '../../../../shared/js/core/progress.js';
+import { newProgress, recordSession, decay, openSkills } from '../../../../shared/js/core/progress.js';
 
 const root = new URL('../../', import.meta.url);
 const curriculum = JSON.parse(readFileSync(new URL('data/curriculum.json', root), 'utf8'));
@@ -84,4 +84,15 @@ test('the subject module and the daily games load and work', async () => {
   const w = wordOfDay(lex, 3, '2026-12-10', open);
   assert.ok(w.word.length >= 4 && w.valid.has(w.word));
   assert.ok(groupsOfDay(lex, skills, open, '2026-12-10', 3));
+});
+
+test('every topic of the programme: a parent opens it and gets a lesson of 10 items from it alone', () => {
+  assert.equal(skills.topics.length, 12);
+  for (const tp of skills.topics) {
+    const progress = newProgress(), rng = makeRng(tp.grade * 13 + tp.skills.length);
+    openSkills(progress, tp.skills);
+    const s = composeSession({ skills, registry, data: { lex }, progress, profile: { grade: tp.grade, reachedOrder: 0 }, rng, now: Date.parse('2026-12-10'), kind: 'topic', n: 10, focus: tp.skills });
+    assert.equal(s.items.length, 10, tp.id);
+    assert.ok(s.items.every((i) => tp.skills.includes(i.skill)), `${tp.id}: an item from another topic`);
+  }
 });

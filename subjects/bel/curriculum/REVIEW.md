@@ -9,6 +9,15 @@ Lines that the game does not train are listed under `excluded:` in each grade fi
 
 ## Decisions to confirm
 
+0. **Topics** (`topics:` in each grade file): the topic column of the programme's content table ("Езиково обучение"),
+   with the exact names: grade I — Звуковете и буквите в българския език, Дума и изречение, Текст и общуване;
+   grade II — Гласните и съгласните звукове…, Думата като част на речта, Думата като речникова единица, Изречението
+   като езикова единица; grade III — Звуков състав на думата, Строеж на думата, Части на речта…, Думата и
+   речниковото й значение, Видове изречения по цел на изказване…. Topics with no skill in the app (Текст и общуване
+   in grades II–III, Създаване на текстове, literature) are left out. Which topic a skill belongs to is my reading of
+   the table; please check, for example `g1.syll.hyphenation` ("Пренася правилно части от думи") is under "Текст и
+   общуване" in the programme, and the adjective degrees in grade III are under "Части на речта…".
+
 1. **One programme line → several skills.** "Пише правилно в думи й, йо, ьо, щ, я, ю, дж, дз." (I, p. 6)
    is split into 4 skills: `y_short`, `yo_yo`, `ya_yu_sht`, `dzh_dz`. The same is done for
    "вида, рода и числото" (II → `noun.gender`, `noun.number`; "вида" is `noun.proper_common`),

@@ -13,7 +13,8 @@ import sys
 import yaml
 
 ID_RE = re.compile(r"^g\d+\.[a-z]+\.[a-z0-9_]+$")
-SKILL_KEYS = {"id", "title_bg", "quote", "page", "also", "terms", "requires", "order",
+TOPIC_RE = re.compile(r"^g\d+\.t\d+$")
+SKILL_KEYS = {"id", "title_bg", "quote", "page", "also", "terms", "requires", "order", "topic",
               "lexicon_needs", "blocked", "nvo",
               "area", "params", "facts", "mistakes"}   # mathematics: area of the programme, number ranges, facts, hints
 REQUIRED = ("title_bg", "quote", "page", "terms", "requires", "order")
@@ -35,6 +36,11 @@ def skills(grades: list[dict]) -> dict[str, dict]:
         for s in g["skills"]:
             out[s["id"]] = {**s, "grade": g["grade"]}
     return out
+
+
+def topics(grades: list[dict]) -> list[dict]:
+    """The programme's topics of every grade, in order: {id, grade, title_bg, quote, page}."""
+    return [{**t, "grade": g["grade"]} for g in grades for t in g.get("topics", [])]
 
 
 def terms(grades: list[dict]) -> dict[str, dict]:
@@ -131,6 +137,28 @@ def check(root: pathlib.Path, grades: list[dict] | None = None, check_quotes: bo
                 for q, p in quotes:
                     if not (1 <= p <= len(pages)) or not quote_on_page(q, pages[p - 1]):
                         errs.append(f"{sid}: quote not found on page {p}: {q[:60]}")
+        # topics: each skill names one of its grade's topics, the skills of a topic follow each other in the year
+        tps = g.get("topics", [])
+        if tps:
+            ids = [t.get("id") for t in tps]
+            for t in tps:
+                if not TOPIC_RE.match(str(t.get("id"))) or not str(t.get("id")).startswith(f"g{g['grade']}."):
+                    errs.append(f"topic {t.get('id')}: id must look like g{g['grade']}.t<n>")
+                if not t.get("title_bg"):
+                    errs.append(f"topic {t.get('id')}: no title_bg")
+                if pages is not None and not (1 <= t.get("page", 0) <= len(pages) and quote_on_page(t.get("quote", ""), pages[t["page"] - 1])):
+                    errs.append(f"topic {t.get('id')}: quote not found on page {t.get('page')}")
+                if not any(s.get("topic") == t.get("id") for s in g["skills"]):
+                    errs.append(f"topic {t.get('id')}: no skill")
+            last = 0
+            for s in sorted(g["skills"], key=lambda x: x.get("order", 0)):
+                if s.get("topic") not in ids:
+                    errs.append(f"{s.get('id')}: topic {s.get('topic')} is not a topic of grade {g['grade']}")
+                    continue
+                k = ids.index(s["topic"])
+                if k < last:
+                    errs.append(f"{s.get('id')}: topic {s['topic']} comes after a skill of a later topic")
+                last = max(last, k)
         for e in g.get("excluded", []):
             if pages is not None and not quote_on_page(e["quote"], pages[e["page"] - 1]):
                 errs.append(f"grade {g['grade']} excluded: quote not found on page {e['page']}: {e['quote'][:60]}")

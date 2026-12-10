@@ -142,6 +142,7 @@ def curriculum_json() -> dict:
         "grades": [{"grade": g["grade"], "source": g["url"]} for g in grades],
         "skills": [{k: v for k, v in s.items() if k != "also"}
                    for s in sorted(skills.values(), key=lambda s: (s["grade"], s["order"]))],
+        "topics": curriculum.topics(grades),
         "terms": list(curriculum.terms(grades).values()),
     }
 

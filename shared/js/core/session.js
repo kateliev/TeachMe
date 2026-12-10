@@ -34,13 +34,25 @@ function pickGame(registry, skillId, prevGame, used, progress, rng) {
   return gs.slice().sort((a, b) => score(a) - score(b));
 }
 
-export function composeSession({ skills, registry, data = {}, progress, profile, rng, now, n = 11, kind = 'normal', withBoss = true }) {
+/**
+ * A lesson. kind: 'normal' (the mixed lesson of the day), 'weekly' (15 items from everything learnt) or 'topic'
+ * (n items only from `focus`, the open skills of one topic a parent chose; the weaker skills come more often).
+ */
+export function composeSession({ skills, registry, data = {}, progress, profile, rng, now, n = 11, kind = 'normal', withBoss = true, focus = null }) {
   const { generate } = registry;
   const P = skillPools(skills, registry, profile, progress, now);
   const recent = recentKeys(progress, now);
   const usedWords = new Set();
   let plan;
-  if (kind === 'weekly') {
+  if (kind === 'topic') {
+    const ids = (focus || []).filter((id) => P.open.has(id) && registry.gamesFor(id).length);
+    if (!ids.length) return { items: [], pools: P, kind };
+    // every skill at least once (if there is room), then by weight: level 0 counts 6, level 5 counts 1
+    const bag = ids.flatMap((id) => Array(6 - Math.min(progress.skills[id]?.level || 0, 5)).fill(id));
+    plan = rng.shuffle(ids.slice()).slice(0, n);
+    while (plan.length < n) plan.push(rng.pick(bag));
+    P.ids = ids;   // the back-fill stays in the topic
+  } else if (kind === 'weekly') {
     plan = rng.shuffle([...P.due, ...P.mastered, ...P.current, ...P.assumedNew]).slice(0, 15);
     while (plan.length && plan.length < 15) plan.push(rng.pick(plan));
   } else {

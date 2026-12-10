@@ -7,7 +7,7 @@ import { makeContent } from '../../js/data.js';
 import { makeSkills, unlockedSkills } from '../../../../shared/js/core/skills.js';
 import { makeRng } from '../../../../shared/js/core/rng.js';
 import { composeSession } from '../../../../shared/js/core/session.js';
-import { newProgress, recordSession, recordFact, pickFact, decay } from '../../../../shared/js/core/progress.js';
+import { newProgress, recordSession, recordFact, pickFact, decay, openSkills } from '../../../../shared/js/core/progress.js';
 import { checkDrawing } from '../../../../shared/js/ui/items.js';
 import { BASE_TERMS, termsIn } from '../../js/terms.js';
 import { registry, GAMES, gamesFor, generate } from '../../js/games/index.js';
@@ -342,5 +342,16 @@ test('100 simulated weeks: lesson length, variety, no game twice in a row, boss 
     assert.ok(ofGrade.filter((s) => open.has(s.id)).length >= ofGrade.length * 0.45, `grade ${grade}: only ${ofGrade.filter((s) => open.has(s.id)).length} skills opened`);
     // one seed: over 12 seeds grade II tracks 17–34 facts (mean ~25), so the floor is 15
     if (grade >= 2) assert.ok(Object.keys(progress.facts).length > (grade === 2 ? 15 : 0), `grade ${grade}: ${Object.keys(progress.facts).length} facts tracked`);
+  }
+});
+
+test('every topic of the programme: a parent opens it and gets a lesson of 10 items from it alone', () => {
+  assert.equal(skills.topics.length, 15);
+  for (const tp of skills.topics) {
+    const progress = newProgress(), rng = makeRng(tp.id.length * 7 + tp.grade);
+    openSkills(progress, tp.skills);
+    const s = composeSession({ skills, registry, data: { content }, progress, profile: { grade: tp.grade, reachedOrder: 0 }, rng, now: NOW, kind: 'topic', n: 10, focus: tp.skills });
+    assert.equal(s.items.length, 10, tp.id);
+    assert.ok(s.items.every((i) => tp.skills.includes(i.skill)), `${tp.id}: an item from another topic`);
   }
 });

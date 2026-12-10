@@ -338,3 +338,20 @@ a.tile { text-decoration: none; color: inherit; }
 .race-track span.goal { outline: 2px solid var(--md-tertiary); outline-offset: -2px; }
 .race-moves, .race-start { justify-content: center; }
 .race-log { margin: 0 auto; padding-left: 24px; color: var(--md-on-surface-variant); font: var(--md-body-medium); }
+
+/* --- topics: chosen by a parent ------------------------------------------------------------------- */
+.topic-card { display: grid; gap: 8px; margin-top: 16px; padding: 16px 20px; }
+.topic-card h3 { margin: 0; }
+.topic-card p { margin: 0; }
+.topic { display: grid; gap: 10px; padding: 16px; }
+.topic.focus { border: 2px solid var(--md-primary); }
+.topic.locked .topic-head { color: var(--md-on-surface-variant); }
+.topic-head { display: flex; align-items: flex-start; gap: 12px; }
+.topic-head .text { flex: 1; min-width: 0; }
+.topic-head h3 { margin: 0; }
+.topic-head .supporting { font: var(--md-body-medium); color: var(--md-on-surface-variant); }
+.meter.wide { width: 100%; height: 6px; }
+.meter.wide > span { background: var(--md-success); }
+.topic-skills { margin-top: -4px; }
+.topic-skills summary { cursor: pointer; color: var(--md-primary); padding: 4px 0; }
+.topic-line { display: flex; align-items: center; gap: 4px; margin: 4px 0 0; }

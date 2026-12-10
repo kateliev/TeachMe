@@ -5,6 +5,28 @@ source: sources/up_iii_bel.pdf
 url: https://www.mon.bg/nfs/2023/11/up_iii_bel.pdf
 required_keys: [lexicon_needs]   # every BEL skill names the word-bank fields its games need
 
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g3.t1
+    title_bg: "Звуков състав на думата"
+    quote: "Звуков състав на думата"
+    page: 5
+  - id: g3.t2
+    title_bg: "Строеж на думата"
+    quote: "Строеж на думата"
+    page: 5
+  - id: g3.t3
+    title_bg: "Части на речта - спомагателен глагол съм и лични местоимения"
+    quote: "Части на речта - спомагателен глагол съм и лични местоимения"
+    page: 6
+  - id: g3.t4
+    title_bg: "Думата и речниковото й значение"
+    quote: "Думата и речниковото й значение"
+    page: 6
+  - id: g3.t5
+    title_bg: "Видове изречения по цел на изказване - възклицателни и подбудителни"
+    quote: "Видове изречения по цел на изказване - възклицателни и подбудителни"
+    page: 7
+
 skills:
   - id: g3.spell.unstressed_vowels
     title_bg: "Неударени гласни: казваме, пишем, проверяваме"
@@ -16,6 +38,7 @@ skills:
     terms: [ударена и неударена сричка]
     requires: [g2.spell.unstressed_vowels]
     order: 1
+    topic: g3.t1
     lexicon_needs: [stress, check_forms]
 
   - id: g3.spell.consonants_middle
@@ -28,6 +51,7 @@ skills:
     terms: [звучни и беззвучни съгласни]
     requires: [g2.spell.voiced_before_voiceless]
     order: 2
+    topic: g3.t1
     lexicon_needs: [check_forms]
 
   - id: g3.spell.s_t_before_voiced
@@ -37,6 +61,7 @@ skills:
     terms: [звучни и беззвучни съгласни]
     requires: [g2.phon.voiced_voiceless]
     order: 3
+    topic: g3.t1
     lexicon_needs: [check_forms]
 
   - id: g3.spell.consonant_cluster
@@ -46,6 +71,7 @@ skills:
     terms: [група съгласни]
     requires: [g3.spell.consonants_middle]
     order: 4
+    topic: g3.t1
     lexicon_needs: [check_forms]
 
   - id: g3.morph.root
@@ -55,6 +81,7 @@ skills:
     terms: [корен]
     requires: [g2.dict.meaning]
     order: 5
+    topic: g3.t2
     lexicon_needs: [morphemes]
 
   - id: g3.morph.prefix_root
@@ -66,6 +93,7 @@ skills:
     terms: [представка, корен]
     requires: [g3.morph.root]
     order: 6
+    topic: g3.t2
     lexicon_needs: [morphemes]
 
   - id: g3.spell.prefix
@@ -75,6 +103,7 @@ skills:
     terms: [представка]
     requires: [g3.morph.prefix_root]
     order: 7
+    topic: g3.t2
     lexicon_needs: [morphemes]
 
   - id: g3.morph.related_words
@@ -86,6 +115,7 @@ skills:
     terms: [сродни думи, корен]
     requires: [g3.morph.root]
     order: 8
+    topic: g3.t2
     lexicon_needs: [family]
 
   - id: g3.spell.check_by_related
@@ -97,6 +127,7 @@ skills:
     terms: [сродни думи]
     requires: [g3.morph.related_words, g2.spell.unstressed_vowels]
     order: 9
+    topic: g3.t2
     lexicon_needs: [family, check_forms]
 
   - id: g3.pos.aux_sam
@@ -108,6 +139,7 @@ skills:
     terms: [спомагателен глагол съм]
     requires: [g2.pos.verb]
     order: 10
+    topic: g3.t3
     lexicon_needs: [sam_forms]
 
   - id: g3.verb.person
@@ -117,6 +149,7 @@ skills:
     terms: [глагол, лице, число]
     requires: [g2.verb.forms]
     order: 11
+    topic: g3.t3
     lexicon_needs: [verb_forms]
 
   - id: g3.pos.pronoun
@@ -126,6 +159,7 @@ skills:
     terms: [лично местоимение, част на речта]
     requires: [g2.pos.noun]
     order: 12
+    topic: g3.t3
     lexicon_needs: [pronouns]
 
   - id: g3.pron.person_number
@@ -137,6 +171,7 @@ skills:
     terms: [лично местоимение, лице, число]
     requires: [g3.pos.pronoun]
     order: 13
+    topic: g3.t3
     lexicon_needs: [pronouns]
 
   - id: g3.pron.spelling
@@ -146,6 +181,7 @@ skills:
     terms: [лично местоимение]
     requires: [g3.pos.pronoun]
     order: 14
+    topic: g3.t3
     lexicon_needs: [pronouns]
 
   - id: g3.pron.usage
@@ -157,6 +193,7 @@ skills:
     terms: [лично местоимение, лице]
     requires: [g3.pron.person_number, g3.verb.person, g2.noun.gender]
     order: 15
+    topic: g3.t3
     lexicon_needs: [pronouns, noun_gender, sentences]
 
   - id: g3.pron.polite
@@ -166,6 +203,7 @@ skills:
     terms: [лично местоимение]
     requires: [g3.pron.person_number]
     order: 16
+    topic: g3.t3
     lexicon_needs: [sentences]
 
   - id: g3.adj.degrees
@@ -175,6 +213,7 @@ skills:
     terms: [степенувано прилагателно име]
     requires: [g2.pos.adjective]
     order: 17
+    topic: g3.t3
     lexicon_needs: [adj_forms]
 
   - id: g3.adj.degree_spelling
@@ -184,6 +223,7 @@ skills:
     terms: [степенувано прилагателно име]
     requires: [g3.adj.degrees]
     order: 18
+    topic: g3.t3
     lexicon_needs: [adj_forms]
 
   - id: g3.adj.double_n
@@ -193,6 +233,7 @@ skills:
     terms: [прилагателно име, род, число]
     requires: [g2.adj.gender_number]
     order: 19
+    topic: g3.t3
     lexicon_needs: [adj_forms]
 
   - id: g3.lex.literal_figurative
@@ -205,6 +246,7 @@ skills:
     terms: [пряко значение, преносно значение]
     requires: [g2.dict.meaning]
     order: 20
+    topic: g3.t4
     lexicon_needs: [figurative]
 
   - id: g3.lex.synonyms
@@ -217,6 +259,7 @@ skills:
     terms: [синоними]
     requires: [g2.dict.meaning]
     order: 21
+    topic: g3.t4
     lexicon_needs: [synonyms]
 
   - id: g3.lex.synonyms_vs_related
@@ -226,6 +269,7 @@ skills:
     terms: [синоними, сродни думи]
     requires: [g3.lex.synonyms, g3.morph.related_words]
     order: 22
+    topic: g3.t4
     lexicon_needs: [synonyms, family]
 
   - id: g3.sent.exclamatory
@@ -235,6 +279,7 @@ skills:
     terms: [възклицателно изречение]
     requires: [g2.sent.decl_interrog]
     order: 23
+    topic: g3.t5
     lexicon_needs: [sentences]
 
   - id: g3.sent.imperative
@@ -244,6 +289,7 @@ skills:
     terms: [подбудително изречение]
     requires: [g2.sent.decl_interrog]
     order: 24
+    topic: g3.t5
     lexicon_needs: [sentences]
 
   - id: g3.sent.four_types
@@ -256,6 +302,7 @@ skills:
     terms: [съобщително изречение, въпросително изречение, възклицателно изречение, подбудително изречение]
     requires: [g3.sent.exclamatory, g3.sent.imperative]
     order: 25
+    topic: g3.t5
     lexicon_needs: [sentences]
 
   - id: g3.punct.excl_imper
@@ -265,6 +312,7 @@ skills:
     terms: [удивителен знак, възклицателно изречение, подбудително изречение]
     requires: [g3.sent.four_types, g2.punct.decl_interrog]
     order: 26
+    topic: g3.t5
     lexicon_needs: [sentences]
 
 terms:
