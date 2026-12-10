@@ -21,6 +21,11 @@ keep everything that is not about one subject in `shared/`.
 - **Data is drafted by the agent and verified by the owner.** Never set `verified: true` yourself. List
   doubts in the subject's `REVIEW.md` files. Only verified data goes into a release build.
 - **The term rule:** an item may only use terms of skills the child has unlocked; the generator tests check it.
+  When the test flags a term, add the real prerequisite to `requires` or reword the text; do not widen the patterns.
+- **Математика:** number ranges come from each skill's `params` in the curriculum, never from the code
+  (`js/arith.js`). The problem kinds and the template rule exist twice, in `js/problems.js` (`KINDS`,
+  `templateFits`) and in `tools/build.py` (`KINDS`, `template_fits`): change both. Figures are SVG made in
+  `js/draw.js` from numbers only, never from data text.
 - Every first-party JS file starts with a `/*! TeachMe — … · PolyForm Noncommercial 1.0.0 */` header.
 - Licence: code PolyForm Noncommercial 1.0.0, content CC BY-NC-SA 4.0, plus the teaching permission in LICENSE.
 - Commit or push only when the owner asks.

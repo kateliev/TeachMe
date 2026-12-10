@@ -16,9 +16,21 @@ each time from data, so they cannot be learnt by heart.
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–III | playable; the word bank is a draft waiting for review |
 | [Математика](subjects/math/) | I–III | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
 
+**Български език** trains the language part of the programme: sounds and letters, syllables, spelling,
+parts of speech, sentences. The exercises come from an annotated word bank.
+
+**Математика** trains numbers and calculation, shapes, measuring, money and word problems. The numbers are drawn
+for each skill within the ranges of the programme (to 5, 10, 20, 100, 1000; with or without crossing a ten), and
+the word problems come from templates with correct Bulgarian number forms ("1 молив", "5 молива", "5 ябълки").
+The child answers on an on-screen number pad, draws on squared paper, reads clocks, coins and tables, and gets a
+specific hint for a typical mistake ("Провери преминаването през десетицата"). The number facts (7 + 5, 6 · 8 …)
+come back one by one, the weak ones more often. Money is in euro, as in the grade-I programme changed in
+January 2026.
+
 ## Printable sheets
 
-Besides the app, a subject can offer **sheets for print**: one A4 page of tasks, made anew each time. The
+Besides the app, a subject can offer **sheets for print** (Математика, grade III: calculation and geometry, opened
+from the "Листове за печат" tile on the home screen): one A4 page of tasks, made anew each time. The
 buttons give new numbers or a new mix of task kinds, the chips choose the kinds, and the page fills itself to
 the bottom. The answers can be shown on screen; they are never printed. The sheet number in the footer and the
 link in the address bar open the same sheet again. Printing always uses the light colours.
@@ -28,7 +40,8 @@ link in the address bar open the same sheet again. Printing always uses the ligh
 Each subject has a **curriculum** file per grade: the skills of the official programme, each with the
 exact quote and page it comes from, the terms it introduces, and the skills it needs first. The
 item **generators** make exercises for a skill from the subject's data (for Български език, an annotated
-word bank). A rule checked by the tests: an exercise uses only terms the child has already met.
+word bank; for Математика, the number ranges of each skill and word-problem templates). A rule checked by the
+tests: an exercise uses only terms the child has already met.
 
 The **engine** is shared by all subjects:
 - a skill opens when the skills it needs are mastered, in the order of the school year;
@@ -36,7 +49,10 @@ The **engine** is shared by all subjects:
 - reviews come back after 1, 3, 7, 14 and 30 days;
 - a lesson has 10–12 items: about half reviews, a third the current skills, the rest surprises,
   at least 3 game types, never the same game twice in a row, and a final mixed item;
-- a wrong item comes back once at the end, with the rule and the way to check it.
+- a wrong item comes back once at the end, with the rule and the way to check it;
+- small facts (7 + 5, 6 · 8) can be tracked one by one with their own repetition: weak and due facts first;
+- daily extras per subject (Думичка and Групи for Български език; Сметка-Думичка and Числото на деня for
+  Математика) and a weekly challenge of 15 items.
 
 ## Run it
 
@@ -59,7 +75,8 @@ shared/                       used by every subject
   css/sheet.css               printable A4 sheets: the page, the controls and the task pieces
   js/core/                    engine: skills and unlocking, progress and spaced repetition, lesson composer,
                               game registry, seeded random numbers
-  js/ui/                      DOM helpers, the renderers for every exercise kind, the word puzzle
+  js/ui/                      DOM helpers, the renderers for every exercise kind (also the number pad and the
+                              drawing grid), the word puzzle
   js/app/                     the app shell (profiles, home, lesson player, skill map, parent view), start page,
                               light/dark mode and palettes
   js/sheets/                  printable sheets: seeded task generation (gen.js) and the sheet page (sheet.js)
@@ -74,6 +91,8 @@ subjects/<id>/                one folder per subject
   js/sheets/
   css/theme.css               the subject's colours (overrides the M3 colour roles only)
   curriculum/, data/, i18n/   curriculum per grade, built JSON, subject texts
+  lexicon/ or content/        the hand-made data the subject's tools check and build (word bank; nouns, names,
+                              word-problem templates, units, money)
   sources/                    the official programmes (PDFs are not committed, their text is)
   tools/, tests/              the subject's data pipeline and tests
 ```
@@ -83,7 +102,7 @@ subjects/<id>/                one folder per subject
 1. Put the official programmes into `subjects/<id>/sources/` and write `curriculum/grade-N.yaml`
    (see `subjects/bel/curriculum/` for the format). Check it with
    `python shared/tools/curriculum.py subjects/<id>`.
-2. Write the subject's data and its games. A game is `{id, title, icon, modes: {skillId: ctx => item}}`;
+2. Write the subject's data (in `lexicon/` or `content/`, checked and built by `tools/build.py`) and its games. A game is `{id, title, icon, modes: {skillId: ctx => item}}`;
    the item kinds (choice, steps, number, sort, tap, borders, cut, order, groups, grid) are drawn by `shared/js/ui/items.js`.
 3. Write `js/subject.js` (see the comment at the top of `shared/js/app/shell.js`), a page and a theme.
 4. Add the subject to `subjects.json`.

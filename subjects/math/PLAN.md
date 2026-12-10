@@ -89,7 +89,8 @@ parent entering the result. Notes on the current sheets:
 
 ## 5. Tests
 
-`node --test subjects/math/tests/js/*.test.mjs` and `python -m pytest subjects/math/tests`:
+`node --test subjects/math/tests/js/*.test.mjs` (`games.test.mjs`, `sheets.test.mjs`) and
+`python -m pytest subjects/math/tests` (`test_math_data.py`):
 every skill's sampler respects its `params` over 10,000 draws; integer, non-negative, in-range answers; one correct
 answer per item, distinct options; noun forms and agreement in every template over 1,000 parameter sets; generated
 triangles match their declared type; the fact scheduler favours weak facts and starves none; the term rule.
