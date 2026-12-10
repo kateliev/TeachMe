@@ -98,8 +98,18 @@ function editProfile(p) {
   const dlg = h('dialog', { class: 'md-dialog' });
   const name = h('input', { value: p.name, maxlength: 20, required: true, autocomplete: 'off', id: 'pname' });
   let grade = p.grade, avatar = p.avatar;
-  const gradeSel = h('select', { id: 'pgrade', onchange: () => { grade = Number(gradeSel.value); fillReached(); } },
-    GRADES.map((g) => h('option', { value: g, selected: g === grade }, t('profiles.grade', { g }))));
+  // grades the subject has no exercises for yet are shown but cannot be chosen (unless the child is already there)
+  const gradeSel = h('div', { class: 'md-segmented grade-pick', role: 'radiogroup', 'aria-labelledby': 'pgrade' },
+    GRADES.map((g) => {
+      const ready = g <= maxGrade();
+      return h('button', { type: 'button', role: 'radio', 'aria-checked': String(g === grade), 'aria-pressed': String(g === grade),
+        'aria-label': t('profiles.grade', { g }) + (ready ? '' : ` · ${t('site.soon')}`), title: ready ? null : t('site.soon'),
+        disabled: !ready && g !== grade, onclick: (e) => {
+          grade = g;
+          [...gradeSel.children].forEach((b) => { const on = String(b === e.currentTarget); b.setAttribute('aria-checked', on); b.setAttribute('aria-pressed', on); });
+          fillReached();
+        } }, String(g));
+    }));
   const reached = h('select', { id: 'preached' });
   const reachedBox = h('div', { class: 'md-field' }, h('label', { for: 'preached' }, t('profile.reached')), reached);
   function fillReached() {
@@ -115,7 +125,8 @@ function editProfile(p) {
   dlg.append(h('h2', {}, isNew ? t('profile.new') : t('profile.edit')),
     h('div', { class: 'stack' },
       h('div', { class: 'md-field' }, h('label', { for: 'pname' }, t('profile.name')), name),
-      h('div', { class: 'md-field' }, h('label', { for: 'pgrade' }, t('profile.grade')), gradeSel),
+      h('div', { class: 'md-field' }, h('label', { id: 'pgrade' }, t('profile.grade')), gradeSel,
+        maxGrade() < GRADES[GRADES.length - 1] ? h('p', { class: 'md-body-small muted' }, t('profile.grade.soon')) : null),
       reachedBox,
       h('div', { class: 'md-field' }, h('label', {}, t('profile.avatar')), av)),
     h('div', { class: 'actions' },

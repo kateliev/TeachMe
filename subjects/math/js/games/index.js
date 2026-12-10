@@ -5,13 +5,14 @@ import { facts, hidden, orderops, bughunt, columnGame, truefalse } from './calc.
 import { shapes, grid, rulerGame, perimeter } from './geometry.js';
 import { units, clockGame, moneyGame, fractions, tableGame } from './measure.js';
 import { problem, moretimes, barmodel, solution, solutionHunt, MODEL } from './words.js';
+import { pyramid, triangle, magic, estimate, asn } from './puzzles.js';
 import { forSkills } from './util.js';
 
 // The mistake hunt also takes written solutions of word problems.
 const hunt = { ...bughunt, modes: { ...forSkills(MODEL, solutionHunt), ...bughunt.modes } };
 
 const ALL = [facts, numline, compare, build, hidden, orderops, hunt, problem, moretimes, barmodel, solution, shapes, grid, rulerGame, perimeter,
-  clockGame, moneyGame, units, fractions, tableGame, sorter, order, truefalse, columnGame];
+  clockGame, moneyGame, units, fractions, tableGame, sorter, order, truefalse, columnGame, pyramid, triangle, magic, estimate, asn];
 
 /** Every item gets the skill's terms when its generator did not name them. */
 const withTerms = (g) => ({

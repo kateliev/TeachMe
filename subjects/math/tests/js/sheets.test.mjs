@@ -6,6 +6,7 @@ import { genTasks, sheetRng } from '../../../../shared/js/sheets/gen.js';
 import { makeRng } from '../../../../shared/js/core/rng.js';
 import { sheet as calc, evaluate } from '../../js/sheets/g3-calc.js';
 import { sheet as geo } from '../../js/sheets/g3-geo.js';
+import { sheet as logic } from '../../js/sheets/logic.js';
 
 const SEEDS = Array.from({ length: 40 }, (_, k) => 1 + k * 24593);
 const ui = JSON.parse(readFileSync(new URL('../../i18n/bg/ui.json', import.meta.url), 'utf8'));
@@ -23,7 +24,7 @@ test('the sheet random source is the shared mulberry32', () => {
 });
 
 test('every section of every sheet has its texts and a full, repeatable set of tasks', () => {
-  for (const def of [calc, geo]) {
+  for (const def of [calc, geo, logic]) {
     for (const k of ['title', 'text', 'head']) assert.ok(ui[`${def.id}.${k}`], `${def.id}.${k}`);
     for (const id of [...(def.defaults ?? []), ...(def.core ?? [])]) assert.ok(def.sections.some((s) => s.id === id), id);
     def.sections.forEach((s, i) => {

@@ -21,9 +21,14 @@ export function skillPools(skills, registry, profile, progress, now) {
   return { open, due, current, mastered, assumedNew, ids };
 }
 
-/** Pick a game for a skill: not the previous one, the least used in this session, then the least seen. */
+/**
+ * Pick a game for a skill: not the previous one, the least used in this session, then the least seen. A game with
+ * `max` (items per lesson) is left out once it has that many, unless the skill has no other game.
+ */
 function pickGame(registry, skillId, prevGame, used, progress, rng) {
-  const gs = registry.gamesFor(skillId);
+  const all = registry.gamesFor(skillId);
+  const free = all.filter((g) => !registry.GAMES[g]?.max || (used[g] || 0) < registry.GAMES[g].max);
+  const gs = free.length ? free : all;
   const byGame = progress.skills[skillId]?.byGame || {};
   const score = (g) => (g === prevGame ? 100 : 0) + (used[g] || 0) * 3 + ((byGame[g]?.right || 0) + (byGame[g]?.wrong || 0)) * 0.1 + rng.next();
   return gs.slice().sort((a, b) => score(a) - score(b));
@@ -98,7 +103,7 @@ function ensureVariety(items, c) {
     items.forEach((x) => { counts[x.game] = (counts[x.game] || 0) + 1; });
     if (counts[items[i].game] < 2) continue;
     for (const g of c.registry.gamesFor(items[i].skill)) {
-      if (kinds().has(g)) continue;
+      if (kinds().has(g)) continue;   // a game not in the lesson yet: within any `max`
       const it = c.registry.generate(g, items[i].skill, { ...c.data, skills: c.skills, rng: c.rng, recent: c.recent, facts: c.facts, now: c.now, used: c.usedWords, allowRepeat: true });
       if (it) { items[i] = it; break; }
     }

@@ -145,3 +145,20 @@
   .sheet-app.show-answers .sheet-paper .opts span.ok { color: inherit; border-color: transparent; font-weight: 400; }
   .sheet-paper table.pt th { background: none; }
 }
+
+/* number puzzles: cells placed in mm (subjects' boards, e.g. pyramids and sudoku) */
+.sheet-paper .pz-task { display: flex; align-items: center; gap: 2.5mm; padding-top: 1mm; }
+.sheet-paper .pz { position: relative; flex: none; }
+.sheet-paper .pz-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sheet-paper .pz-lines .tri { fill: none; stroke: var(--rule); stroke-width: 0.04; }
+.sheet-paper .pz-lines .thin { stroke: var(--grid); stroke-width: 0.03; }
+.sheet-paper .pz-lines .thick { stroke: var(--ink); stroke-width: 0.07; }
+.sheet-paper .pz-lines .frame { fill: none; stroke: var(--ink); stroke-width: 0.1; }
+.sheet-paper .pz-c { position: absolute; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  border: 0.3mm solid var(--ink); border-radius: 0.8mm; background: var(--md-surface-container-lowest); line-height: 1; }
+.sheet-paper .pz-c.round { border-radius: 50%; }
+.sheet-paper .pz-c.flat { border: 0; border-radius: 0; background: none; }
+.sheet-paper .pz-c.given { background: var(--shade); font-weight: 500; }
+.sheet-paper .pz-c.flat.given { background: none; font-weight: 700; }
+.sheet-paper .pz-m { position: absolute; transform: translate(-50%, -50%); font-weight: 700; line-height: 1; }
+.sheet-paper .pz-note { font-size: 14pt; font-weight: 700; white-space: nowrap; }

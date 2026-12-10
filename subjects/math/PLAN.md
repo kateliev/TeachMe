@@ -65,8 +65,23 @@ Implemented (each skill ≥3 game types; the exceptions are listed in the tests 
 Числова линия, Сравни, Строител, Бързи сметки, Скритото число, Ред на действията, Ловец на грешки, Текстова задача,
 С повече или пъти повече, Фигури, Чертожна дъска (draw on a grid), Линийка, Обиколка, Часовник и календар, Пари,
 Мерни единици, Части от цялото, Таблица, Сортировач (even/odd, one/two-digit …), Подреди (numbers, solution lines),
-Вярно или не, Колонка (written column, answer typed).
-Daily extras: **Сметка-Думичка** (Nerdle-style, shared `wordle.js`), **Числото на деня**. Weekly challenge: shared.
+Вярно или не, Колонка (written column, answer typed), Числова пирамида, Сметков триъгълник, Магически квадрат
+(at most one of each per lesson, `max: 1`), На око (a number line with only its two ends), Винаги или никога.
+Daily extras: **Сметка-Думичка** (Nerdle-style, shared `wordle.js`), **Числото на деня**, **Пирамида на деня**
+(pyramid or triangle), **Судоку** (4 × 4 and 6 × 6), **Неравенства** (4 × 4 with < and >), **Кой ще стигне?** (a race
+to the target against the computer). The cell puzzles are in `js/puzzles.js` and drawn by the shared `cells.js`;
+every puzzle has exactly one answer (tests). The extras do not count for the skills. Weekly challenge: shared.
+Printable sheet for every grade: `logic` (pyramids, triangles, magic squares, sudoku, inequalities).
+
+Where the formats come from: the pyramid, the triangle and the magic square are the German "productive exercises"
+(Wittmann & Müller, *Handbuch produktiver Rechenübungen*); the line with only its ends follows the number-line studies
+of Siegler and Ramani; "always, sometimes or never" is from NRICH; the race to the target is the game of Nim.
+
+### TODO — Състезателна математика (a new section, to discuss with the owner first)
+A separate section for competition maths, in the style of the European Kangaroo (Европейско кенгуру) and other
+contests for grades 1–4: logic problems, mazes, counting figures, "who bought what". The contest problems themselves
+are not ours to copy; our own problems in that style would be data for the owner to verify. Not started: the owner
+wants to talk about the scope first.
 
 Next (not built yet): Колонка with carry cells typed digit by digit; Решен пример with fading gaps; bar model built by
 dragging (now: choose the right bar model); pictures fading with the child's level.
@@ -89,7 +104,7 @@ parent entering the result. Notes on the current sheets:
 
 ## 5. Tests
 
-`node --test subjects/math/tests/js/*.test.mjs` (`games.test.mjs`, `sheets.test.mjs`) and
+`node --test subjects/math/tests/js/*.test.mjs` (`games.test.mjs`, `puzzles.test.mjs`, `sheets.test.mjs`) and
 `python -m pytest subjects/math/tests` (`test_math_data.py`):
 every skill's sampler respects its `params` over 10,000 draws; integer, non-negative, in-range answers; one correct
 answer per item, distinct options; noun forms and agreement in every template over 1,000 parameter sets; generated

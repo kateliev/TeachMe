@@ -89,6 +89,17 @@ function checkShape(it, where) {
       assert.ok(!checkDrawing(tg, sol.pts.slice(0, -1), sol.closed), `${where}: a half drawing is accepted`);
       break;
     }
+    case 'cells': {
+      const b = it.board, empty = b.cells.filter((c) => !c.given);
+      assert.ok(empty.length >= 1, `${where}: nothing to fill in`);
+      b.cells.forEach((c, i) => assert.ok(Number.isInteger(c.answer) && c.answer > 0, `${where}: cell ${i} = ${c.answer}`));
+      assert.equal(it.answer, empty.map((c) => c.answer).join(', '), `${where}: the feedback answer`);
+      break;
+    }
+    case 'estimate':
+      assert.ok(it.target > it.from && it.target < it.to, `${where}: ${it.target} is not inside ${it.from}–${it.to}`);
+      assert.ok(it.tol >= 1 && it.tol <= (it.to - it.from) / 10, `${where}: tolerance ${it.tol}`);
+      break;
     default: assert.fail(`${where}: unknown kind ${it.kind}`);
   }
 }
@@ -321,12 +332,14 @@ test('100 simulated weeks: lesson length, variety, no game twice in a row, boss 
       const main = s.items.filter((i) => !i.boss);
       assert.ok(main.length >= 10 && main.length <= 12, `grade ${grade} week ${w}: ${main.length} items`);
       assert.ok(new Set(main.map((i) => i.game)).size >= 3, `grade ${grade} week ${w}: game types`);
+      for (const g of Object.values(GAMES).filter((x) => x.max)) assert.ok(main.filter((i) => i.game === g.id).length <= g.max, `grade ${grade} week ${w}: too many ${g.id}`);
       for (let i = 1; i < s.items.length; i++) if (!s.items[i].boss) assert.notEqual(s.items[i].game, s.items[i - 1].game, `grade ${grade} week ${w}`);
       if (s.items.some((i) => i.boss)) assert.ok(s.items[s.items.length - 1].boss);
     }
     const open = unlockedSkills(skills, profile, progress);
     const ofGrade = skills.list.filter((s) => s.grade === grade);
-    assert.ok(ofGrade.filter((s) => open.has(s.id)).length >= ofGrade.length * 0.6, `grade ${grade}: only ${ofGrade.filter((s) => open.has(s.id)).length} skills opened`);
+    // one seed: over 10 seeds 100 weeks open 9–26 skills of a grade (mean ~61 %), so the floor is 45 %
+    assert.ok(ofGrade.filter((s) => open.has(s.id)).length >= ofGrade.length * 0.45, `grade ${grade}: only ${ofGrade.filter((s) => open.has(s.id)).length} skills opened`);
     // one seed: over 12 seeds grade II tracks 17–34 facts (mean ~25), so the floor is 15
     if (grade >= 2) assert.ok(Object.keys(progress.facts).length > (grade === 2 ? 15 : 0), `grade ${grade}: ${Object.keys(progress.facts).length} facts tracked`);
   }

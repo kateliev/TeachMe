@@ -18,6 +18,9 @@
   background: var(--md-primary-container); color: var(--md-on-primary-container); font-size: 22px; flex: none; }
 .avatar.large { width: 72px; height: 72px; font-size: 40px; }
 .profile-card { display: flex; align-items: center; gap: 16px; }
+/* the grade picker: grades without exercises yet are greyed and in italics */
+.grade-pick { align-self: start; }
+.grade-pick button:disabled { font-style: italic; }
 .avatar-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .avatar-pick button { height: 48px; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); background: transparent; font-size: 26px; cursor: pointer; }
 .avatar-pick button[aria-pressed="true"] { background: var(--md-secondary-container); border-color: transparent; }
@@ -280,3 +283,58 @@ a.tile { text-decoration: none; color: inherit; }
 .figure table.column-calc td { border: 0; padding: 2px 8px; min-width: 1.2em; }
 .figure table.column-calc tr.line td { border-bottom: 2px solid currentColor; }
 .figure table.column-calc tr.res td { height: 1.3em; }
+
+/* --- boards of number cells (shared/js/ui/cells.js) ------------------------------------------ */
+.cells-wrap { display: grid; justify-items: center; padding: 16px 12px; border-radius: var(--md-shape-lg); background: var(--md-surface-container); }
+.cells { position: relative; width: 100%; container-type: inline-size; }
+.cells-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cells-lines .tri { fill: none; stroke: var(--md-outline); stroke-width: 0.04; }
+.cells-lines .thin { stroke: var(--md-outline-variant); stroke-width: 0.025; }
+.cells-lines .thick { stroke: var(--md-on-surface); stroke-width: 0.06; }
+.cells-lines .frame { fill: none; stroke: var(--md-on-surface); stroke-width: 0.08; }
+.cells .cell { position: absolute; box-sizing: border-box; display: grid; place-items: center; margin: 0; padding: 0;
+  border: 2px solid var(--md-outline); border-radius: var(--md-shape-sm); background: var(--md-surface);
+  color: var(--md-on-surface); font-family: inherit; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.cells .cell.round { border-radius: var(--md-shape-full); }
+.cells .cell.flat { border: 0; border-radius: 0; background: transparent; }
+.cells button.cell { cursor: pointer; border-style: dashed; color: var(--md-primary); }
+.cells button.cell.flat { border: 0; }
+.cells .cell.given { background: var(--md-surface-container-highest); }
+.cells .cell.flat.given { background: transparent; font-weight: 700; }
+.cells button.cell.selected { border: 3px solid var(--md-primary); border-style: solid; background: var(--md-primary-container); color: var(--md-on-primary-container); z-index: 1; }
+.cells button.cell.flat.selected { border-radius: var(--md-shape-xs); }
+.cells .cell.right { border-style: solid; background: var(--md-success-container); color: var(--md-on-success-container); }
+.cells .cell.wrong { border-style: solid; border-color: var(--md-error); background: var(--md-error-container); color: var(--md-on-error-container); }
+.cells .cell.hinted { border-style: solid; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+.cells .cell-fix { position: absolute; right: 4%; bottom: 2%; font-size: 55%; color: var(--md-on-surface); }
+.cells .cell.wrong:has(.cell-fix) { text-decoration: line-through; }
+.cells-mark { position: absolute; transform: translate(-50%, -50%); font-weight: 700; color: var(--md-on-surface-variant); line-height: 1; pointer-events: none; }
+.digit-row { justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.digit-row .numkey { width: 56px; }
+
+/* --- a number on a line with only its ends (estimate) ---------------------------------------- */
+.estimate-wrap svg { max-width: 640px; touch-action: none; cursor: pointer; }
+.estimate-line .hit { fill: transparent; }
+.estimate-line .axis { stroke: var(--md-on-surface); stroke-width: 0.8; stroke-linecap: round; }
+.estimate-line .end, .estimate-line .target-label { font-size: 6px; text-anchor: middle; fill: var(--md-on-surface); }
+.estimate-line .pin line { stroke: var(--md-primary); stroke-width: 1.2; }
+.estimate-line .pin circle { fill: var(--md-primary); }
+.estimate-line.right .pin line { stroke: var(--md-success); }
+.estimate-line.right .pin circle { fill: var(--md-success); }
+.estimate-line.wrong .pin line { stroke: var(--md-error); }
+.estimate-line.wrong .pin circle { fill: var(--md-error); }
+.estimate-line .target { stroke: var(--md-success); stroke-width: 1.4; }
+.estimate-line .target-label { fill: var(--md-success); font-weight: 700; }
+.estimate-line:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 4px; border-radius: 4px; }
+
+/* --- extra puzzles and the race game ------------------------------------------------------------ */
+.puzzle-actions { margin-top: 4px; }
+.race-total { font: var(--md-display-medium); text-align: center; }
+.race-track { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+.race-track span { display: grid; place-items: end center; height: 28px; padding-bottom: 2px; border-radius: 3px;
+  background: var(--md-surface-container-highest); color: var(--md-on-surface-variant); font: var(--md-label-small); }
+.race-track span.past { background: var(--md-secondary-container); }
+.race-track span.on { background: var(--md-primary); color: var(--md-on-primary); }
+.race-track span.goal { outline: 2px solid var(--md-tertiary); outline-offset: -2px; }
+.race-moves, .race-start { justify-content: center; }
+.race-log { margin: 0 auto; padding-left: 24px; color: var(--md-on-surface-variant); font: var(--md-body-medium); }

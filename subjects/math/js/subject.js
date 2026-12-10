@@ -5,6 +5,7 @@ import { makeContent } from './data.js';
 import { registry } from './games/index.js';
 import { BASE_TERMS } from './terms.js';
 import { nerdle, numberOfDay } from './daily.js';
+import { sudoku, inequalities, pyramidOfDay, race } from './extras.js';
 
 const BASE = new URL('../', import.meta.url);   // subjects/math/
 const json = (path) => fetch(new URL(path, BASE)).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
@@ -25,5 +26,5 @@ export const subject = {
   },
   makeSkills: (curriculum) => makeSkills(curriculum, { baseTerms: BASE_TERMS }),
   registry,
-  extras: [nerdle, numberOfDay, sheets],
+  extras: [nerdle, numberOfDay, pyramidOfDay, sudoku, inequalities, race, sheets],
 };

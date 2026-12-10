@@ -294,6 +294,7 @@ button.md-card.outlined { border: 1px solid var(--md-outline-variant); }
 }
 .md-segmented button:first-child { border-left: 0; }
 .md-segmented button[aria-pressed="true"] { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.md-segmented button:disabled { color: color-mix(in srgb, var(--md-on-surface) 38%, transparent); cursor: default; }
 
 /* --- dialogs and sheets ------------------------------------------------------------------- */
 .md-dialog { border: 0; padding: 24px; border-radius: var(--md-shape-xl); background: var(--md-surface-container-high); color: var(--md-on-surface); width: min(560px, calc(100vw - 32px)); box-shadow: var(--md-elev-3); }

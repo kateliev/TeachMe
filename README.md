@@ -29,7 +29,8 @@ January 2026.
 
 ## Printable sheets
 
-Besides the app, a subject can offer **sheets for print** (Математика, grade III: calculation and geometry, opened
+Besides the app, a subject can offer **sheets for print** (Математика, grade III: calculation and geometry; for all
+grades: number puzzles; opened
 from the "Листове за печат" tile on the home screen): one A4 page of tasks, made anew each time. The
 buttons give new numbers or a new mix of task kinds, the chips choose the kinds, and the page fills itself to
 the bottom. The answers can be shown on screen; they are never printed. The sheet number in the footer and the
@@ -51,8 +52,9 @@ The **engine** is shared by all subjects:
   at least 3 game types, never the same game twice in a row, and a final mixed item;
 - a wrong item comes back once at the end, with the rule and the way to check it;
 - small facts (7 + 5, 6 · 8) can be tracked one by one with their own repetition: weak and due facts first;
-- daily extras per subject (Думичка and Групи for Български език; Сметка-Думичка and Числото на деня for
-  Математика) and a weekly challenge of 15 items.
+- extras per subject (Думичка and Групи for Български език; Сметка-Думичка, Числото на деня, Пирамида на деня,
+  Судоку, Неравенства and Кой ще стигне? for Математика) and a weekly challenge of 15 items;
+- the grades a subject has no exercises for yet are shown greyed out when a child's grade is chosen.
 
 ## Run it
 

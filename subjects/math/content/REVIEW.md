@@ -25,6 +25,15 @@ release build (`python subjects/math/tools/build.py`); the app shows a "Черн
    Are the wordings right, and are these the slips children really make?
 9. **Думичка and Сметка-Думичка, "Как се играе"**: the rules, the examples (лодка/кукла, 5+3=8 / 3+2=5) and the
    colour legend (`i18n/bg/ui.json` of each subject).
+10. **Винаги или никога** (`js/games/puzzles.js`, `ASN_STATEMENTS`): 29 statements in 11 skills, each with its answer
+    and the reason shown after it. Are they right, clear, and at the level of the skill?
+11. **The new puzzle texts**: the instructions of the pyramid, triangle and magic square in the lessons
+    (`js/games/puzzles.js`), the rules of Судоку, Неравенства, Пирамида на деня and Кой ще стигне? and the sheet
+    `logic` (`i18n/bg/ui.json`). The words "кръгче" and "рамка" in the triangle: are they the school's words?
+12. **На око**: a place on the line counts as right when it is at most a twentieth of the line away (0–10 and 0–20: 1,
+    0–100: 5, 0–1000: 50). Too strict or too loose for the grade?
+13. **Кой ще стигне?**: to 20 with steps 1–3 (grade I), to 30 with 1–4 (II), to 50 with 1–5 (III). The computer plays
+    the winning move a little more often after each game the child wins.
 
 ## Skills with fewer than 40 different items
 

@@ -1,5 +1,6 @@
 /*! TeachMe — shared · item renderers (one per item kind) · PolyForm Noncommercial 1.0.0 */
 import { h, icon, rich, clear } from './dom.js';
+import { cellsItem } from './cells.js';
 
 /**
  * Draw an item into `root`. When the child commits an answer, call done({correct, answer, hint?})
@@ -330,6 +331,64 @@ const RENDER = {
 };
 
 RENDER.grid = gridItem;
+RENDER.cells = cellsItem;
+RENDER.estimate = estimateItem;
+
+// --- a number on a line that shows only its two ends ---------------------------------------------------------
+/**
+ * item: {question, from, to, target, tol, step = 1, answer?}. The child taps or drags a point on the line; the answer
+ * is right when it is at most `tol` away from `target`. Then the real place is shown.
+ */
+function estimateItem(item, root, done, t) {
+  root.append(h('p', { class: 'prompt' }, item.question));
+  const NS = 'http://www.w3.org/2000/svg', W = 200, L = 12, R = 188, Y = 24;
+  const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+  const X = (v) => L + ((v - item.from) / (item.to - item.from)) * (R - L);
+  const step = item.step || 1;
+  const svg = el('svg', { viewBox: `0 0 ${W} 40`, class: 'estimate-line', tabindex: 0, role: 'slider', 'aria-label': item.question,
+    'aria-valuemin': item.from, 'aria-valuemax': item.to });
+  svg.append(el('rect', { x: 0, y: 0, width: W, height: 40, class: 'hit' }),
+    el('line', { x1: L, y1: Y, x2: R, y2: Y, class: 'axis' }),
+    el('line', { x1: L, y1: Y - 4, x2: L, y2: Y + 4, class: 'axis' }), el('line', { x1: R, y1: Y - 4, x2: R, y2: Y + 4, class: 'axis' }),
+    el('text', { x: L, y: Y + 12, class: 'end' }, String(item.from)), el('text', { x: R, y: Y + 12, class: 'end' }, String(item.to)));
+  const mark = el('g', { class: 'pin', visibility: 'hidden' });
+  mark.append(el('line', { x1: 0, y1: Y - 9, x2: 0, y2: Y + 3 }), el('circle', { cx: 0, cy: Y - 11, r: 2.6 }));
+  svg.append(mark);
+  let v = null, over = false;
+  const set = (x) => {
+    if (over) return;
+    v = Math.round(Math.min(item.to, Math.max(item.from, x)) / step) * step;
+    mark.setAttribute('transform', `translate(${X(v)} 0)`);
+    mark.setAttribute('visibility', 'visible');
+    svg.setAttribute('aria-valuenow', v);
+    check.disabled = false;
+  };
+  const fromEvent = (e) => {
+    const r = svg.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * W;
+    set(item.from + ((x - L) / (R - L)) * (item.to - item.from));
+  };
+  let dragging = false;
+  svg.addEventListener('pointerdown', (e) => { if (over) return; dragging = true; svg.setPointerCapture(e.pointerId); fromEvent(e); });
+  svg.addEventListener('pointermove', (e) => { if (dragging) fromEvent(e); });
+  svg.addEventListener('pointerup', () => { dragging = false; });
+  svg.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: -step, ArrowRight: step }[e.key];
+    if (d) { e.preventDefault(); set((v ?? Math.round((item.from + item.to) / 2 / step) * step) + d); }
+    else if (e.key === 'Enter' && v != null) { e.preventDefault(); evaluate(); }
+  });
+  const check = h('button', { class: 'md-btn filled large', disabled: true, onclick: () => evaluate() }, t('check'));
+  root.append(h('div', { class: 'figure estimate-wrap' }, svg), h('p', { class: 'md-body-medium muted center' }, t('estimate.hint')), h('div', { class: 'check-row' }, check));
+  function evaluate() {
+    if (over || v == null) return;
+    over = true;
+    check.disabled = true;
+    const ok = Math.abs(v - item.target) <= item.tol;
+    svg.classList.add(ok ? 'right' : 'wrong');
+    const tx = X(item.target);
+    svg.append(el('line', { x1: tx, y1: Y - 5, x2: tx, y2: Y + 5, class: 'target' }), el('text', { x: tx, y: Y + 12, class: 'target-label' }, String(item.target)));
+    done({ correct: ok, answer: item.answer || String(item.target) });
+  }
+}
 
 // --- drawing on squared paper ----------------------------------------------------------------------------
 /**
