@@ -162,3 +162,14 @@
 .sheet-paper .pz-c.flat.given { background: none; font-weight: 700; }
 .sheet-paper .pz-m { position: absolute; transform: translate(-50%, -50%); font-weight: 700; line-height: 1; }
 .sheet-paper .pz-note { font-size: 14pt; font-weight: 700; white-space: nowrap; }
+
+/* weak-skills sheet: word problems and mixed skill cells */
+.sheet-paper .weak-prob { display: flex; flex-direction: column; justify-content: space-between; font-size: 11pt; padding: 1mm 0; overflow: hidden; }
+.sheet-paper .wp-text { line-height: 1.25; }
+.sheet-paper .wp-line { display: flex; align-items: flex-end; height: 6.5mm; }
+.sheet-paper .line-fill { flex: 1; border-bottom: 1px dotted var(--rule); min-height: 1.1em; padding-left: 2mm; }
+.sheet-paper .weak-cell { display: flex; flex-direction: column; justify-content: center; gap: 1mm; font-size: 11pt; overflow: hidden; }
+.sheet-paper .weak-fig svg { max-height: 12mm; width: auto; max-width: 100%; display: block; color: var(--ink); }
+.sheet-paper .weak-fig table { border-collapse: collapse; font-size: 9pt; }
+.sheet-paper .weak-fig th, .sheet-paper .weak-fig td { border: 0.6px solid var(--rule); padding: 0.5mm 1.5mm; }
+.sheet-paper .opts.inline-opts { flex-direction: row; flex-wrap: wrap; gap: 2mm; font-size: 10.5pt; }

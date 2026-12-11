@@ -27,4 +27,10 @@ export const subject = {
   makeSkills: (curriculum) => makeSkills(curriculum, { baseTerms: BASE_TERMS }),
   registry,
   extras: [nerdle, numberOfDay, pyramidOfDay, sudoku, inequalities, race, sheets],
+  weakSheetHref: (ids) => `${new URL('sheet.html', BASE).href}?id=weak&skills=${encodeURIComponent(ids.slice(0, 6).join(','))}`,
+  guide: {
+    url: new URL('../../documentation/2026-12-10-kak-decata-uchat-matematika.md', BASE).href,
+    title: 'guide.title',
+    text: 'guide.text',
+  },
 };

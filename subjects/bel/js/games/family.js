@@ -62,8 +62,27 @@ export const game = {
       return groups(ctx, [...syn, ...fam], { question: 'Свържи по двойки: синоними или сродни думи.', terms: ['синоними', 'сродни думи'],
         explain: 'Синонимите са различни думи с близко значение. Сродните имат общ корен.' });
     },
-    'g2.phon.narrow_wide': (ctx) => groups(ctx, [['а', 'ъ'], ['о', 'у'], ['е', 'и']].map((w) => ({ label: `${w[0]} – ${w[1]}`, words: w })),
-      { question: 'Свържи всяка широка гласна с нейната тясна двойка.', terms: ['тесни и широки гласни'], explain: 'Двойките са а–ъ, о–у, е–и.' }),
+    'g2.phon.narrow_wide': (ctx) => {
+      const pairs = [['а', 'ъ'], ['о', 'у'], ['е', 'и']];
+      if (ctx.rng.chance(0.85)) {
+        const onlyV = (v) => forGrade(ctx.lex.words, ctx.skill).filter((e) => {
+          if (e.prefix || (e.pos === 'noun' && e.noun.kind !== 'common')) return false;
+          const vs = [...new Set([...e.word].filter((c) => 'аъоуеиюя'.includes(c)))];
+          return vs.length === 1 && vs[0] === v;
+        });
+        const picked = [], used = [];
+        for (const [w, n] of pairs) {
+          const a = sampleFree(ctx, onlyV(w), 1)?.[0], b = sampleFree(ctx, onlyV(n), 1)?.[0];
+          if (a && b && a.word !== b.word) { picked.push({ label: `${w} – ${n}`, words: [a.word, b.word] }); used.push(a.word, b.word); }
+        }
+        if (picked.length === 3) {
+          return groups(ctx, picked, { question: 'Свържи думите по двойки според широката и тясната гласна (а–ъ, о–у, е–и).',
+            terms: ['тесни и широки гласни'], words: used, explain: 'Двойките гласни са а–ъ, о–у, е–и.' });
+        }
+      }
+      return groups(ctx, pairs.map((w) => ({ label: `${w[0]} – ${w[1]}`, words: w })),
+        { question: 'Свържи всяка широка гласна с нейната тясна двойка.', terms: ['тесни и широки гласни'], explain: 'Двойките са а–ъ, о–у, е–и.' });
+    },
     'g2.phon.voiced_voiceless': (ctx) => groups(ctx, ctx.rng.sample([['б', 'п'], ['в', 'ф'], ['г', 'к'], ['д', 'т'], ['ж', 'ш'], ['з', 'с'], ['дж', 'ч'], ['дз', 'ц']], 4)
       .map((w) => ({ label: `${w[0]} – ${w[1]}`, words: w })), { question: 'Свържи звучната съгласна с беззвучната ѝ двойка.', terms: ['звучни и беззвучни съгласни'],
       explain: 'б–п, в–ф, г–к, д–т, ж–ш, з–с, дж–ч, дз–ц.' }),

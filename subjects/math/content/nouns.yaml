@@ -7,36 +7,36 @@
 #   tags   which templates may use the noun (see problems.yaml `items:`).
 nouns:
   # fruit and food
-  - {id: apple, sg: ябълка, pl: ябълки, count: ябълки, gender: f, tags: [fruit, food], verified: false}
-  - {id: pear, sg: круша, pl: круши, count: круши, gender: f, tags: [fruit, food], verified: false}
-  - {id: plum, sg: слива, pl: сливи, count: сливи, gender: f, tags: [fruit, food], verified: false}
-  - {id: lemon, sg: лимон, pl: лимони, count: лимона, gender: m, tags: [buy, food], verified: false}
-  - {id: tomato, sg: домат, pl: домати, count: домата, gender: m, tags: [vegetable, food], verified: false}
-  - {id: cucumber, sg: краставица, pl: краставици, count: краставици, gender: f, tags: [vegetable, food], verified: false}
+  - {id: apple, sg: ябълка, pl: ябълки, count: ябълки, gender: f, max: 60, tags: [fruit, food], verified: false}
+  - {id: pear, sg: круша, pl: круши, count: круши, gender: f, max: 60, tags: [fruit, food], verified: false}
+  - {id: plum, sg: слива, pl: сливи, count: сливи, gender: f, max: 60, tags: [fruit, food], verified: false}
+  - {id: lemon, sg: лимон, pl: лимони, count: лимона, gender: m, max: 50, tags: [buy, food], verified: false}
+  - {id: tomato, sg: домат, pl: домати, count: домата, gender: m, max: 60, tags: [vegetable, food], verified: false}
+  - {id: cucumber, sg: краставица, pl: краставици, count: краставици, gender: f, max: 60, tags: [vegetable, food], verified: false}
   - {id: walnut, sg: орех, pl: орехи, count: ореха, gender: m, tags: [nut], verified: false}
   - {id: chestnut, sg: кестен, pl: кестени, count: кестена, gender: m, tags: [nut], verified: false}
-  - {id: egg, sg: яйце, pl: яйца, count: яйца, gender: n, tags: [food], verified: false}
+  - {id: egg, sg: яйце, pl: яйца, count: яйца, gender: n, max: 40, tags: [food], verified: false}
   - {id: candy, sg: бонбон, pl: бонбони, count: бонбона, gender: m, tags: [sweet, food], verified: false}
-  - {id: cookie, sg: бисквита, pl: бисквити, count: бисквити, gender: f, tags: [sweet, food], verified: false}
-  - {id: muffin, sg: мъфин, pl: мъфини, count: мъфина, gender: m, tags: [sweet, food], verified: false}
-  - {id: banitsa, sg: баничка, pl: банички, count: банички, gender: f, tags: [sweet, food], verified: false}
+  - {id: cookie, sg: бисквита, pl: бисквити, count: бисквити, gender: f, max: 50, tags: [sweet, food], verified: false}
+  - {id: muffin, sg: мъфин, pl: мъфини, count: мъфина, gender: m, max: 30, tags: [sweet, food], verified: false}
+  - {id: banitsa, sg: баничка, pl: банички, count: банички, gender: f, max: 30, tags: [sweet, food], verified: false}
   # school
-  - {id: pencil, sg: молив, pl: моливи, count: молива, gender: m, tags: [school, shop], verified: false}
-  - {id: notebook, sg: тетрадка, pl: тетрадки, count: тетрадки, gender: f, tags: [school, shop], verified: false}
-  - {id: book, sg: книга, pl: книги, count: книги, gender: f, tags: [school, shop, read], verified: false}
-  - {id: eraser, sg: гумичка, pl: гумички, count: гумички, gender: f, tags: [school, shop], verified: false}
-  - {id: pen, sg: химикалка, pl: химикалки, count: химикалки, gender: f, tags: [school, shop], verified: false}
+  - {id: pencil, sg: молив, pl: моливи, count: молива, gender: m, max: 60, tags: [school, shop], verified: false}
+  - {id: notebook, sg: тетрадка, pl: тетрадки, count: тетрадки, gender: f, max: 60, tags: [school, shop], verified: false}
+  - {id: book, sg: книга, pl: книги, count: книги, gender: f, max: 60, tags: [school, shop, read], verified: false}
+  - {id: eraser, sg: гумичка, pl: гумички, count: гумички, gender: f, max: 50, tags: [school, shop], verified: false}
+  - {id: pen, sg: химикалка, pl: химикалки, count: химикалки, gender: f, max: 60, tags: [school, shop], verified: false}
   - {id: sticker, sg: стикер, pl: стикери, count: стикера, gender: m, tags: [school, toy, collect], verified: false}
   - {id: page, sg: страница, pl: страници, count: страници, gender: f, tags: [read], verified: false}
   # toys and play
-  - {id: ball, sg: топка, pl: топки, count: топки, gender: f, tags: [toy, sport, shop], verified: false}
-  - {id: balloon, sg: балон, pl: балони, count: балона, gender: m, tags: [toy, party], verified: false}
-  - {id: toycar, sg: количка, pl: колички, count: колички, gender: f, tags: [toy], verified: false}
-  - {id: doll, sg: кукла, pl: кукли, count: кукли, gender: f, tags: [toy], verified: false}
+  - {id: ball, sg: топка, pl: топки, count: топки, gender: f, max: 40, tags: [toy, sport, shop], verified: false}
+  - {id: balloon, sg: балон, pl: балони, count: балона, gender: m, max: 80, tags: [toy, party], verified: false}
+  - {id: toycar, sg: количка, pl: колички, count: колички, gender: f, max: 40, tags: [toy], verified: false}
+  - {id: doll, sg: кукла, pl: кукли, count: кукли, gender: f, max: 35, tags: [toy], verified: false}
   - {id: cube, sg: кубче, pl: кубчета, count: кубчета, gender: n, tags: [toy], verified: false}
   - {id: marble, sg: топче, pl: топчета, count: топчета, gender: n, tags: [toy, collect], verified: false}
   - {id: card, sg: картичка, pl: картички, count: картички, gender: f, tags: [collect, party], verified: false}
-  - {id: puzzle_piece, sg: пъзел, pl: пъзели, count: пъзела, gender: m, tags: [toy, shop], verified: false}
+  - {id: puzzle_piece, sg: пъзел, pl: пъзели, count: пъзела, gender: m, max: 35, tags: [toy, shop], verified: false}
   # nature and garden
   - {id: flower, sg: цвете, pl: цветя, count: цветя, gender: n, tags: [garden, party], verified: false}
   - {id: tulip, sg: лале, pl: лалета, count: лалета, gender: n, tags: [garden], verified: false}

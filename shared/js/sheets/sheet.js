@@ -31,7 +31,7 @@ export async function startSheet(def, { t, back, mount = document.getElementById
   const maskOf = (ids) => ids.reduce((m, id) => m | (1 << S.findIndex((s) => s.id === id)), 0);
   const DEFAULT = maskOf(def.defaults ?? S.map((s) => s.id)), CORE = maskOf(def.core ?? []);
   const [xMin, xMax] = def.extra ?? [2, 4];
-  const label = (s) => t(`${def.id}.${s.id}`);
+  const label = (s) => s.label ?? t(`${def.id}.${s.id}`);
   const state = { n: newSeed(), mask: DEFAULT, answers: false };
   {
     const m = /n=(\d+)/.exec(location.hash), s = /s=(\d+)/.exec(location.hash);
@@ -102,7 +102,7 @@ export async function startSheet(def, { t, back, mount = document.getElementById
     active.forEach((s, k) => {
       const tasks = genTasks(s, S.indexOf(s), rows[s.id] * s.cols, state.n);
       total += tasks.reduce((a, x) => a + (x.points ?? 1), 0);
-      html += `<section class="sheet-sec${s.cls ? ` ${s.cls}` : ''}"><h2><span class="no">${k + 1}.</span>${esc(t(`${def.id}.${s.id}.title`))}</h2>` +
+      html += `<section class="sheet-sec${s.cls ? ` ${s.cls}` : ''}"><h2><span class="no">${k + 1}.</span>${esc(s.title ?? t(`${def.id}.${s.id}.title`))}</h2>` +
         `<div class="sheet-grid" style="grid-template-columns:repeat(${s.cols},1fr);grid-auto-rows:${s.rowH}mm">` +
         tasks.map((x) => x.html).join('') + '</div></section>';
     });

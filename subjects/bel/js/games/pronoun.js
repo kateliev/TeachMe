@@ -21,9 +21,10 @@ export const game = {
     'g3.pos.aux_sam': (ctx) => {
       const sam = ctx.lex.closed.sam || {};
       const p = ctx.rng.pick(PERSON);
+      const where = ctx.rng.pick(['тук', 'вкъщи', 'в парка', 'на училище', 'в двора', 'до прозореца']);
       const right = sam[p];
       return choice(ctx.rng, right, ctx.rng.sample([...new Set(Object.values(sam))].filter((x) => x !== right), 2), {
-        question: 'Коя форма на „съм“ подхожда?', display: `${cap(p)} _ тук.`, key: `pron:sam:${p}`, terms: ['спомагателен глагол съм'],
+        question: 'Коя форма на „съм“ подхожда?', display: `${cap(p)} _ ${where}.`, key: `pron:sam:${p}:${where}`, terms: ['спомагателен глагол съм'],
         explain: 'аз съм, ти си, той е, ние сме, вие сте, те са.',
       });
     },
@@ -31,6 +32,16 @@ export const game = {
       const pr = ctx.lex.closed.pronouns || [];
       const p = ctx.rng.pick(pr);
       const NUM = { sg: 'единствено число', pl: 'множествено число' };
+      if (ctx.rng.chance(0.5)) {
+        const labelOf = (x) => `${x.person} лице, ${NUM[x.number]}`;
+        const right = labelOf(p);
+        const others = [...new Set(pr.map(labelOf))].filter((l) => l !== right);
+        return choice(ctx.rng, right, ctx.rng.sample(others, 2), {
+          question: `В кое лице и число е местоимението „${p.word}“?`,
+          key: `pron:pn:ask:${p.word}`, terms: ['лично местоимение', 'лице', 'число'],
+          explain: '1 лице — аз, ние. 2 лице — ти, вие. 3 лице — той, тя, то, те.',
+        });
+      }
       const right = p.word;
       const wrong = ctx.rng.sample(pr.filter((x) => x.person !== p.person || x.number !== p.number).map((x) => x.word), 2);
       return choice(ctx.rng, right, wrong, {
@@ -52,7 +63,12 @@ export const game = {
       });
     },
     'g3.pron.polite': (ctx) => {
-      const [who, polite] = ctx.rng.pick([['на учителката', true], ['на брат си', false], ['на директора', true], ['на приятелката си', false], ['на лекаря', true], ['на баба си', false]]);
+      const [who, polite] = ctx.rng.pick([
+        ['на учителката', true], ['на директора', true], ['на лекаря', true], ['на господин Петров', true],
+        ['на библиотекарката', true], ['на треньора', true], ['на госпожа Иванова', true], ['на непознат възрастен', true],
+        ['на брат си', false], ['на приятелката си', false], ['на баба си', false], ['на сестра си', false],
+        ['на съученика си', false], ['на мама', false], ['на дядо си', false], ['на братовчед си', false],
+      ]);
       return choice(ctx.rng, polite ? 'Вие' : 'ти', polite ? ['ти', 'вие'] : ['Вие', 'вие'], {
         question: `Пишеш писмо ${who}. Как се обръщаш?`, key: `pron:pol:${who}`, terms: ['лично местоимение'],
         explain: 'На възрастен, когото уважаваме, пишем учтиво „Вие“ с главна буква. На близки и деца — „ти“.',

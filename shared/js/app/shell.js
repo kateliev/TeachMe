@@ -12,6 +12,7 @@ import { unlockedSkills } from '../core/skills.js';
 import { composeSession } from '../core/session.js';
 import { newProgress, recordSession, decay, loadAll, saveAll, exportJson, importJson, streakWeeks, dayKey, openSkills, MASTERED } from '../core/progress.js';
 import { renderItem } from '../ui/items.js';
+import { renderMarkdown } from '../ui/md.js';
 import { h, icon, clear, put, snackbar } from '../ui/dom.js';
 import { applyTheme, themeControls, modeChoice } from './theme.js';
 
@@ -44,12 +45,12 @@ const learner = (p = child()) => ({ grade: Math.min(p.grade, maxGrade()), reache
 export { applyTheme };
 
 // --- routing ------------------------------------------------------------------------------------
-const ROUTES = { profiles: viewProfiles, home: viewHome, topics: viewTopics, skills: viewTopics, parent: viewParent, play: viewPlay, x: viewExtra,
+const ROUTES = { profiles: viewProfiles, home: viewHome, topics: viewTopics, skills: viewTopics, parent: viewParent, guide: viewGuide, play: viewPlay, x: viewExtra,
   topic: (id) => viewPlay('topic', null, id) };
 function go(route, arg) { location.hash = arg ? `#/${route}/${arg}` : `#/${route}`; }
 function route() {
   const [, name = '', arg] = location.hash.split('/');
-  if (!child() && name !== 'profiles') return go('profiles');
+  if (!child() && name !== 'profiles' && name !== 'guide') return go('profiles');
   (ROUTES[name] || viewHome)(arg);
   window.scrollTo(0, 0);
 }
@@ -291,13 +292,25 @@ function viewPlay(kind = 'normal', preset = null, topicId = null) {
     renderItem(item, card, (r) => {
       current = null;
       skipBtn.disabled = true;
-      if (!item.retry && !item.boss) results.push({ skill: item.skill, game: item.game, key: item.key, correct: r.correct, fact: item.fact });
+      if (!item.retry && !item.boss) results.push({ skill: item.skill, game: item.game, key: item.key, correct: r.correct, fact: item.fact, words: item.words });
       if (!r.correct && !item.retry && !item.boss && scored) {
-        // the wrong item comes back once, before the boss item
-        const again = { ...item, retry: true, gameTitle: `${item.gameTitle} · ${t('player.again')}` };
+        // a wrong item brings back a fresh item of the same skill and game (or itself if none exists), before the boss
+        let fresh = null;
+        if (item.game && item.skill) {
+          const avoid = new Set([...queue.map((q) => q.key), ...results.map((x) => x.key), item.key]);
+          const usedW = new Set([...queue.flatMap((q) => q.words || []), ...results.flatMap((x) => x.words || [])]);
+          for (let k = 0; k < 12; k++) {
+            const cand = S.registry.generate(item.game, item.skill, {
+              ...DATA, skills: SK, rng, recent: avoid, used: usedW, facts: st.progress.facts || {}, now: now(),
+            });
+            if (cand && cand.key !== item.key) { fresh = cand; break; }
+          }
+        }
+        const base = fresh || item;
+        const again = { ...base, retry: true, gameTitle: `${base.gameTitle} · ${t(fresh ? 'player.similar' : 'player.again')}` };
         const bossAt = queue.findIndex((q) => q.boss);
         bossAt >= 0 ? queue.splice(bossAt, 0, again) : queue.push(again);
-        retried.add(item.key);
+        retried.add(again.key);
       }
       feedback(sheet, r, item, next);
     }, t);
@@ -425,10 +438,20 @@ function viewParent() {
         return h('div', { class: 'bar' }, h('div', { class: 'col' }, h('span', { style: { height: `${(n / maxN) * 100}%` } })), `${n}`, h('br'), ['−3', '−2', '−1', t('parent.thisweek')][i]);
       }))),
       h('h2', { class: 'section-title' }, t('parent.weak')),
-      weak.length ? h('div', { class: 'md-card outlined' }, h('ul', { class: 'md-list' }, weak.map(([id, s]) => h('li', { class: 'md-list-item' },
-        h('span', { class: 'text' }, SK.byId.get(id) ? titleOf(SK.byId.get(id)) : id, h('div', { class: 'supporting' }, `${s.right}/${s.seen}`)),
-        h('div', { class: 'meter' }, h('span', { style: { width: `${pct(s)}%` } }))))))
+      weak.length ? h('div', { class: 'stack' },
+        h('div', { class: 'md-card outlined' }, h('ul', { class: 'md-list' }, weak.map(([id, s]) => h('li', { class: 'md-list-item' },
+          h('span', { class: 'text' }, SK.byId.get(id) ? titleOf(SK.byId.get(id)) : id, h('div', { class: 'supporting' }, `${s.right}/${s.seen}`)),
+          h('div', { class: 'meter' }, h('span', { style: { width: `${pct(s)}%` } })))))),
+        S.weakSheetHref ? h('div', { class: 'row' },
+          h('a', { class: 'md-btn tonal', href: S.weakSheetHref(weak.map(([id]) => id), p) }, icon('print'), t('parent.weak.print'))) : null)
         : h('p', { class: 'muted' }, t('parent.weak.none')),
+      S.guide ? [h('h2', { class: 'section-title' }, t('parent.guide')),
+        h('div', { class: 'md-card filled stack' },
+          h('div', { class: 'md-title-medium' }, t(S.guide.title)),
+          h('p', { class: 'md-body-medium', style: { margin: '0' } }, t(S.guide.text)),
+          h('div', { class: 'row' },
+            h('button', { class: 'md-btn filled', onclick: () => go('guide') }, icon('auto_stories'), t('parent.guide.read')),
+            h('button', { class: 'md-btn outlined', onclick: () => go('guide', 'tips') }, icon('lightbulb'), t('parent.guide.tips'))))] : null,
       games.length ? [h('h2', { class: 'section-title' }, t('parent.games')), h('div', { class: 'md-card outlined' }, h('ul', { class: 'md-list' },
         games.map(([g, c]) => h('li', { class: 'md-list-item' }, icon(G[g]?.icon || 'school'), h('span', { class: 'text' }, G[g]?.title || g),
           h('div', { class: 'meter' }, h('span', { style: { width: `${pct(c)}%` } })), `${pct(c)}%`))))] : null,
@@ -446,6 +469,42 @@ function viewParent() {
         h('button', { class: 'md-btn outlined', onclick: () => file.click() }, icon('upload'), t('parent.import')), file),
       h('p', { class: 'md-body-medium muted', style: { marginTop: '24px' } }, t('subject.about'), ' ',
         (CUR.curriculum.grades || []).map((g, i) => [i ? ', ' : '', h('a', { href: g.source, target: '_blank', rel: 'noopener' }, t('profiles.grade', { g: g.grade }))]))));
+}
+
+// --- parent guide / essay reader ----------------------------------------------------------------
+let guideCache = null;
+async function viewGuide(mode) {
+  if (!S.guide) return go(child() ? 'parent' : 'profiles');
+  let onlyTips = mode === 'tips';
+  const host = h('div', { class: 'guide-host' }, h('p', { class: 'muted' }, '…'));
+  const seg = h('div', { class: 'md-segmented', role: 'radiogroup' },
+    [['full', t('parent.guide.full')], ['tips', t('parent.guide.tipsOnly')]].map(([m, label]) =>
+      h('button', { type: 'button', 'aria-pressed': String((m === 'tips') === onlyTips), onclick: () => {
+        onlyTips = m === 'tips';
+        [...seg.children].forEach((b, idx) => b.setAttribute('aria-pressed', String((idx === 1) === onlyTips)));
+        draw();
+      } }, label)));
+  const backTo = () => go(child() ? 'parent' : 'profiles');
+  const page = [topBar(t(S.guide.title), { back: backTo }),
+    h('main', { class: 'screen stack' }, h('div', { class: 'row', style: { justifyContent: 'center' } }, seg), host)];
+  if (child()) shell('parent', ...page);
+  else { clear(root); root.className = 'app'; put(root, ...page); }
+  function draw() {
+    if (!guideCache) return;
+    clear(host);
+    host.append(renderMarkdown(guideCache, { onlyTips }));
+  }
+  try {
+    if (!guideCache) {
+      const res = await fetch(S.guide.url);
+      if (!res.ok) throw new Error(`${res.status}`);
+      guideCache = await res.text();
+    }
+    draw();
+  } catch {
+    clear(host);
+    host.append(h('p', { class: 'muted' }, t('parent.guide.error')));
+  }
 }
 
 // --- start --------------------------------------------------------------------------------------

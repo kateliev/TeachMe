@@ -27,6 +27,28 @@ export function twoGroups(a, b) {
   return svg(2 * w + 8, h, g(a, 0, 'accent') + line(w + 4, 1, w + 4, h - 1, 0.4, ' stroke-dasharray="1.5 1.5"') + g(b, w + 8, 'shade'));
 }
 
+/** A rectangular r × c array of dots for multiplication, optionally split at `splitRow` or `splitCol`. */
+export function dotArray(rows, cols, { splitRow = 0, splitCol = 0 } = {}) {
+  const G = cols > 10 ? 7.5 : 9.5, R = cols > 10 ? 2.6 : 3.3, gap = 4;
+  let s = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = 6 + c * G + (splitCol && c >= splitCol ? gap : 0);
+    const y = 6 + r * G + (splitRow && r >= splitRow ? gap : 0);
+    const second = (splitRow && r >= splitRow) || (splitCol && c >= splitCol);
+    s += circle(x, y, R, second ? 'shade' : 'accent', ' stroke="currentColor" stroke-width="0.4"');
+  }
+  const W = cols * G + 4 + (splitCol ? gap : 0), H = rows * G + 4 + (splitRow ? gap : 0);
+  if (splitCol > 0 && splitCol < cols) {
+    const lx = 6 + (splitCol - 0.5) * G + gap / 2;
+    s += line(lx, 1.5, lx, H - 1.5, 0.45, ' stroke-dasharray="1.6 1.4"');
+  }
+  if (splitRow > 0 && splitRow < rows) {
+    const ly = 6 + (splitRow - 0.5) * G + gap / 2;
+    s += line(1.5, ly, W - 1.5, ly, 0.45, ' stroke-dasharray="1.6 1.4"');
+  }
+  return svg(W, H, s);
+}
+
 /** Base-ten blocks: hundreds (10 × 10 squares), tens (rods) and units (cubes). */
 export function blocks(n) {
   const H = Math.floor(n / 100), T = Math.floor((n % 100) / 10), U = n % 10, c = 2.4;
@@ -167,7 +189,8 @@ export function trianglePts(kind, rng) {
       case 'obtuse': pts = [[0, 0], [24 + rng.int(12), 0], [-(6 + rng.int(12)), -(9 + rng.int(10))]]; break;
       default: throw new Error(kind);
     }
-    pts = rot(pts, (rng.int(4) * Math.PI) / 2 + (kind === 'right' ? 0 : (rng.next() - 0.5) * 0.5));
+    const tilt = kind === 'right' ? (rng.chance(0.6) ? (rng.next() - 0.5) * 0.9 : 0) : (rng.next() - 0.5) * 0.5;
+    pts = rot(pts, (rng.int(4) * Math.PI) / 2 + tilt);
     if (triangleKind(pts, kind)) return pts;
   }
   throw new Error(`no triangle ${kind}`);
@@ -204,14 +227,19 @@ function rightMark(a, o, b, r = 3) {
   return `<polyline points="${[p1, p2, p3].map((p) => p.map(n2).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="0.35"/>`;
 }
 
-/** Simple shapes by name, for recognising them. */
+/** Simple shapes by name, for recognising them (tilted as well as upright, to avoid prototype bias). */
 export function shape(name, rng) {
   const jit = () => (rng ? rng.next() * 0.6 - 0.3 : 0);
+  const tilt = () => (!rng ? 0 : rng.chance(0.25) ? Math.PI / 4 : rng.chance(0.45) ? (rng.next() - 0.5) * 0.9 : 0);
   switch (name) {
     case 'circle': return svg(60, 50, circle(30, 25, 18 + 4 * jit(), '', ' fill="none" stroke="currentColor" stroke-width="0.8"'), 'shape');
-    case 'square': return figure(rot([[0, 0], [30, 0], [30, 30], [0, 30]], rng && rng.chance(0.3) ? Math.PI / 4 : 0), { rightAngles: true });
-    case 'rectangle': { const w = 40 + 8 * jit(), h = 20 + 6 * jit(); return figure([[0, 0], [w, 0], [w, h], [0, h]], { rightAngles: true }); }
-    case 'triangle': return figure(trianglePts(rng ? rng.pick(['scalene', 'isosceles', 'right', 'acute']) : 'acute', rng || { int: () => 0, next: () => 0.5 }));
+    case 'square': return figure(rot([[0, 0], [30, 0], [30, 30], [0, 30]], tilt()), { rightAngles: true });
+    case 'rectangle': {
+      const w = 40 + 8 * jit(), h = 20 + 6 * jit();
+      const a = rng ? (rng.int(2) * Math.PI) / 2 + (rng.chance(0.55) ? (rng.next() - 0.5) * 0.85 : 0) : 0;
+      return figure(rot([[0, 0], [w, 0], [w, h], [0, h]], a), { rightAngles: true });
+    }
+    case 'triangle': return figure(trianglePts(rng ? rng.pick(['scalene', 'isosceles', 'right', 'acute']) : 'acute', rng || { int: () => 0, next: () => 0.5, chance: () => false }));
     case 'segment': return linear('segment');
     default: throw new Error(name);
   }
@@ -236,7 +264,7 @@ export function linear(kind, letters = ['A', 'B']) {
 /** An angle of a kind (right, acute, obtuse), vertex O, arms OA and OB. */
 export function angle(kind, rng) {
   const deg = kind === 'right' ? 90 : kind === 'acute' ? 30 + rng.int(40) : 110 + rng.int(45);
-  const base = rng.int(4) * 90 + (kind === 'right' ? 0 : rng.int(30) - 15);
+  const base = rng.int(4) * 90 + (rng.chance(0.65) ? rng.int(64) - 32 : 0);
   const r = (d) => (d * Math.PI) / 180, O = [40, 34], L = 28;
   const A = [O[0] + L * Math.cos(r(base)), O[1] - L * Math.sin(r(base))], B = [O[0] + L * Math.cos(r(base + deg)), O[1] - L * Math.sin(r(base + deg))];
   let s = line(...O, ...A, 0.8) + line(...O, ...B, 0.8) + circle(...O, 1.2, '', ' fill="currentColor"');

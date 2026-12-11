@@ -238,3 +238,10 @@
 - {id: f038, text: Детето има сини очи., type: meaning, meaning: literal, highlight: сини, lemma: син, verified: false}
 - {id: f039, text: Тревата е зелена., type: meaning, meaning: literal, highlight: зелена, lemma: зелен, verified: false}
 - {id: f040, text: Той е още зелен в тази работа., type: meaning, meaning: figurative, highlight: зелен, lemma: зелен, verified: false}
+- {id: s092, text: Какво синьо небе!, type: excl, verified: false}
+- {id: s093, text: Колко топъл пролетен ден!, type: excl, verified: false}
+- {id: s094, text: 'Еха, каква бърза кола!', type: excl, verified: false}
+- {id: s095, text: Колко сладко котенце!, type: excl, verified: false}
+- {id: s096, text: Каква чудна приказка!, type: excl, verified: false}
+- {id: s097, text: 'Ура, нашият отбор победи!', type: excl, verified: false}
+- {id: s098, text: Колко високо лети орелът!, type: excl, verified: false}

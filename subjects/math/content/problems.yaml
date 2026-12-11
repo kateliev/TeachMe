@@ -21,16 +21,18 @@ templates:
   - {id: join_gift, kind: join, items: [school, toy, collect], text: "{N1} има {a item}. Баба {N1:му|ѝ} подари още {b item}.", ask: "Колко {item:kolko} има сега {N1}?"}
   - {id: join_plant, kind: join, items: [garden, plant], text: "Мама засади {a item}, а татко — още {b item}.", ask: "Колко {item:kolko} засадиха общо?"}
   - {id: join_farm, kind: join, items: [farm], text: "В двора на баба има {a item}. Дядо купи още {b item}.", ask: "Колко {item:kolko} има сега в двора?"}
-  - {id: join_eat, kind: join, items: [sweet, fruit], text: "{N1} изяде {a item} сутринта и {b item} следобед.", ask: "Колко {item:kolko} изяде {N1} през деня?"}
+  - {id: join_eat, kind: join, max: 10, items: [sweet, fruit], text: "{N1} изяде {a item} сутринта и {b item} следобед.", ask: "Колко {item:kolko} изяде {N1} през деня?"}
   - {id: join_bus, kind: join, items: [travel], min: {b: 2}, text: "В автобуса има {a item}. На спирката се качиха още {b item}.", ask: "Колко {item:kolko} има сега в автобуса?"}
+  - {id: join_extra_train, kind: join, minMax: 100, extra: [4, 9], items: [travel], min: {b: 2}, text: "Влак с {x} вагона тръгна с {a item}. На първата гара се качиха още {b item}.", ask: "Колко {item:kolko} има сега във влака?"}
   - {id: join_find, kind: join, items: [collect, nature], text: "На плажа {N1} намери {a item}, а {N2} — {b item}.", ask: "Колко {item:kolko} намериха {both} заедно?"}
   - {id: join_cm, kind: join, unit: cm, items: [], text: "Едната лента е дълга {a} см, а другата — {b} см.", ask: "Колко сантиметра са двете ленти заедно?"}
   - {id: join_kg, kind: join, unit: kg, items: [], text: "Мама купи {a} кг ябълки и {b} кг круши.", ask: "Колко килограма плодове купи мама?"}
   - {id: join_eur, kind: join, unit: eur, items: [], text: "{N1} имаше {a} евро. Дядо {N1:му|ѝ} даде още {b} евро.", ask: "Колко евро има сега {N1}?"}
 
   # --- take: a − b ---------------------------------------------------------------------------------------
-  - {id: take_eat, kind: take, items: [fruit, sweet], text: "{N1} има {a item}. {N1:Той|Тя} изяде {b item}.", ask: "Колко {item:kolko} останаха?"}
+  - {id: take_eat, kind: take, max: 15, items: [fruit, sweet], text: "{N1} има {a item}. {N1:Той|Тя} изяде {b item}.", ask: "Колко {item:kolko} останаха?"}
   - {id: take_give, kind: take, items: [school, toy, collect], text: "{N1} имаше {a item}. {N1:Той|Тя} подари {b item} на {N2}.", ask: "Колко {item:kolko} има сега {N1}?"}
+  - {id: take_extra_floor, kind: take, minMax: 100, extra: [2, 7], items: [read], text: "На {x} етаж в библиотеката {N1} взе книга с {a item}. Вече прочете {b item}.", ask: "Колко {item:kolko} {N1:му|ѝ} остават да прочете?"}
   - {id: take_party, kind: take, items: [party, sweet], text: "На празника имаше {a item}. Децата раздадоха {b item}.", ask: "Колко {item:kolko} останаха?"}
   - {id: take_read, kind: take, items: [read], text: "Книгата на {N1} има {a item}. {N1:Той|Тя} вече прочете {b item}.", ask: "Колко {item:kolko} има още да прочете?"}
   - {id: take_shop, kind: take, items: [shop], text: "В магазина имаше {a item}. Продадоха {b item}.", ask: "Колко {item:kolko} останаха в магазина?"}
@@ -45,6 +47,7 @@ templates:
 
   # --- more: a + d, less: a − d --------------------------------------------------------------------------
   - {id: more_have, kind: more, items: [school, toy, collect, fruit], text: "{N1} има {a item}. {N2} има с {d item} повече.", ask: "Колко {item:kolko} има {N2}?"}
+  - {id: more_extra_room, kind: more, minMax: 100, extra: [2, 9], items: [collect, school], text: "От стая № {x} {N1} донесе {a item}, а {N2} донесе с {d item} повече от {N1:него|нея}.", ask: "Колко {item:kolko} донесе {N2}?"}
   - {id: more_pick, kind: more, items: [fruit, nut], text: "{N1} набра {a item}, а {N2} набра с {d item} повече от {N1:него|нея}.", ask: "Колко {item:kolko} набра {N2}?"}
   - {id: more_bed, kind: more, items: [garden, plant, vegetable], text: "В първата леха има {a item}, а във втората — с {d} повече.", ask: "Колко {item:kolko} има във втората леха?"}
   - {id: more_cm, kind: more, unit: cm, items: [], text: "Моливът на {N1} е дълъг {a} см. Моливът на {N2} е с {d} см по-дълъг.", ask: "Колко сантиметра е дълъг моливът на {N2}?"}
@@ -82,6 +85,7 @@ templates:
   - {id: groups_shelf, kind: groups, items: [read], cont: [shelf], text: "На {n cont} има по {k item}.", ask: "Колко {item:kolko} има на всички рафтове?"}
   - {id: groups_row, kind: groups, items: [vegetable, plant], cont: [row], text: "Дядо засади {n cont} с по {k item}.", ask: "Колко {item:kolko} засади дядо?"}
   - {id: groups_team, kind: groups, items: [people], cont: [team], text: "В състезанието участват {n cont} по {k item}.", ask: "Колко {item:kolko} участват общо?"}
+  - {id: groups_extra_field, kind: groups, minMax: 100, extra: [2, 8], items: [people], cont: [team], text: "На игрище № {x} тренират {n cont} с по {k item}.", ask: "Колко {item:kolko} тренират общо?"}
   - {id: groups_vase, kind: groups, items: [garden], cont: [vase], text: "На масата има {n cont} с по {k item}.", ask: "Колко {item:kolko} има във вазите?"}
   - {id: share_box, kind: share, items: [school, sweet, toy, fruit], cont: [container], text: "{N1} раздели {a item} поравно в {n cont}.", ask: "Колко {item:kolko} има във {cont:each}?"}
   - {id: share_team, kind: share, items: [people], cont: [team], text: "Учителката раздели {a item} поравно в {n cont}.", ask: "Колко {item:kolko} има във {cont:each}?"}
@@ -93,6 +97,7 @@ templates:
   - {id: ind_more_have, kind: more_indirect, items: [school, toy, collect], text: "{N1} има {a item}. Това е с {d} повече, отколкото има {N2}.", ask: "Колко {item:kolko} има {N2}?"}
   - {id: ind_more_from, kind: more_indirect, items: [fruit, nut, collect], text: "{N1} има {a item}, с {d item} повече от {N2}.", ask: "Колко {item:kolko} има {N2}?"}
   - {id: ind_more_read, kind: more_indirect, items: [read], text: "{N1} прочете {a item}. Това е с {d} повече от {N2}.", ask: "Колко {item:kolko} прочете {N2}?"}
+  - {id: ind_extra_bus, kind: more_indirect, minMax: 100, extra: [3, 12], items: [fruit, nut], text: "На излет с автобус № {x} {N1} носеше {a item}. Те бяха с {d} повече от тези на {N2}.", ask: "Колко {item:kolko} носеше {N2}?"}
   - {id: ind_less_have, kind: less_indirect, items: [school, toy, collect], text: "{N1} има {a item}. Това е с {d} по-малко, отколкото има {N2}.", ask: "Колко {item:kolko} има {N2}?"}
   - {id: ind_less_read, kind: less_indirect, items: [read], text: "{N1} прочете {a item}, с {d} по-малко от {N2}.", ask: "Колко {item:kolko} прочете {N2}?"}
   - {id: ind_less_pick, kind: less_indirect, items: [fruit, nut], text: "{N1} набра {a item}, с {d item} по-малко от {N2}.", ask: "Колко {item:kolko} набра {N2}?"}
@@ -104,10 +109,11 @@ templates:
   - {id: more_times_pick, kind: more_times, items: [fruit, nut], text: "{N1} набра {a item}. {N2} набра с {d} повече от {N1}, а {N3} — {k} пъти повече от {N2}.", ask: "Колко {item:kolko} набра {N3}?"}
 
   # --- buying and selling (euro) ---------------------------------------------------------------------------
-  - {id: price_buy, kind: price, unit: eur, items: [shop], text: "{item:One} струва {p} евро. {N1} купи {n item}.", ask: "Колко евро плати {N1}?"}
-  - {id: price_sweet, kind: price, unit: eur, items: [sweet], text: "{item:One} струва {p} евро. Мама купи {n item}.", ask: "Колко евро плати мама?"}
-  - {id: change_buy, kind: price_change, unit: eur, items: [shop], text: "{item:One} струва {p} евро. {N1} купи {n item} и даде {m} евро.", ask: "Колко евро ресто получи {N1}?"}
-  - {id: change_sweet, kind: price_change, unit: eur, items: [sweet], text: "{item:One} струва {p} евро. Татко купи {n item} и плати с {m} евро.", ask: "Колко евро ресто получи татко?"}
+  - {id: price_buy, kind: price, max: 120, unit: eur, items: [shop], text: "{item:One} струва {p} евро. {N1} купи {n item}.", ask: "Колко евро плати {N1}?"}
+  - {id: price_extra_shop, kind: price, minMax: 100, max: 120, extra: [2, 8], unit: eur, items: [shop], text: "На витрина № {x} има стоки за училище. {item:One} струва {p} евро, а {N1} купи {n item}.", ask: "Колко евро плати {N1}?"}
+  - {id: price_sweet, kind: price, max: 45, unit: eur, items: [sweet], text: "{item:One} струва {p} евро. Мама купи {n item}.", ask: "Колко евро плати мама?"}
+  - {id: change_buy, kind: price_change, max: 150, unit: eur, items: [shop], text: "{item:One} струва {p} евро. {N1} купи {n item} и даде {m} евро.", ask: "Колко евро ресто получи {N1}?"}
+  - {id: change_sweet, kind: price_change, max: 50, unit: eur, items: [sweet], text: "{item:One} струва {p} евро. Татко купи {n item} и плати с {m} евро.", ask: "Колко евро ресто получи татко?"}
 
   # --- perimeter situations (metres) ---------------------------------------------------------------------
   - {id: fence_rect, kind: perimeter_fence, unit: m, items: [], text: "Дворът на баба е правоъгълник с дължина {a} м и широчина {b} м. Около целия двор ще слагат ограда.", ask: "Колко метра ограда трябват?"}

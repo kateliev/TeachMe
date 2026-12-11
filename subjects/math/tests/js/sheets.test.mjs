@@ -7,6 +7,11 @@ import { makeRng } from '../../../../shared/js/core/rng.js';
 import { sheet as calc, evaluate } from '../../js/sheets/g3-calc.js';
 import { sheet as geo } from '../../js/sheets/g3-geo.js';
 import { sheet as logic } from '../../js/sheets/logic.js';
+import { makeWeakSheet } from '../../js/sheets/weak.js';
+import { makeSkills } from '../../../../shared/js/core/skills.js';
+import { makeContent } from '../../js/data.js';
+import { BASE_TERMS } from '../../js/terms.js';
+import { registry } from '../../js/games/index.js';
 
 const SEEDS = Array.from({ length: 40 }, (_, k) => 1 + k * 24593);
 const ui = JSON.parse(readFileSync(new URL('../../i18n/bg/ui.json', import.meta.url), 'utf8'));
@@ -95,4 +100,19 @@ test('geometry: the table counts as two answers and does not grow', () => {
   const tab = geo.sections.find((s) => s.id === 'tab');
   assert.equal(tab.grow, false);
   assert.equal(tasksOf(geo, 'tab', 5, 2)[0].points, 2);
+});
+
+test('weak-skills sheet: every open math skill generates repeatable tasks with answers', () => {
+  const curriculum = JSON.parse(readFileSync(new URL('../../data/curriculum.json', import.meta.url), 'utf8'));
+  const content = makeContent(JSON.parse(readFileSync(new URL('../../data/content.json', import.meta.url), 'utf8')));
+  const skills = makeSkills(curriculum, { baseTerms: BASE_TERMS });
+  const openIds = skills.list.filter((s) => !s.blocked).map((s) => s.id);
+  for (let i = 0; i < openIds.length; i += 6) {
+    const def = makeWeakSheet({ skills, content, registry, skillIds: openIds.slice(i, i + 6) });
+    def.sections.forEach((sec, idx) => {
+      const tasks = genTasks(sec, idx, sec.cols * 2, 17);
+      assert.ok(tasks.length >= sec.cols, `weak section ${sec.id}: only ${tasks.length} tasks`);
+      for (const t of tasks) assert.match(t.html, /class="ans"|class="ok"/, `weak ${sec.id}: no answer in ${t.key}`);
+    });
+  }
 });

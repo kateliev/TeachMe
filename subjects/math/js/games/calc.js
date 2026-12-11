@@ -1,6 +1,6 @@
 /*! TeachMe — Математика · calculation games: Бързи сметки, Скритото число, Ред на действията, Ловец на грешки, Колонка, Вярно или не · PolyForm Noncommercial 1.0.0 */
-import { operands, fmt, calc, num, evaluate, factKey, family, hintsFor, SYM } from '../arith.js';
-import { column as columnFig, figure, trianglePts, shape, fraction, dots } from '../draw.js';
+import { operands, fmt, calc, num, evaluate, factKey, family, hintsFor, crosses, SYM } from '../arith.js';
+import { figure, trianglePts, shape, fraction, dots, dotArray } from '../draw.js';
 import { choice, forSkills, numberItem, P, trueFalse, uniq } from './util.js';
 import { ADDSUB, PLACE } from './numbers.js';
 import { quantity, conversionsOf, UNIT_SKILLS } from './measure.js';
@@ -62,13 +62,14 @@ export const facts = {
 
 // --- Скритото число -----------------------------------------------------------------------------------------
 const BOX = '_';
-/** a op b = c with one of the three hidden. which: 0, 1 or 2. */
+/** a op b = c (or c = a op b) with one of the three hidden. which: 0, 1 or 2. */
 function hiddenItem(ctx, which = ctx.rng.int(3), e = operands(ctx.skill, ctx.rng, ctx), terms = null) {
   const [a, op, b] = e, c = calc(e);
-  const parts = [num(a), SYM[op], num(b), '=', num(c)];
-  const idx = [0, 2, 4][which];
+  const flip = ctx.rng.chance(0.3);
+  const left = [which === 0 ? BOX : num(a), SYM[op], which === 1 ? BOX : num(b)].join(' ');
+  const right = which === 2 ? BOX : num(c);
+  const display = flip ? `${right} = ${left}` : `${left} = ${right}`;
   const ans = [a, b, c][which];
-  parts[idx] = BOX;
   let how;
   if (which === 2) how = `${fmt(e)} = ${c}`;
   else if (op === '+') how = `${c} − ${which ? a : b} = ${ans}`;
@@ -76,8 +77,56 @@ function hiddenItem(ctx, which = ctx.rng.int(3), e = operands(ctx.skill, ctx.rng
   else if (op === '*') how = `${c} : ${which ? a : b} = ${ans}`;
   else how = which === 0 ? `${c} · ${b} = ${ans}` : `${a} : ${c} = ${ans}`;
   const wrongOp = op === '+' ? c + (which ? a : b) : op === '-' ? (which === 0 ? c - b : a + c) : op === '*' ? c * (which ? a : b) : (which === 0 ? Math.round(c / b) : a * c);
-  return numberItem(ctx, { answer: ans, question: 'Кое число е скрито?', display: parts.join(' '), key: `hid:${factKey(e)}:${which}`, words: [`fact:${factKey(e)}`],
+  const it = numberItem(ctx, { answer: ans, question: 'Кое число е скрито?', display, key: `hid:${factKey(e)}:${which}${flip ? ':f' : ''}`, words: [`fact:${factKey(e)}`],
     explain: `Намираме го така: ${how}.`, hint: { a, op, b, wrongOp }, terms });
+  if (ctx.skill.facts) { it.fact = factKey(e); it.repeatOk = true; }
+  return it;
+}
+
+/** A balance equation with an operation on both sides, e.g. 8 + 4 = _ + 5 or 6 · 4 = 3 · _. */
+function hiddenBalance(ctx, mode = '+') {
+  const rng = ctx.rng, max = P(ctx).max || 100;
+  const bTxt = ctx.content.mistakes?.balance_side || 'Отляво и отдясно на „=“ трябва да се получава едно и също число.';
+  if (mode === '*') {
+    const pairs = [];
+    for (let a = 2; a <= 9; a++) for (let b = a; b <= 9; b++) {
+      const p = a * b, others = [];
+      for (let c = 2; c <= 10; c++) if (p % c === 0 && p / c >= 2 && p / c <= 10 && c !== a && c !== b) others.push([c, p / c]);
+      if (others.length) pairs.push([a, b, p, others]);
+    }
+    if (!pairs.length) return null;
+    const [x, y, p, others] = rng.pick(pairs);
+    const [a, b] = rng.chance(0.5) ? [x, y] : [y, x];
+    const [c, ans] = rng.pick(others);
+    const otherSide = rng.chance(0.5) ? `${BOX} · ${c}` : `${c} · ${BOX}`;
+    const flip = rng.chance(0.35);
+    const display = flip ? `${otherSide} = ${a} · ${b}` : `${a} · ${b} = ${otherSide}`;
+    return numberItem(ctx, { answer: ans, question: 'Кое число е скрито?', display,
+      key: `hid:balm:${a}*${b}:${c}:${flip ? 1 : 0}`, explain: `${a} · ${b} = ${p}, затова ${p} : ${c} = ${ans}.`,
+      hint: { a: p, op: '/', b: c }, extraHints: { [p]: bTxt, [p * c]: bTxt } });
+  }
+  for (let t = 0; t < 30; t++) {
+    const ops = (P(ctx).ops || ['+', '-']).filter((o) => o === '+' || o === '-');
+    const e = operands({ ...ctx.skill, facts: false, params: { ...P(ctx), max, ops: ops.length ? ops : ['+'] } }, rng, ctx);
+    const [a, op, b] = e, s = calc(e);
+    if (s < 4 || s > max) continue;
+    const lo = Math.max(1, s - (max <= 20 ? 10 : s - 1)), hi = s - 1;
+    const cands = [];
+    for (let k = 0; k < 12; k++) {
+      const d = lo + rng.int(Math.max(1, hi - lo + 1));
+      if (d >= 1 && d < s && d !== a && d !== b) cands.push(d);
+    }
+    if (!cands.length) continue;
+    const d = rng.pick(cands), ans = s - d;
+    if (P(ctx).cross === false && crosses(ans, '+', d)) continue;
+    const boxSide = rng.chance(0.5) ? `${BOX} + ${num(d)}` : `${num(d)} + ${BOX}`;
+    const flip = rng.chance(0.3);
+    const display = flip ? `${boxSide} = ${fmt(e)}` : `${fmt(e)} = ${boxSide}`;
+    return numberItem(ctx, { answer: ans, question: 'Кое число е скрито?', display,
+      key: `hid:bal:${factKey(e)}:${d}:${flip ? 1 : 0}`, explain: `${fmt(e)} = ${num(s)}, затова ${num(s)} − ${num(d)} = ${num(ans)}.`,
+      hint: { a: s, op: '-', b: d }, extraHints: { [s]: bTxt, [s + d]: bTxt } });
+  }
+  return null;
 }
 
 function hiddenPlace(ctx) {
@@ -129,13 +178,17 @@ function triFrom(a, b, c) {   // sides: p0p1 = a, p1p2 = b, p2p0 = c
 export const hidden = {
   id: 'hidden', title: 'Скритото число', icon: 'help_center',
   modes: {
-    ...forSkills(ADDSUB, (ctx) => hiddenItem(ctx)),
+    ...forSkills(ADDSUB, (ctx) => (P(ctx).max >= 10 && !P(ctx).tens && ctx.rng.chance(0.28) ? hiddenBalance(ctx, '+') : null) || hiddenItem(ctx)),
     'g1.num.split_10': hiddenSplit,
     'g1.num.addends': (ctx) => hiddenItem(ctx, ctx.rng.int(2)),
     'g1.num.subtraction_parts': (ctx) => hiddenItem(ctx, ctx.rng.int(2)),
-    'g2.num.unknown_addend': (ctx) => hiddenItem(ctx, ctx.rng.int(2), operands(ctx.skill, ctx.rng, ctx, ['+'])),
-    'g2.num.unknown_factor': (ctx) => hiddenItem(ctx, ctx.rng.int(2), operands(ctx.skill, ctx.rng, ctx, ['*'])),
-    'g2.num.mul_table': (ctx) => hiddenItem(ctx, ctx.rng.int(2)),
+    'g1.num.compare_expr': (ctx) => hiddenBalance(ctx, '+'),
+    'g2.num.compare_expr': (ctx) => hiddenBalance(ctx, '+'),
+    'g2.num.add_properties': (ctx) => hiddenBalance(ctx, '+'),
+    'g2.num.unknown_addend': (ctx) => (ctx.rng.chance(0.3) ? hiddenBalance(ctx, '+') : null) || hiddenItem(ctx, ctx.rng.int(2), operands(ctx.skill, ctx.rng, ctx, ['+'])),
+    'g2.num.mul_properties': (ctx) => hiddenBalance(ctx, '*'),
+    'g2.num.unknown_factor': (ctx) => (ctx.rng.chance(0.25) ? hiddenBalance(ctx, '*') : null) || hiddenItem(ctx, ctx.rng.int(2), operands(ctx.skill, ctx.rng, ctx, ['*'])),
+    'g2.num.mul_table': (ctx) => (ctx.rng.chance(0.22) ? hiddenBalance(ctx, '*') : null) || hiddenItem(ctx, ctx.rng.int(2)),
     'g2.num.mul_parts': (ctx) => hiddenItem(ctx),
     'g2.num.zero': (ctx) => hiddenItem(ctx, 2, [0, '*', 1 + ctx.rng.int(10)]),
     'g2.num.div_check': (ctx) => hiddenItem(ctx, ctx.rng.int(2), operands(ctx.skill, ctx.rng, ctx, ['/'])),
@@ -233,7 +286,8 @@ export const orderops = {
     'g3.num.mul_sum': (ctx) => {
       const rng = ctx.rng, t = 10 * (1 + rng.int(9)), u = 1 + rng.int(9), k = 2 + rng.int(8);
       if ((t + u) * k > 1000) return null;
-      return numberItem(ctx, { answer: (t + u) * k, question: 'Пресметни. Умножи всяко събираемо.', display: `(${t} + ${u}) · ${k} = _`, key: `ops:dist:${t}:${u}:${k}`,
+      const fig = t === 10 && k <= 6 && u <= 7 ? dotArray(k, 10 + u, { splitCol: 10 }) : null;
+      return numberItem(ctx, { answer: (t + u) * k, question: 'Пресметни. Умножи всяко събираемо.', display: `(${t} + ${u}) · ${k} = _`, figure: fig, key: `ops:dist:${t}:${u}:${k}`,
         explain: `${t} · ${k} + ${u} · ${k} = ${t * k} + ${u * k} = ${(t + u) * k}`, hint: { a: t + u, op: '*', b: k, tokens: ['(', t, '+', u, ')', '*', k], wrongOp: t * k + u } });
     },
     'g3.num.div_sum': (ctx) => {
@@ -328,15 +382,81 @@ export const bughunt = {
 };
 
 // --- Колонка ------------------------------------------------------------------------------------------------
+/** Interactive written column board: filled right-to-left (ones → tens → hundreds), with optional carry boxes. */
+export function columnBoard(a, op, b) {
+  const ans = calc([a, op, b]);
+  const da = String(a).split('').map(Number), db = String(b).split('').map(Number), dr = String(ans).split('').map(Number);
+  const nCols = Math.max(da.length, db.length, dr.length);
+  const showCarry = (op === '+' && crosses(a, '+', b)) || op === '*';
+  const carries = {};
+  if (op === '+' && showCarry) {
+    let c = 0;
+    for (let p = 0; p < nCols - 1; p++) {
+      c = Math.floor(((da[da.length - 1 - p] || 0) + (db[db.length - 1 - p] || 0) + c) / 10);
+      carries[nCols - 1 - p] = c;
+    }
+  } else if (op === '*') {
+    let c = 0;
+    for (let p = 0; p < da.length - 1; p++) {
+      c = Math.floor((da[da.length - 1 - p] * b + c) / 10);
+      carries[nCols - 1 - p] = c;
+    }
+  }
+  const yOff = showCarry ? 0.72 : 0;
+  const cells = [], carryIdx = {}, resIdx = {};
+  if (showCarry) {
+    for (const [colStr, cv] of Object.entries(carries)) {
+      const col = Number(colStr);
+      carryIdx[col] = cells.length;
+      cells.push({ x: col + 0.18, y: 0.04, w: 0.64, h: 0.58, answer: cv, optional: true, small: true });
+    }
+  }
+  for (let i = 0; i < da.length; i++) {
+    const col = nCols - da.length + 1 + i;
+    cells.push({ x: col + 0.05, y: yOff, w: 0.9, h: 0.9, answer: da[i], given: true, flat: true });
+  }
+  for (let i = 0; i < db.length; i++) {
+    const col = nCols - db.length + 1 + i;
+    cells.push({ x: col + 0.05, y: yOff + 0.92, w: 0.9, h: 0.9, answer: db[i], given: true, flat: true });
+  }
+  for (let i = 0; i < dr.length; i++) {
+    const col = nCols - dr.length + 1 + i;
+    resIdx[col] = cells.length;
+    cells.push({ x: col + 0.05, y: yOff + 2.1, w: 0.9, h: 0.95, answer: dr[i] });
+  }
+  const colsRTL = [];
+  for (let i = dr.length - 1; i >= 0; i--) colsRTL.push(nCols - dr.length + 1 + i);
+  const nextOf = {}, prevOf = {};
+  for (let k = 0; k < colsRTL.length - 1; k++) {
+    nextOf[resIdx[colsRTL[k]]] = resIdx[colsRTL[k + 1]];
+    prevOf[resIdx[colsRTL[k + 1]]] = resIdx[colsRTL[k]];
+  }
+  for (const [colStr, ci] of Object.entries(carryIdx)) {
+    const col = Number(colStr);
+    if (resIdx[col] != null) nextOf[ci] = resIdx[col];
+  }
+  const lineY = (yOff + 1.94).toFixed(2);
+  return {
+    w: nCols + 1.1, h: Number((yOff + 3.15).toFixed(2)), cells,
+    start: resIdx[colsRTL[0]], nextOf, prevOf, answerText: num(ans),
+    lines: `<line x1="0.2" y1="${lineY}" x2="${(nCols + 0.98).toFixed(2)}" y2="${lineY}" class="thick"/>`,
+    marks: [{ x: 0.52, y: Number((yOff + 1.38).toFixed(2)), text: SYM[op] }],
+  };
+}
+
 export const columnGame = {
   id: 'column', title: 'Колонка', icon: 'calculate',
   modes: forSkills(['g2.num.addsub_100', 'g2.num.addsub_100_cross', 'g3.num.addsub_1000', 'g3.num.addsub_1000_cross', 'g3.num.mul_1digit'], (ctx) => {
     let e;
-    for (let t = 0; t < 30; t++) { e = operands(ctx.skill, ctx.rng, ctx); if (e[0] >= 10 && e[2] >= (e[1] === '*' ? 2 : 10)) break; }
+    for (let t = 0; t < 40; t++) {
+      e = operands(ctx.skill, ctx.rng, ctx);
+      if (e[0] >= 10 && e[2] >= (e[1] === '*' ? 2 : 10) && calc(e) >= 10) break;
+    }
     const [a, op, b] = e, ans = calc(e);
-    return numberItem(ctx, { answer: ans, question: 'Пресметни в колонка.', figure: columnFig(a, op, b), key: `col:${factKey(e)}`,
-      explain: op === '*' ? `Умножаваме отдясно наляво: единиците, после десетиците${a >= 100 ? ', после стотиците' : ''}.` : 'Пишем единици под единици, десетици под десетици и смятаме отдясно наляво.',
-      hint: { a, op, b } });
+    const board = columnBoard(a, op, b);
+    return { kind: 'cells', question: 'Пресметни в колонка отдясно наляво.', board, answer: num(ans), key: `col:${factKey(e)}`,
+      explain: op === '*' ? `Умножаваме отдясно наляво: единиците, после десетиците${a >= 100 ? ', после стотиците' : ''}. ${fmt(e)} = ${num(ans)}.`
+        : `Пишем единици под единици, десетици под десетици и смятаме отдясно наляво: ${fmt(e)} = ${num(ans)}.` };
   }),
 };
 

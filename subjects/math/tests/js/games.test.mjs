@@ -16,6 +16,7 @@ import { makeProblem, KINDS, templateFits, solutionLines } from '../../js/proble
 import { fill, counted } from '../../js/text.js';
 import { trianglePts, triangleKind, anglesOf, sidesOf } from '../../js/draw.js';
 import { triKind } from '../../js/games/geometry.js';
+import { columnBoard } from '../../js/games/calc.js';
 import { equationOfDay, isEquation, checkExpression, opsFor, targetOfDay } from '../../js/daily.js';
 
 const root = new URL('../../', import.meta.url);
@@ -90,10 +91,10 @@ function checkShape(it, where) {
       break;
     }
     case 'cells': {
-      const b = it.board, empty = b.cells.filter((c) => !c.given);
+      const b = it.board, empty = b.cells.filter((c) => !c.given && !c.optional);
       assert.ok(empty.length >= 1, `${where}: nothing to fill in`);
-      b.cells.forEach((c, i) => assert.ok(Number.isInteger(c.answer) && c.answer > 0, `${where}: cell ${i} = ${c.answer}`));
-      assert.equal(it.answer, empty.map((c) => c.answer).join(', '), `${where}: the feedback answer`);
+      b.cells.forEach((c, i) => assert.ok(Number.isInteger(c.answer) && c.answer >= 0, `${where}: cell ${i} = ${c.answer}`));
+      assert.equal(it.answer, b.answerText ?? empty.map((c) => c.answer).join(', '), `${where}: the feedback answer`);
       break;
     }
     case 'estimate':
@@ -354,4 +355,41 @@ test('every topic of the programme: a parent opens it and gets a lesson of 10 it
     assert.equal(s.items.length, 10, tp.id);
     assert.ok(s.items.every((i) => tp.skills.includes(i.skill)), `${tp.id}: an item from another topic`);
   }
+});
+
+test('column board: right-to-left cursor flow and optional carries', () => {
+  const b = columnBoard(348, '+', 275);   // 623, carries 1 into tens and 1 into hundreds
+  const req = b.cells.filter((c) => !c.given && !c.optional);
+  const opt = b.cells.filter((c) => c.optional);
+  assert.deepEqual(req.map((c) => c.answer), [6, 2, 3]);
+  assert.deepEqual(opt.map((c) => c.answer), [1, 1]);
+  assert.equal(b.cells[b.start].answer, 3, 'starts at ones digit');
+  const tens = b.nextOf[b.start], hundreds = b.nextOf[tens];
+  assert.equal(b.cells[tens].answer, 2, 'advances left to tens');
+  assert.equal(b.cells[hundreds].answer, 6, 'advances left to hundreds');
+  assert.equal(b.prevOf[hundreds], tens);
+});
+
+test('tilted right triangles, noun caps and extra-number problem traps', () => {
+  const rng = makeRng(77);
+  let tilted = 0;
+  for (let i = 0; i < 60; i++) {
+    const pts = trianglePts('right', rng);
+    const [p0, p1] = pts;
+    if (Math.abs(p1[0] - p0[0]) > 1 && Math.abs(p1[1] - p0[1]) > 1) tilted++;
+  }
+  assert.ok(tilted >= 15, `expected tilted right triangles, got ${tilted}`);
+
+  const eat = content.templates.find((t) => t.id === 'join_eat');
+  const g2 = skills.byId.get('g2.model.two_step');
+  for (let i = 0; i < 50; i++) {
+    const pr = makeProblem(g2, content, rng, { template: eat });
+    if (pr) assert.ok(pr.value <= 10, `join_eat value ${pr.value} > 10`);
+  }
+
+  const train = content.templates.find((t) => t.id === 'join_extra_train');
+  const pr = makeProblem(g2, content, rng, { template: train });
+  assert.ok(pr && pr.v.x >= 4 && pr.hint.extraWrong === pr.value + pr.v.x);
+  const h = hintsFor(g2, pr.hint, content.mistakes);
+  assert.equal(h[pr.value + pr.v.x], content.mistakes.extra_number);
 });

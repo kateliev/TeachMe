@@ -21,8 +21,15 @@ export function choice(rng, correct, wrongs, extra = {}) {
 }
 
 /** A number item with hints for the skill's known mistakes. hint: {a, op, b, ans, …} (see hintsFor in arith.js). */
-export function numberItem(ctx, { answer, hint = null, ...rest }) {
-  return { kind: 'number', answer, hints: hint ? hintsFor(ctx.skill, { ans: answer, ...hint }, ctx.content.mistakes) : undefined, ...rest };
+export function numberItem(ctx, { answer, hint = null, extraHints = null, ...rest }) {
+  const h = hint ? hintsFor(ctx.skill, { ans: answer, ...hint }, ctx.content.mistakes) : {};
+  if (extraHints) {
+    for (const [k, v] of Object.entries(extraHints)) {
+      const n = Number(k);
+      if (v && Number.isInteger(n) && n >= 0 && n !== answer && h[n] == null) h[n] = v;
+    }
+  }
+  return { kind: 'number', answer, hints: Object.keys(h).length ? h : undefined, ...rest };
 }
 
 /** The same item as a true/false question. */

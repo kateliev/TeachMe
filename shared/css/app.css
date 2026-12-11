@@ -257,6 +257,9 @@ a.tile { text-decoration: none; color: inherit; }
 .num-field .num-unit { font: var(--md-title-large); color: var(--md-on-surface-variant); }
 .num-field.right { background: var(--md-success-container); color: var(--md-on-success-container); border-color: transparent; }
 .num-field.wrong { background: var(--md-error-container); color: var(--md-on-error-container); border-color: transparent; }
+.try-hint { justify-self: center; display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 16px; border-radius: var(--md-shape-md);
+  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font: var(--md-body-large); max-width: 520px; }
+.try-hint[hidden] { display: none; }
 @keyframes blink { 50% { opacity: 0; } }
 .numpad { justify-self: center; display: grid; grid-template-columns: repeat(3, 72px); gap: 8px; }
 .numkey { height: 56px; border: 0; border-radius: var(--md-shape-md); background: var(--md-surface-container-high); color: var(--md-on-surface); font: var(--md-headline-small); cursor: pointer; }
@@ -297,6 +300,7 @@ a.tile { text-decoration: none; color: inherit; }
   color: var(--md-on-surface); font-family: inherit; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
 .cells .cell.round { border-radius: var(--md-shape-full); }
 .cells .cell.flat { border: 0; border-radius: 0; background: transparent; }
+.cells .cell.small { border-width: 1px; border-color: var(--md-outline-variant); color: var(--md-on-surface-variant); }
 .cells button.cell { cursor: pointer; border-style: dashed; color: var(--md-primary); }
 .cells button.cell.flat { border: 0; }
 .cells .cell.given { background: var(--md-surface-container-highest); }
@@ -355,3 +359,19 @@ a.tile { text-decoration: none; color: inherit; }
 .topic-skills { margin-top: -4px; }
 .topic-skills summary { cursor: pointer; color: var(--md-primary); padding: 4px 0; }
 .topic-line { display: flex; align-items: center; gap: 4px; margin: 4px 0 0; }
+
+/* --- parent essay reader (shared/js/ui/md.js) ---------------------------------------------------- */
+.essay { display: grid; gap: 14px; font: var(--md-body-large); line-height: 1.65; max-width: 680px; margin: 0 auto; }
+.essay h1 { font: var(--md-headline-medium); margin: 8px 0 0; }
+.essay h2 { font: var(--md-title-large); margin: 20px 0 2px; color: var(--md-primary); }
+.essay h3 { font: var(--md-title-medium); margin: 12px 0 0; }
+.essay p, .essay ul, .essay ol { margin: 0; }
+.essay ul, .essay ol { padding-left: 22px; display: grid; gap: 6px; }
+.essay hr { border: 0; border-top: 1px solid var(--md-outline-variant); margin: 12px 0; width: 100%; }
+.essay code { font-family: monospace; background: var(--md-surface-container-high); padding: 1px 6px; border-radius: var(--md-shape-xs); }
+.essay-code { margin: 0; padding: 12px 16px; border-radius: var(--md-shape-md); background: var(--md-surface-container); overflow-x: auto; line-height: 1.4; }
+.essay-code code { background: none; padding: 0; }
+.essay-quote { margin: 0; padding: 10px 16px; border-left: 3px solid var(--md-primary); background: var(--md-surface-container-low); border-radius: 0 var(--md-shape-sm) var(--md-shape-sm) 0; }
+.essay-tip { display: grid; gap: 6px; padding: 14px 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.essay-tip-head { display: flex; align-items: center; gap: 6px; font: var(--md-title-small); }
+.essay a { color: var(--md-primary); }

@@ -1,6 +1,6 @@
 /*! TeachMe — Математика · number games: Числова линия, Сравни, Строител, Подреди, Сортировач · PolyForm Noncommercial 1.0.0 */
 import { operands, fits, fmt, calc, num, evaluate, lowOf } from '../arith.js';
-import { numberLine, dots, twoGroups, blocks, figure, trianglePts, angle, linear, shape, money as moneyFig } from '../draw.js';
+import { numberLine, dots, dotArray, twoGroups, blocks, figure, trianglePts, angle, linear, shape, money as moneyFig } from '../draw.js';
 import { choice, forSkills, numberItem, P, distinctNums, wrongNums } from './util.js';
 import { withUnit, money as moneyText } from '../text.js';
 import { quantity, UNIT_SKILLS } from './measure.js';
@@ -251,11 +251,46 @@ function buildSplit(ctx) {
 }
 
 function buildGroups(ctx) {
-  const rng = ctx.rng, r = 2 + rng.int(4), c = 2 + rng.int(4);
+  const rng = ctx.rng, r = 2 + rng.int(5), c = 2 + rng.int(6);
   const right = `${r} · ${c}`;
-  return choice(rng, right, [`${r} + ${c}`, `${r} · ${c + 1}`, `${r + c} · ${c}`].filter((x) => x !== right).slice(0, 2), {
-    question: 'Коя сметка показва колко са всичките?', figure: dots(r * c, { per: c }), key: `blk:grp:${r}:${c}`,
+  return choice(rng, right, [`${r} + ${c}`, `${r} · ${c + 1}`, `${r + 1} · ${c}`].filter((x) => x !== right).slice(0, 2), {
+    question: 'Коя сметка показва колко са точките в решетката?', figure: dotArray(r, c), key: `blk:grp:${r}:${c}`,
     explain: `${r} реда по ${c}: ${Array(r).fill(c).join(' + ')} = ${right} = ${r * c}.` });
+}
+
+function buildCommutative(ctx) {
+  const rng = ctx.rng;
+  let r = 2 + rng.int(5), c = 2 + rng.int(6);
+  if (r === c) c = r < 7 ? r + 1 : r - 1;
+  const hideFirst = rng.chance(0.5);
+  return numberItem(ctx, { answer: hideFirst ? c : r,
+    question: 'Решетката е завъртяна: точките са същите. Кое число липсва?',
+    display: hideFirst ? `${r} · ${c} = _ · ${r}` : `${r} · ${c} = ${c} · _`,
+    figure: `<div class="pair">${dotArray(r, c)}${dotArray(c, r)}</div>`,
+    key: `blk:comm:${r}:${c}:${hideFirst ? 0 : 1}`,
+    explain: `${r} реда по ${c} и ${c} реда по ${r} имат по ${r * c} точки: ${r} · ${c} = ${c} · ${r}.` });
+}
+
+function buildArraySplit(ctx) {
+  const rng = ctx.rng, r = 6 + rng.int(4), c = 3 + rng.int(7), top = 5, bot = r - top;
+  return numberItem(ctx, { answer: r * c,
+    question: `Решетката ${r} по ${c} има две части: ${top} реда и ${bot} реда. Колко са точките общо?`,
+    display: `${top} · ${c} + ${bot} · ${c} = _`,
+    figure: dotArray(r, c, { splitRow: top }),
+    key: `blk:asplit:${r}:${c}`,
+    explain: `${top} · ${c} = ${top * c} и ${bot} · ${c} = ${bot * c}; общо ${top * c} + ${bot * c} = ${r * c}.`,
+    hint: { a: r, op: '*', b: c } });
+}
+
+function buildDistribArray(ctx) {
+  const rng = ctx.rng, u = 1 + rng.int(7), k = 2 + rng.int(5);
+  return numberItem(ctx, { answer: (10 + u) * k,
+    question: 'Пресметни по двете части на решетката.',
+    display: `(10 + ${u}) · ${k} = 10 · ${k} + ${u} · ${k} = _`,
+    figure: dotArray(k, 10 + u, { splitCol: 10 }),
+    key: `blk:dist:${u}:${k}`,
+    explain: `10 · ${k} = ${10 * k} и ${u} · ${k} = ${u * k}; общо ${10 * k + u * k}.`,
+    hint: { a: 10 + u, op: '*', b: k } });
 }
 
 function buildDigits(ctx) {
@@ -282,6 +317,9 @@ export const build = {
     }),
     'g1.num.split_10': buildSplit,
     'g2.num.mul_meaning': buildGroups,
+    'g2.num.mul_properties': buildCommutative,
+    'g2.num.mul_table': buildArraySplit,
+    'g3.num.mul_sum': buildDistribArray,
     'g1.num.one_two_digit': buildDigits,
   },
 };

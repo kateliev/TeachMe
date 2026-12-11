@@ -73,9 +73,10 @@ function numberBlock(c, root, onAnswer, t) {
   const gap = d?.querySelector('.gap');
   const want = String(c.answer);
   const max = Math.max(want.length + 1, 3);
-  let val = '', over = false;
+  let val = '', over = false, retried = false, clearNext = false;
   const shown = h('span', { class: 'num-value' });
   const field = h('div', { class: 'num-field', role: 'status', 'aria-live': 'polite' }, shown, c.unit ? h('span', { class: 'num-unit' }, c.unit) : null);
+  const hintBox = h('p', { class: 'try-hint', role: 'status', 'aria-live': 'polite', hidden: true });
   const draw = () => {
     shown.textContent = val || ' ';
     field.classList.toggle('empty', !val);
@@ -84,18 +85,31 @@ function numberBlock(c, root, onAnswer, t) {
   };
   const press = (k) => {
     if (over) return;
-    if (k === 'del') val = val.slice(0, -1);
-    else if (k === 'ok') { if (val) finish(); return; }
+    if (k === 'ok') { if (val) finish(); return; }
+    field.classList.remove('wrong');
+    if (k === 'del') { val = val.slice(0, -1); clearNext = false; }
+    else if (clearNext) { val = k; clearNext = false; }
     else if (val.length < max) val = val === '0' ? k : val + k;
     draw();
   };
   const finish = () => {
-    over = true;
     const right = val === want;
+    const hint = right ? null : c.hints?.[val] || null;
+    if (!right && hint && !retried) {
+      retried = true;
+      clearNext = true;
+      field.classList.add('wrong');
+      hintBox.replaceChildren(icon('lightbulb'), ' ', hint, t ? ` ${t('fb.tryAgain')}` : '');
+      hintBox.hidden = false;
+      return;
+    }
+    over = true;
+    hintBox.hidden = true;
+    field.classList.remove('wrong');
     field.classList.add(right ? 'right' : 'wrong');
     pad.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     document.removeEventListener('keydown', onKey);
-    onAnswer(right, want + (c.unit ? ` ${c.unit}` : ''), right ? null : c.hints?.[val] || null);
+    onAnswer(right, want + (c.unit ? ` ${c.unit}` : ''), hint);
   };
   const key = (k, label = k, cls = '') => h('button', { class: `numkey md-state ${cls}`, 'data-k': k, 'aria-label': label, onclick: () => press(k) },
     k === 'del' ? icon('backspace') : k === 'ok' ? icon('check') : k);
@@ -109,7 +123,7 @@ function numberBlock(c, root, onAnswer, t) {
     else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
   };
   document.addEventListener('keydown', onKey);
-  root.append(field, pad);
+  root.append(field, hintBox, pad);
   draw();
 }
 

@@ -31,8 +31,8 @@ export function form(noun, f) {
 export function fill(str, v, nouns, names) {
   return str.replace(/\{([^{}]+)\}/g, (_, ph) => {
     let m;
-    if (/^[abdekmnp]$/.test(ph)) { if (v[ph] == null) throw new Error(`no value for ${ph}`); return num(v[ph]); }
-    if ((m = /^([abdekmnp]) (item|cont)$/.exec(ph))) return counted(v[m[1]], nouns[m[2]]);
+    if (/^[abdekmnpx]$/.test(ph)) { if (v[ph] == null) throw new Error(`no value for ${ph}`); return num(v[ph]); }
+    if ((m = /^([abdekmnpx]) (item|cont)$/.exec(ph))) return counted(v[m[1]], nouns[m[2]]);
     if ((m = /^(item|cont):(\w+)$/.exec(ph))) return form(nouns[m[1]], m[2]);
     if ((m = /^N([123])$/.exec(ph))) return names[m[1] - 1].name;
     if ((m = /^N([123]):([^|]+)\|(.+)$/.exec(ph))) return names[m[1] - 1].g === 'f' ? m[3] : m[2];

@@ -246,7 +246,20 @@ export const game = {
       const wide = ctx.rng.chance(0.5);
       const w = ctx.rng.pick(Object.keys(pairs));
       const [ask, right] = wide ? [w, pairs[w]] : [pairs[w], w];
-      return choice(ctx.rng, right, ctx.rng.sample(['а', 'ъ', 'о', 'у', 'е', 'и'].filter((x) => x !== right && x !== ask), 2), {
+      const wrong = ctx.rng.sample(['а', 'ъ', 'о', 'у', 'е', 'и'].filter((x) => x !== right && x !== ask), 2);
+      const monos = ctx.lex.words.filter((e) => e.syllables.length === 1 && [...e.word].filter((c) => VOWELS.has(c)).length === 1 && e.word.includes(ask));
+      if (monos.length && ctx.rng.chance(0.75)) {
+        const e = pickFree(ctx, monos);
+        if (e) {
+          return choice(ctx.rng, right, wrong, {
+            question: wide ? `В думата „${e.word}“ гласната е „${ask}“. Коя е тясната ѝ двойка?`
+              : `В думата „${e.word}“ гласната е „${ask}“. Коя е широката ѝ двойка?`,
+            key: `gap:nw:${e.word}`, words: [e.word],
+            terms: ['тесни и широки гласни', 'гласен и съгласен звук'], explain: 'Двойките са а–ъ, о–у, е–и.',
+          });
+        }
+      }
+      return choice(ctx.rng, right, wrong, {
         question: wide ? `Коя е тясната двойка на „${ask}“?` : `Коя е широката двойка на „${ask}“?`, key: `gap:nw:${ask}`,
         terms: ['тесни и широки гласни'], explain: 'Двойките са а–ъ, о–у, е–и.',
       });
@@ -276,10 +289,22 @@ export const game = {
     },
 
     'g3.pron.spelling': (ctx) => {
-      const [disp, right, wrong] = ctx.rng.pick([['а_', 'з', 'с'], ['то_', 'й', 'и'], ['А_ съм тук.', 'з', 'с'], ['То_ спи.', 'й', 'и']]);
+      const v = pickFree(ctx, ctx.lex.verbs.filter((x) => !x.prefix));
+      const cases = [
+        ['а_', 'з', 'с'],
+        ['то_', 'й', 'и'],
+        ...(v ? [
+          [`А_ ${v.verb.present[0].w}.`, 'з', 'с'],
+          [`То_ ${v.verb.present[2].w}.`, 'й', 'и'],
+          [`Ни_ ${v.verb.present[3].w}.`, 'е', 'йе'],
+          [`Ви_ ${v.verb.present[4].w}.`, 'е', 'йе'],
+          [`Т_ ${v.verb.present[2].w}.`, 'я', 'йа'],
+        ] : []),
+      ];
+      const [disp, right, wrong] = ctx.rng.pick(cases);
       return choice(ctx.rng, right, [wrong], {
-        question: 'Коя буква липсва?', display: disp, key: `gap:pron:${disp}`, terms: ['лично местоимение'],
-        explain: 'Пишем „аз“ със з и „той“ с й.',
+        question: 'Коя буква липсва?', display: disp, key: `gap:pron:${disp}`, words: v ? [v.word] : [],
+        terms: ['лично местоимение'], explain: 'Пишем: аз (със з), той (с й), тя (с я), ние и вие (с е).',
       });
     },
 
@@ -299,4 +324,15 @@ export const POLITE = [
   'Уважаеми господин Петров, изпращам {}и моята рисунка.',
   'Как сте {}ие, госпожо Иванова?',
   'Благодаря за {}ашето писмо.',
+  'Господине, мога ли да {}и задам един въпрос?',
+  'Уважаема госпожо Димитрова, каним {}ас на нашия празник.',
+  'Госпожо библиотекарке, връщам {}и книгата.',
+  'Докторе, благодаря за {}ашата грижа.',
+  'Уважаеми господин Директор, очакваме {}ас в нашия клас.',
+  'Господин Тодоров, хареса ли {}и спектакълът?',
+  'Скъпа госпожо Колева, желаем {}и здраве и радост.',
+  'Извинете, господине, това ли е {}ашият чадър?',
+  'Госпожо треньор, ще дойдете ли с нас? Чакаме {}ас.',
+  'Приемете нашата благодарност за {}ашия труд, госпожо.',
+  'Добър ден, господин Георгиев, радвам се да {}и видя.',
 ];

@@ -6307,3 +6307,901 @@
     check: {w: беззъба, s: 2}
   source: agent draft 2026-12
   verified: false
+- word: йод
+  stress: 1
+  syllables: [йод]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: common, topic: things}
+  source: agent draft 2026-12
+  verified: false
+- word: майор
+  stress: 2
+  syllables: [ма, йор]
+  hyphenation: [ма-йор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: майори, s: 2}
+    article_short: {w: майора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: район
+  stress: 2
+  syllables: [ра, йон]
+  hyphenation: [ра-йон]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: райони, s: 2}
+    article_short: {w: района, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: койот
+  stress: 2
+  syllables: [ко, йот]
+  hyphenation: [ко-йот]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: койоти, s: 2}
+    article_short: {w: койота, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: бульон
+  stress: 2
+  syllables: [бу, льон]
+  hyphenation: [бу-льон]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: бульони, s: 2}
+    article_short: {w: бульона, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: медальон
+  stress: 3
+  syllables: [ме, да, льон]
+  hyphenation: [ме-дальон, меда-льон]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: медальони, s: 3}
+    article_short: {w: медальона, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: павильон
+  stress: 3
+  syllables: [па, ви, льон]
+  hyphenation: [па-вильон, пави-льон]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: павильони, s: 3}
+    article_short: {w: павильона, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: танцьор
+  stress: 2
+  syllables: [тан, цьор]
+  hyphenation: [та-нцьор, тан-цьор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: танцьори, s: 2}
+    article_short: {w: танцьора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: треньор
+  stress: 2
+  syllables: [тре, ньор]
+  hyphenation: [тре-ньор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: треньори, s: 2}
+    article_short: {w: треньора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: боксьор
+  stress: 2
+  syllables: [бо, ксьор]
+  hyphenation: [бо-ксьор, бок-сьор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: боксьори, s: 2}
+    article_short: {w: боксьора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: миньор
+  stress: 2
+  syllables: [ми, ньор]
+  hyphenation: [ми-ньор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: миньори, s: 2}
+    article_short: {w: миньора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: бинокъл
+  stress: 2
+  syllables: [би, но, къл]
+  hyphenation: [би-нокъл, бино-къл]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: бинокли, s: 2}
+    article_short: {w: бинокъла, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: спектакъл
+  stress: 2
+  syllables: [спе, кта, къл]
+  hyphenation: [спе-ктакъл, спек-такъл, спекта-къл]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: спектакли, s: 2}
+    article_short: {w: спектакъла, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: чехъл
+  stress: 1
+  syllables: [че, хъл]
+  hyphenation: [че-хъл]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: чехли, s: 1}
+    article_short: {w: чехъла, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: жезъл
+  stress: 1
+  syllables: [же, зъл]
+  hyphenation: [же-зъл]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: жезли, s: 1}
+    article_short: {w: жезъла, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: вихър
+  stress: 1
+  syllables: [ви, хър]
+  hyphenation: [ви-хър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: вихри, s: 1}
+    article_short: {w: вихъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: филтър
+  stress: 1
+  syllables: [фил, тър]
+  hyphenation: [фи-лтър, фил-тър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: филтри, s: 1}
+    article_short: {w: филтъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: оркестър
+  stress: 2
+  syllables: [ор, ке, стър]
+  hyphenation: [ор-кестър, орке-стър, оркес-тър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: оркестри, s: 2}
+    article_short: {w: оркестъра, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: министър
+  stress: 2
+  syllables: [ми, ни, стър]
+  hyphenation: [ми-нистър, мини-стър, минис-тър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: министри, s: 2}
+    article_short: {w: министъра, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: кедър
+  stress: 1
+  syllables: [ке, дър]
+  hyphenation: [ке-дър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: кедри, s: 1}
+    article_short: {w: кедъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: сбор
+  stress: 1
+  syllables: [сбор]
+  hyphenation: []
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: сборове, s: 1}
+    article_short: {w: сбора, s: 1}
+  prefix: с
+  root: бор
+  check_forms:
+  - {form: сбор, stress: 1, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: сбирка
+  stress: 1
+  syllables: [сбир, ка]
+  hyphenation: [сби-рка, сбир-ка]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: сбирки, s: 1}
+  prefix: с
+  root: бир
+  check_forms:
+  - {form: сбирка, stress: 1, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: сговор
+  stress: 1
+  syllables: [сго, вор]
+  hyphenation: [сго-вор]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    article_short: {w: сговора, s: 1}
+  prefix: с
+  root: говор
+  check_forms:
+  - {form: сговор, stress: 1, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: сблъсък
+  stress: 1
+  syllables: [сблъ, сък]
+  hyphenation: [сблъ-сък]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: сблъсъци, s: 1}
+    article_short: {w: сблъсъка, s: 1}
+  prefix: с
+  root: блъс
+  check_forms:
+  - {form: сблъсък, stress: 1, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: сдружение
+  stress: 2
+  syllables: [сдру, же, ни, е]
+  hyphenation: [сдру-жение, сдруже-ние]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: n
+    kind: common
+    topic: town
+    plural: {w: сдружения, s: 2}
+  prefix: с
+  root: друж
+  check_forms:
+  - {form: сдружение, stress: 3, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: футбол
+  stress: 1
+  syllables: [фу, тбол]
+  hyphenation: [фу-тбол, фут-бол]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    article_short: {w: футбола, s: 1}
+  check_forms:
+  - {form: футбол, stress: 1, at: 2, letter: т, kind: before_voiced, heard: д, rule: t_before_voiced}
+  source: agent draft 2026-12
+  verified: false
+- word: баскетбол
+  stress: 1
+  syllables: [ба, ске, тбол]
+  hyphenation: [ба-скетбол, бас-кетбол, баске-тбол, баскет-бол]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    article_short: {w: баскетбола, s: 1}
+  check_forms:
+  - {form: баскетбол, stress: 1, at: 5, letter: т, kind: before_voiced, heard: д, rule: t_before_voiced}
+  source: agent draft 2026-12
+  verified: false
+- word: отдих
+  stress: 1
+  syllables: [о, тдих]
+  hyphenation: [от-дих]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    article_short: {w: отдиха, s: 1}
+  prefix: от
+  root: дих
+  check_forms:
+  - {form: отдих, stress: 1, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: отбивка
+  stress: 2
+  syllables: [о, тби, вка]
+  hyphenation: [от-бивка, отби-вка, отбив-ка]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: отбивки, s: 2}
+  prefix: от
+  root: би
+  check_forms:
+  - {form: отбивка, stress: 2, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: отгоре
+  stress: 2
+  syllables: [о, тго, ре]
+  hyphenation: [от-горе, отго-ре]
+  pos: adverb
+  grade_min: 3
+  prefix: от
+  root: гор
+  check_forms:
+  - {form: отгоре, stress: 2, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: отзад
+  stress: 2
+  syllables: [о, тзад]
+  hyphenation: [от-зад]
+  pos: adverb
+  grade_min: 3
+  prefix: от
+  root: зад
+  check_forms:
+  - {form: отзад, stress: 2, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: отдавна
+  stress: 2
+  syllables: [о, тда, вна]
+  hyphenation: [от-давна, отда-вна, отдав-на]
+  pos: adverb
+  grade_min: 3
+  prefix: от
+  root: давн
+  check_forms:
+  - {form: отдавна, stress: 2, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: разходка
+  stress: 2
+  syllables: [ра, зхо, дка]
+  hyphenation: [ра-зходка, раз-ходка, разхо-дка, разход-ка]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: разходки, s: 2}
+  prefix: раз
+  root: ход
+  check_forms:
+  - form: разходка
+    stress: 2
+    at: 5
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: ходя, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: изпит
+  stress: 1
+  syllables: [и, зпит]
+  hyphenation: [из-пит]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: изпити, s: 1}
+    article_short: {w: изпита, s: 1}
+  prefix: из
+  root: пит
+  source: agent draft 2026-12
+  verified: false
+- word: изход
+  stress: 1
+  syllables: [и, зход]
+  hyphenation: [из-ход]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: изходи, s: 1}
+    article_short: {w: изхода, s: 1}
+  prefix: из
+  root: ход
+  source: agent draft 2026-12
+  verified: false
+- word: изток
+  stress: 1
+  syllables: [и, зток]
+  hyphenation: [из-ток]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    article_short: {w: изтока, s: 1}
+  prefix: из
+  root: ток
+  source: agent draft 2026-12
+  verified: false
+- word: подпис
+  stress: 1
+  syllables: [по, дпис]
+  hyphenation: [по-дпис, под-пис]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: подписи, s: 1}
+    article_short: {w: подписа, s: 1}
+  prefix: под
+  root: пис
+  source: agent draft 2026-12
+  verified: false
+- word: надпис
+  stress: 1
+  syllables: [на, дпис]
+  hyphenation: [на-дпис, над-пис]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: надписи, s: 1}
+    article_short: {w: надписа, s: 1}
+  prefix: над
+  root: пис
+  source: agent draft 2026-12
+  verified: false
+- word: подскок
+  stress: 1
+  syllables: [по, дскок]
+  hyphenation: [по-дскок, под-скок, подс-кок]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: подскоци, s: 1}
+    article_short: {w: подскока, s: 1}
+  prefix: под
+  root: скок
+  source: agent draft 2026-12
+  verified: false
+- word: безплатен
+  stress: 2
+  syllables: [бе, зпла, тен]
+  hyphenation: [бе-зплатен, без-платен, безп-латен, безпла-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: безплатна, s: 2}
+    n: {w: безплатно, s: 2}
+    pl: {w: безплатни, s: 2}
+    degrees: false
+  prefix: без
+  root: плат
+  source: agent draft 2026-12
+  verified: false
+- word: безшумен
+  stress: 2
+  syllables: [бе, зшу, мен]
+  hyphenation: [бе-зшумен, без-шумен, безшу-мен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: безшумна, s: 2}
+    n: {w: безшумно, s: 2}
+    pl: {w: безшумни, s: 2}
+    degrees: false
+  prefix: без
+  root: шум
+  source: agent draft 2026-12
+  verified: false
+- word: оттук
+  stress: 2
+  syllables: [о, ттук]
+  hyphenation: [от-тук]
+  pos: adverb
+  grade_min: 3
+  prefix: от
+  root: тук
+  source: agent draft 2026-12
+  verified: false
+- word: оттам
+  stress: 2
+  syllables: [о, ттам]
+  hyphenation: [от-там]
+  pos: adverb
+  grade_min: 3
+  prefix: от
+  root: там
+  source: agent draft 2026-12
+  verified: false
+- word: прелестен
+  stress: 2
+  syllables: [пре, ле, стен]
+  hyphenation: [пре-лестен, преле-стен, прелес-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: прелестна, s: 2}
+    n: {w: прелестно, s: 2}
+    pl: {w: прелестни, s: 2}
+    degrees: false
+  root: лест
+  check_forms:
+  - form: прелестна
+    stress: 2
+    at: 6
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: прелест, s: 2}
+  - form: прелестно
+    stress: 2
+    at: 6
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: прелест, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: известен
+  stress: 2
+  syllables: [и, зве, стен]
+  hyphenation: [из-вестен, изве-стен, извес-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: известна, s: 2}
+    n: {w: известно, s: 2}
+    pl: {w: известни, s: 2}
+    degrees: false
+  prefix: из
+  root: вест
+  check_forms:
+  - form: известна
+    stress: 2
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: вест, s: 1}
+  - form: известно
+    stress: 2
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: вест, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: местен
+  stress: 1
+  syllables: [ме, стен]
+  hyphenation: [ме-стен, мес-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: местна, s: 1}
+    n: {w: местно, s: 1}
+    pl: {w: местни, s: 1}
+    degrees: false
+  root: мест
+  check_forms:
+  - form: местна
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: места, s: 2}
+  - form: местно
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: места, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: костен
+  stress: 1
+  syllables: [ко, стен]
+  hyphenation: [ко-стен, кос-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: костна, s: 1}
+    n: {w: костно, s: 1}
+    pl: {w: костни, s: 1}
+    degrees: false
+  root: кост
+  check_forms:
+  - form: костна
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: кост, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: завистлив
+  stress: 2
+  syllables: [за, ви, стлив]
+  hyphenation: [за-вистлив, зави-стлив, завис-тлив, завист-лив]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: завистлива, s: 2}
+    n: {w: завистливо, s: 2}
+    pl: {w: завистливи, s: 2}
+    degrees: false
+  root: завист
+  check_forms:
+  - form: завистлив
+    stress: 2
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: завист, s: 1}
+  - form: завистлива
+    stress: 2
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: завист, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пакостник
+  stress: 1
+  syllables: [па, ко, стник]
+  hyphenation: [па-костник, пако-стник, пакос-тник, пакост-ник]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: пакостници, s: 1}
+    article_short: {w: пакостника, s: 1}
+  root: пакост
+  check_forms:
+  - form: пакостник
+    stress: 1
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: пакост, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: блуза
+  stress: 1
+  syllables: [блу, за]
+  hyphenation: [блу-за]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: блузи, s: 1}
+    diminutive: {w: блузка, s: 1}
+  check_forms:
+  - form: блузка
+    stress: 1
+    at: 3
+    letter: з
+    kind: before_voiceless
+    heard: с
+    check: {w: блуза, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: бележка
+  stress: 2
+  syllables: [бе, ле, жка]
+  hyphenation: [бе-лежка, беле-жка, бележ-ка]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: бележки, s: 2}
+  check_forms:
+  - form: бележка
+    stress: 2
+    at: 4
+    letter: ж
+    kind: before_voiceless
+    heard: ш
+    check: {w: бележа, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: дръжка
+  stress: 1
+  syllables: [дръ, жка]
+  hyphenation: [дръ-жка, дръж-ка]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: дръжки, s: 1}
+  check_forms:
+  - form: дръжка
+    stress: 1
+    at: 3
+    letter: ж
+    kind: before_voiceless
+    heard: ш
+    check: {w: държа, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: близък
+  stress: 1
+  syllables: [бли, зък]
+  hyphenation: [бли-зък]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: близка, s: 1}
+    n: {w: близко, s: 1}
+    pl: {w: близки, s: 1}
+    degrees: false
+  check_forms:
+  - form: близка
+    stress: 1
+    at: 3
+    letter: з
+    kind: before_voiceless
+    heard: с
+    check: {w: близък, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: рядък
+  stress: 1
+  syllables: [ря, дък]
+  hyphenation: [ря-дък]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: рядка, s: 1}
+    n: {w: рядко, s: 1}
+    pl: {w: редки, s: 1}
+    degrees: false
+  check_forms:
+  - form: рядка
+    stress: 1
+    at: 2
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: рядък, s: 1}
+  source: agent draft 2026-12
+  verified: false

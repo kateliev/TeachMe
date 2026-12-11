@@ -21,6 +21,9 @@ async function start() {
     h('main', { class: 'screen' },
       h('section', { class: 'hero' }, h('h2', {}, t('site.tagline')), h('p', {}, t('site.text'))),
       h('h2', { class: 'section-title' }, t('site.subjects')),
-      h('div', { class: 'grid-2' }, reg.subjects.map(card))));
+      h('div', { class: 'grid-2' }, reg.subjects.map(card)),
+      h('h2', { class: 'section-title' }, t('parent.title')),
+      h('a', { class: 'md-card outlined md-state tile subject', href: 'subjects/math/index.html#/guide' },
+        icon('auto_stories', true), h('h3', {}, t('site.guide.title')), h('p', {}, t('site.guide.text')))));
 }
 start();

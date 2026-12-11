@@ -379,10 +379,17 @@ export const game = {
         words: as.map((e) => e.word), explain: '„по-“ и „най-“ пишем с малко тире, слято: по-висок, най-висок.' });
     },
 
-    'g3.pron.spelling': (ctx) => item(ctx, ['правилно', 'грешно'], ctx.rng.shuffle([
-      { text: 'аз', bin: 0 }, { text: 'ас', bin: 1 }, { text: 'той', bin: 0 }, { text: 'тои', bin: 1 },
-      { text: 'Аз', bin: 0 }, { text: 'Тоий', bin: 1 }]).slice(0, 6),
-    { question: 'Правилно ли е написано личното местоимение?', terms: ['лично местоимение'], explain: 'Пишем „аз“ със з и „той“ с й.' }),
+    'g3.pron.spelling': (ctx) => {
+      const vs = sampleFree(ctx, ctx.lex.verbs.filter((e) => !e.prefix), 2);
+      const v0 = vs?.[0]?.verb.present, v1 = vs?.[1]?.verb.present;
+      const rightPool = ['аз', 'той', 'тя', 'ние', 'вие', ...(v0 ? [`аз ${v0[0].w}`, `той ${v0[2].w}`, `ние ${v0[3].w}`] : [])];
+      const wrongPool = ['ас', 'тои', 'тйа', 'нийе', 'вийе', 'Тоий', ...(v1 ? [`ас ${v1[0].w}`, `тои ${v1[2].w}`, `нийе ${v1[3].w}`] : [])];
+      const cards = [...ctx.rng.sample(rightPool, 3).map((t) => ({ text: t, bin: 0 })), ...ctx.rng.sample(wrongPool, 3).map((t) => ({ text: t, bin: 1 }))];
+      return item(ctx, ['правилно', 'грешно'], ctx.rng.shuffle(cards), {
+        question: 'Правилно ли е написано личното местоимение?', terms: ['лично местоимение'],
+        words: vs ? vs.map((e) => e.word) : [], explain: 'Пишем: аз (със з), той (с й), тя (с я), ние и вие (с е).',
+      });
+    },
 
     'g3.lex.literal_figurative': (ctx) => {
       const lit = ctx.rng.sample(ctx.lex.meanings.filter((s) => s.meaning === 'literal'), 3);

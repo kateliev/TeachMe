@@ -8,20 +8,24 @@
 import { h, icon } from './dom.js';
 
 /**
- * Draw a board into `root`. opts: {t, fixable, values, onChange(values), onCheck(allRight, wrong)}.
- * Without `fixable` the first check ends the board and shows the right numbers; with it, the right cells lock and
- * the wrong ones can be changed and checked again. Returns {check, hint, values}.
+ * Draw a board into `root`. opts: {t, fixable, values, onChange(values), onCheck(allRight, wrong, retrying)}.
+ * Without `fixable` the first check ends the board and shows the right numbers; with `fixable: true` (unlimited) or a
+ * number of retries (e.g. `fixable: 1`), the right cells lock and the wrong ones can be changed and checked again.
+ * Optional cells (`c.optional`, e.g. carry boxes) may stay empty; if filled, they are checked against `c.answer`.
+ * Returns {check, hint, values}.
  */
 export function cellsBoard(root, board, { t, fixable = false, values = null, onChange, onCheck, checkLabel } = {}) {
   const W = board.w, H = board.h;
-  const maxLen = Math.max(...board.cells.map((c) => String(c.answer).length));
+  const maxLen = Math.max(...board.cells.map((c) => String(c.answer).length), 1);
   const single = maxLen === 1;
+  let triesLeft = fixable === true ? Infinity : Number(fixable) || 0;
   // pixels per board unit: big enough for the longest number in the narrowest cell
   const unitPx = Math.max(single ? 60 : 54, (26 * maxLen) / Math.min(...board.cells.map((c) => c.w)));
   const val = board.cells.map((c, i) => (c.given ? String(c.answer) : values?.[i] ?? ''));
   const locked = board.cells.map((c) => !!c.given);
   const els = [];
-  let sel = board.cells.findIndex((c) => !c.given), over = false;
+  const startIdx = board.start ?? board.cells.findIndex((c) => !c.given && !c.optional);
+  let sel = startIdx >= 0 ? startIdx : board.cells.findIndex((c) => !c.given), over = false;
 
   const wrap = h('div', { class: 'cells', lang: 'bg', style: { aspectRatio: `${W} / ${H}`, maxWidth: `min(100%, ${Math.round(W * unitPx)}px)` } });
   if (board.lines) {
@@ -36,9 +40,9 @@ export function cellsBoard(root, board, { t, fixable = false, values = null, onC
   const fontOf = (c) => Math.min(0.5 * c.h, (0.92 * c.w) / (0.6 * Math.max(maxLen, 1)));
   board.cells.forEach((c, i) => {
     const style = { left: pct(c.x, W), top: pct(c.y, H), width: pct(c.w, W), height: pct(c.h, H), fontSize: `calc(${fontOf(c).toFixed(3)} * 100cqw / ${W})` };
-    const cls = `cell${c.round ? ' round' : ''}${c.flat ? ' flat' : ''}`;
+    const cls = `cell${c.round ? ' round' : ''}${c.flat ? ' flat' : ''}${c.small ? ' small' : ''}`;
     const el = c.given ? h('div', { class: `${cls} given`, style }, String(c.answer))
-      : h('button', { class: `${cls} md-state`, style, type: 'button', 'aria-label': t ? t('cells.cell', { n: i + 1 }) : null, onclick: () => select(i) });
+      : h('button', { class: `${cls} md-state`, style, type: 'button', 'aria-label': c.label || (t ? t('cells.cell', { n: i + 1 }) : null), onclick: () => select(i) });
     els.push(el);
     wrap.append(el);
   });
@@ -52,12 +56,30 @@ export function cellsBoard(root, board, { t, fixable = false, values = null, onC
   const check = h('button', { class: 'md-btn filled large', type: 'button', onclick: () => doCheck() }, checkLabel || (t ? t('check') : 'OK'));
   root.append(h('div', { class: 'cells-wrap' }, wrap), pad, h('div', { class: 'check-row' }, check));
 
+  function nextOpen(from) {
+    let cur = board.nextOf?.[from];
+    const seen = new Set();
+    while (cur != null && !seen.has(cur)) {
+      if (!locked[cur]) return cur;
+      seen.add(cur);
+      cur = board.nextOf?.[cur];
+    }
+    return null;
+  }
   function select(i) { if (over || locked[i]) return; sel = i; draw(); }
   function press(k) {
     if (over || sel < 0 || locked[sel]) return;
-    if (k === 'del') val[sel] = val[sel].slice(0, -1);
-    else if (single) val[sel] = k;
-    else if (val[sel].length < maxLen) val[sel] = val[sel] === '0' ? k : val[sel] + k;
+    if (k === 'del') {
+      if (val[sel] === '' && board.prevOf?.[sel] != null && !locked[board.prevOf[sel]]) {
+        sel = board.prevOf[sel];
+        val[sel] = '';
+      } else val[sel] = val[sel].slice(0, -1);
+    } else if (single) {
+      val[sel] = k;
+      els[sel].classList.remove('wrong');
+      const nx = nextOpen(sel);
+      if (nx != null) sel = nx;
+    } else if (val[sel].length < maxLen) val[sel] = val[sel] === '0' ? k : val[sel] + k;
     els[sel].classList.remove('wrong');
     onChange?.(val.slice());
     draw();
@@ -81,25 +103,40 @@ export function cellsBoard(root, board, { t, fixable = false, values = null, onC
       if (!locked[i] || !board.cells[i].given) el.textContent = val[i];
       el.classList.toggle('selected', i === sel && !over && !locked[i]);
     });
-    check.disabled = over || val.some((v, i) => !locked[i] && v === '');
+    check.disabled = over || val.some((v, i) => !locked[i] && !board.cells[i].optional && v === '');
   }
   function doCheck() {
     if (check.disabled) return;
     const wrong = [];
+    const retry = triesLeft > 0;
     board.cells.forEach((c, i) => {
       if (c.given) return;
+      if (c.optional && (val[i] === '' || (String(c.answer) === '' && val[i] === '0'))) return;
       const ok = val[i] === String(c.answer);
       if (!ok) wrong.push(i);
-      if (!fixable || ok) { els[i].classList.add(ok ? 'right' : 'wrong'); locked[i] = locked[i] || ok || !fixable; }
+    });
+    const willRetry = wrong.length > 0 && retry;
+    if (willRetry) triesLeft--;
+    board.cells.forEach((c, i) => {
+      if (c.given) return;
+      if (c.optional && (val[i] === '' || (String(c.answer) === '' && val[i] === '0'))) {
+        if (!willRetry) locked[i] = true;
+        return;
+      }
+      const ok = val[i] === String(c.answer);
+      if (!willRetry || ok) { els[i].classList.add(ok ? 'right' : 'wrong'); locked[i] = locked[i] || ok || !willRetry; }
       else els[i].classList.add('wrong');
     });
-    if (!fixable || !wrong.length) {
+    if (!willRetry || !wrong.length) {
       over = true;
       document.removeEventListener('keydown', onKey);
-      if (!fixable) wrong.forEach((i) => els[i].append(h('span', { class: 'cell-fix' }, String(board.cells[i].answer))));
+      if (!willRetry) wrong.forEach((i) => {
+        const c = board.cells[i];
+        if (String(c.answer) !== '' && !(c.optional && Number(c.answer) === 0)) els[i].append(h('span', { class: 'cell-fix' }, String(c.answer)));
+      });
     } else sel = wrong[0];
     draw();
-    onCheck?.(!wrong.length, wrong);
+    onCheck?.(!wrong.length, wrong, willRetry);
   }
   /** Fill one empty or wrong cell with its number (a hint). */
   function hint() {
@@ -135,6 +172,18 @@ export function cellsItem(item, root, done, t) {
   root.append(h('p', { class: 'prompt' }, item.question));
   if (item.note) root.append(h('p', { class: 'md-body-large center' }, item.note));
   const host = h('div', { class: 'stack' });
-  root.append(host);
-  cellsBoard(host, item.board, { t, onCheck: (ok) => done({ correct: ok, answer: item.answer }) });
+  const hintBox = h('p', { class: 'try-hint', role: 'status', 'aria-live': 'polite', hidden: true });
+  root.append(host, hintBox);
+  cellsBoard(host, item.board, {
+    t, fixable: 1,
+    onCheck: (ok, wrong, retrying) => {
+      if (retrying) {
+        hintBox.replaceChildren(icon('lightbulb'), ' ', t ? t('puzzle.tryAgain', { n: wrong.length }) : '');
+        hintBox.hidden = false;
+      } else {
+        hintBox.hidden = true;
+        done({ correct: ok, answer: item.answer });
+      }
+    },
+  });
 }

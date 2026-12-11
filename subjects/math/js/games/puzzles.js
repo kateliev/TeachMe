@@ -2,7 +2,7 @@
 // The pyramid, triangle and magic square come from the German "productive exercises" (Wittmann & Müller); the line
 // with only its ends from the number-line studies of Siegler and Ramani; "always, sometimes or never" from NRICH.
 // A lesson has at most one of each cell puzzle (`max: 1`): one takes as long as three or four other items.
-import { num } from '../arith.js';
+import { operands, fmt, calc, num, factKey } from '../arith.js';
 import { numberLine } from '../draw.js';
 import { forSkills, P, choice } from './util.js';
 import { makePyramid, makeTriangle, makeMagic, hiddenText, pyramidShape, triangleShape } from '../puzzles.js';
@@ -79,8 +79,41 @@ function readItem(ctx) {
     figure: numberLine({ from: 0, to: L.to, step: L.to, point: v }), explain: `${num(v)} е ${halfOf(v, L.to)} на линията.` });
 }
 
+/** Rough front-end estimation before calculating: is the result smaller or larger than a round benchmark? */
+function calcEstimateItem(ctx) {
+  const p = P(ctx), rng = ctx.rng, big = (p.max || 100) >= 1000;
+  const benches = ctx.skill.id === 'g3.num.div_1digit' ? [100, 200] : big ? [100, 300, 500] : [50];
+  for (let t = 0; t < 50; t++) {
+    const T = rng.pick(benches);
+    const e = operands({ ...ctx.skill, facts: false }, rng, ctx);
+    const ans = calc(e), margin = T >= 300 ? 55 : T >= 100 ? 18 : 9;
+    if (Math.abs(ans - T) < margin) continue;
+    const [a, op, b] = e;
+    const step = big && a >= 100 ? 100 : 10;
+    const rA = op === '*' || op === '/' ? (a >= 100 ? Math.round(a / 100) * 100 : a >= 20 ? Math.round(a / 10) * 10 : a) : Math.round(a / step) * step;
+    const rB = op === '+' || op === '-' ? Math.round(b / (b >= 100 ? 100 : 10)) * (b >= 100 ? 100 : 10) : b;
+    const approx = op === '+' ? rA + rB : op === '-' ? rA - rB : op === '*' ? rA * rB : Math.round(rA / rB);
+    const more = `по-голям от ${num(T)}`, less = `по-малък от ${num(T)}`;
+    const right = ans > T ? more : less, wrong = ans > T ? less : more;
+    return choice(rng, right, [wrong], {
+      question: `Без да смяташ точно: резултатът е по-малък или по-голям от ${num(T)}?`,
+      display: fmt(e), key: `est:calc:${factKey(e)}:${T}`,
+      explain: `Оценка на око: около ${fmt([rA, op, rB])} ≈ ${num(approx)}, значи е ${right} (${fmt(e)} = ${num(ans)}).`,
+    });
+  }
+  return null;
+}
+
 const ESTIMATE = ['g1.num.count_10', 'g1.num.count_20', 'g1.num.round_tens', 'g2.num.to_100', 'g3.num.to_1000'];
-export const estimate = { id: 'estimate', title: 'На око', icon: 'straighten', modes: forSkills(ESTIMATE, (ctx) => (ctx.rng.chance(0.7) ? placeItem(ctx) : readItem(ctx))) };
+const CALC_ESTIMATE = ['g2.num.addsub_100', 'g2.num.addsub_100_cross', 'g2.num.mul_table',
+  'g3.num.addsub_1000', 'g3.num.addsub_1000_cross', 'g3.num.mul_1digit', 'g3.num.div_1digit'];
+export const estimate = {
+  id: 'estimate', title: 'На око', icon: 'straighten',
+  modes: {
+    ...forSkills(ESTIMATE, (ctx) => (ctx.rng.chance(0.7) ? placeItem(ctx) : readItem(ctx))),
+    ...forSkills(CALC_ESTIMATE, calcEstimateItem),
+  },
+};
 
 // --- Винаги, понякога или никога? ----------------------------------------------------------------------------------
 const ASN = ['Винаги', 'Понякога', 'Никога'];

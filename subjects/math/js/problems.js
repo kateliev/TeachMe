@@ -59,6 +59,7 @@ export const KINDS = {
 
 /** Same rule as template_fits() in tools/build.py. */
 export function templateFits(t, p) {
+  if (t.minMax && (p.max || 0) < t.minMax) return false;
   if (t.unit) return (p.units || []).includes(t.unit);
   return !p.measure;
 }
@@ -77,32 +78,39 @@ export function makeProblem(skill, content, rng, { template = null, kinds = null
   const t = template || rng.pick(pool);
   const K = KINDS[t.kind];
   const [f0, f1] = p.factors || [2, 10];
+  const item = t.items?.length ? pickNoun(content, t.items, rng) : null;
+  const cont = t.cont?.length ? pickNoun(content, t.cont, rng) : null;
+  if ((t.items?.length && !item) || (t.cont?.length && !cont)) return null;
+  const cap = Math.max(5, Math.min(p.max, t.max || Infinity, (!t.unit && item?.max) || Infinity));
   const R = {
-    max: p.max, mul: !!(p.factors || p.table),
+    max: cap, mul: !!(p.factors || p.table),
     n: (lo, hi) => lo + rng.int(Math.max(1, hi - lo + 1)),
     k: () => Math.max(2, f0) + rng.int(f1 - Math.max(2, f0) + 1),
-    f: () => (p.table ? Math.max(2, f0) + rng.int(f1 - Math.max(2, f0) + 1) : 2 + rng.int(Math.max(1, Math.floor(p.max / Math.max(2, f1)) - 1))),
+    f: () => (p.table ? Math.max(2, f0) + rng.int(f1 - Math.max(2, f0) + 1) : 2 + rng.int(Math.max(1, Math.floor(cap / Math.max(2, f1)) - 1))),
     pick: (a) => rng.pick(a),
   };
   for (let tries = 0; tries < 200; tries++) {
     const v = K.draw(R);
+    if (t.extra) {
+      v.x = R.n(t.extra[0], t.extra[1]);
+      if (Object.entries(v).some(([k, val]) => k !== 'x' && val === v.x)) continue;
+    }
     if (t.min && Object.entries(t.min).some(([k, m]) => v[k] < m)) continue;
     if (K.ok && !K.ok(v)) continue;
     if (Object.values(v).some((x) => !Number.isInteger(x) || x < 1)) continue;
+    if (!t.unit && Object.entries(v).some(([k, x]) => k !== 'x' && x > cap)) continue;
     const tokens = K.expr(v);
-    const value = evaluate(tokens, p.max);
+    const value = evaluate(tokens, cap);
     if (value == null || value < 1) continue;
-    const steps = (K.steps ? K.steps(v) : []).map((s) => evaluate(s, p.max));
+    const steps = (K.steps ? K.steps(v) : []).map((s) => evaluate(s, cap));
     if (steps.some((s) => s == null || s < 1)) continue;
     if (K.cross && p.cross != null && tokens.length === 3 && crosses(tokens[0], tokens[1], tokens[2]) !== p.cross) continue;
     if (K.mul && p.table && !tableOk(tokens, f0, f1)) continue;
-    const wrongs = K.wrongs(v, R).filter((w) => { const x = evaluate(w, Infinity); return x != null && x !== value; });
+    const extraTrap = t.extra ? [T(...tokens, '+', v.x)] : [];
+    const wrongs = [...extraTrap, ...K.wrongs(v, R)].filter((w) => { const x = evaluate(w, Infinity); return x != null && x !== value; });
     const seen = new Set([fmt(tokens)]);
     const distinct = wrongs.filter((w) => !seen.has(fmt(w)) && seen.add(fmt(w)));
     if (!distinct.length) continue;
-    const item = t.items?.length ? pickNoun(content, t.items, rng) : null;
-    const cont = t.cont?.length ? pickNoun(content, t.cont, rng) : null;
-    if ((t.items?.length && !item) || (t.cont?.length && !cont)) return null;
     const names = pickNames(content.names, rng);
     const nouns = { item, cont };
     const text = fill(t.text, v, nouns, names), ask = fill(t.ask, v, nouns, names);
@@ -111,7 +119,8 @@ export function makeProblem(skill, content, rng, { template = null, kinds = null
       template: t, v, nouns, names, text, ask, value, tokens, steps, wrongs: distinct, unit,
       answerText: item ? counted(value, item) : `${value} ${unit}`,
       hint: { ans: value, steps, timesSwap: K.swap ? K.swap(v) : null, indirect: K.indirect ? K.indirect(v) : null,
-        wrongOp: evaluate(distinct[0], Infinity), tokens },
+        extraWrong: t.extra ? value + v.x : null,
+        wrongOp: evaluate(distinct[t.extra && distinct.length > 1 ? 1 : 0], Infinity), tokens },
     };
   }
   return null;

@@ -32,7 +32,7 @@ KINDS = {"join", "take", "compare_diff", "more", "less", "more_total", "less_tot
          "times_more", "times_less", "times_total", "groups", "share", "groups_plus",
          "more_indirect", "less_indirect", "more_indirect_total", "more_times",
          "price", "price_change", "perimeter_fence", "perimeter_square"}
-NUMBERS = set("abdekmnp")
+NUMBERS = set("abdekmnpx")
 PLACEHOLDER = re.compile(r"\{([^{}]+)\}")
 MEASURE_UNITS = {"cm", "kg", "eur", "m"}
 
@@ -50,7 +50,7 @@ def check_placeholders(t: dict, errs: list[str]) -> None:
     for field in ("text", "ask"):
         for ph in PLACEHOLDER.findall(t.get(field, "")):
             ok = (ph in NUMBERS or ph in ("N1", "N2", "N3", "both")
-                  or re.fullmatch(r"[abdekmnp] (item|cont)", ph)
+                  or re.fullmatch(r"[abdekmnpx] (item|cont)", ph)
                   or re.fullmatch(r"(item|cont):(sg|pl|kolko|one|One|each)", ph)
                   or re.fullmatch(r"N[123]:[^|{}]+\|[^|{}]+", ph))
             if not ok:
@@ -76,6 +76,8 @@ def check_content(c: dict, skills: dict) -> list[str]:
             errs.append(f"noun {n.get('id')}: gender must be m, f or n")
         if (n.get("gender") != "m" or n.get("person")) and n.get("count") != n.get("pl"):
             errs.append(f"noun {n.get('id')}: only masculine non-person nouns have a count form different from the plural")
+        if "max" in n and (not isinstance(n["max"], int) or n["max"] < 10):
+            errs.append(f"noun {n.get('id')}: max must be an integer >= 10")
     tags = {t for n in c["nouns"] for t in n["tags"]}
     names = c["names"]["names"]
     if len({x["name"] for x in names}) != len(names):
@@ -97,6 +99,12 @@ def check_content(c: dict, skills: dict) -> list[str]:
                 errs.append(f"template {t['id']}: no noun has the tag {tag}")
         if t.get("unit") and t["unit"] not in MEASURE_UNITS:
             errs.append(f"template {t['id']}: unknown unit {t['unit']}")
+        if "max" in t and (not isinstance(t["max"], int) or t["max"] < 5):
+            errs.append(f"template {t['id']}: max must be an integer >= 5")
+        if "minMax" in t and (not isinstance(t["minMax"], int) or t["minMax"] < 10):
+            errs.append(f"template {t['id']}: minMax must be an integer >= 10")
+        if "extra" in t and (not isinstance(t["extra"], list) or len(t["extra"]) != 2 or "{x}" not in (t.get("text", "") + t.get("ask", ""))):
+            errs.append(f"template {t['id']}: extra must be [lo, hi] and text must use {{x}}")
         check_placeholders(t, errs)
     units = {u["id"] for u in c["units"]["units"]}
     for cv in c["units"]["conversions"]:
@@ -128,7 +136,9 @@ def check_content(c: dict, skills: dict) -> list[str]:
 
 def template_fits(t: dict, p: dict) -> bool:
     """Same rule as fits() in js/problems.js: a measure template needs its unit in the skill's units;
-    a skill with `measure: true` takes only measure templates."""
+    a skill with `measure: true` takes only measure templates; `minMax` limits to higher-range skills."""
+    if t.get("minMax") and (p.get("max") or 0) < t["minMax"]:
+        return False
     if t.get("unit"):
         return t["unit"] in p.get("units", [])
     return not p.get("measure")

@@ -203,6 +203,7 @@ export function hintsFor(skill, c, texts) {
       default: break;
     }
   }
+  if (c.extraWrong != null) add('extra_number', c.extraWrong);
   return out;
 }
 
