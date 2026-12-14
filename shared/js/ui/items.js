@@ -302,6 +302,42 @@ const RENDER = {
     draw();
   },
 
+  /**
+   * Put the commas in: item {question, tokens (the words, other punctuation attached), answer (indices i: a comma
+   * goes after tokens[i]), full (the sentence with its commas)}. A gap between two words is a button that toggles
+   * a comma; a sentence may need none.
+   */
+  commas(item, root, done, t) {
+    if (item.question) root.append(h('p', { class: 'prompt' }, item.question));
+    const want = new Set(item.answer), on = new Set();
+    const box = h('div', { class: 'commas', lang: 'bg' });
+    const gaps = [];
+    item.tokens.forEach((tok, i) => {
+      box.append(h('span', { class: 'cw' }, tok));
+      if (i === item.tokens.length - 1) return;
+      const g = h('button', { class: 'cgap md-state', 'aria-pressed': 'false', 'aria-label': t('commas.gap', { a: tok, b: item.tokens[i + 1] }), onclick: () => {
+        on.has(i) ? on.delete(i) : on.add(i);
+        g.setAttribute('aria-pressed', String(on.has(i)));
+        g.textContent = on.has(i) ? ',' : '';
+      } });
+      gaps[i] = g;
+      box.append(g);
+    });
+    const check = h('button', { class: 'md-btn filled large', onclick: () => {
+      const ok = on.size === want.size && [...on].every((i) => want.has(i));
+      gaps.forEach((g, i) => {
+        if (!g) return;
+        g.disabled = true;
+        if (on.has(i) && want.has(i)) g.classList.add('right');
+        else if (on.has(i)) g.classList.add('wrong');
+        else if (want.has(i)) { g.classList.add('missed'); g.textContent = ','; }
+      });
+      check.disabled = true;
+      done({ correct: ok, answer: item.full });
+    } }, t('check'));
+    root.append(box, h('p', { class: 'md-body-small muted center' }, t('commas.hint')), h('div', { class: 'check-row' }, check));
+  },
+
   groups(item, root, done, t) {
     root.append(h('p', { class: 'prompt' }, item.question));
     const size = item.groups[0].words.length;

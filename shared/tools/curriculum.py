@@ -16,6 +16,7 @@ ID_RE = re.compile(r"^g\d+\.[a-z]+\.[a-z0-9_]+$")
 TOPIC_RE = re.compile(r"^g\d+\.t\d+$")
 SKILL_KEYS = {"id", "title_bg", "quote", "page", "also", "terms", "requires", "order", "topic",
               "lexicon_needs", "blocked", "nvo",
+              "content",                                # the subject's data files its games read
               "area", "params", "facts", "mistakes"}   # mathematics: area of the programme, number ranges, facts, hints
 REQUIRED = ("title_bg", "quote", "page", "terms", "requires", "order")
 
@@ -150,6 +151,8 @@ def check(root: pathlib.Path, grades: list[dict] | None = None, check_quotes: bo
                     errs.append(f"topic {t.get('id')}: quote not found on page {t.get('page')}")
                 if not any(s.get("topic") == t.get("id") for s in g["skills"]):
                     errs.append(f"topic {t.get('id')}: no skill")
+                if t.get("lesson") and not (root / t["lesson"]).exists():
+                    errs.append(f"topic {t.get('id')}: lesson file {t['lesson']} is missing")
             last = 0
             for s in sorted(g["skills"], key=lambda x: x.get("order", 0)):
                 if s.get("topic") not in ids:

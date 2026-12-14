@@ -6,6 +6,8 @@
 //   registry                         → shared/js/core/registry.js
 //   extras                           → optional extra games on the home screen:
 //        [{id, icon, title, text, available(api), done(api), view(api)}]   (title/text are string keys)
+//   base                             → optional URL of the subject folder; topics with `lesson` (a Markdown file
+//                                      path relative to it) get a lesson reader (#/lesson/<topic id>)
 // Children (profiles) are shared by all subjects; per-subject state lives in profile.subjects[id].
 import { makeRng } from '../core/rng.js';
 import { unlockedSkills } from '../core/skills.js';
@@ -17,7 +19,7 @@ import { h, icon, clear, put, snackbar } from '../ui/dom.js';
 import { applyTheme, themeControls, modeChoice } from './theme.js';
 
 const AVATARS = ['🦊', '🐻', '🐰', '🦉', '🐢', '🐬', '🦄', '🐝', '🦁', '🐧', '🐸', '🐼'];
-const GRADES = [1, 2, 3, 4, 5, 6, 7];
+const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const SHARED = new URL('../../', import.meta.url);   // shared/
 
 let S, CUR, DATA, SK, UI, ALL, root;
@@ -33,20 +35,29 @@ const save = () => saveAll(ALL);
 const child = () => ALL.profiles.find((p) => p.id === ALL.current);
 const titleOf = (s) => s.title ?? s[`title_${S.lang}`] ?? s.id;
 const maxGrade = () => Math.max(...SK.list.map((s) => s.grade));
+const minGrade = () => Math.min(...SK.list.map((s) => s.grade));
+const subjectGrades = () => new Set(SK.list.map((s) => s.grade));
 
 /** The subject's part of a child's profile, created on first use. */
 function state(p = child()) {
   const st = ((p.subjects ||= {})[S.id] ||= { reachedOrder: 0, progress: newProgress(), daily: {}, weekly: [] });
   return st;
 }
-/** What the engine needs: the child's grade (capped to the subject's grades) and how far the school is. */
-const learner = (p = child()) => ({ grade: Math.min(p.grade, maxGrade()), reachedOrder: p.grade > maxGrade() ? 999 : state(p).reachedOrder });
+/**
+ * What the engine needs: the child's grade (brought into the subject's grades) and how far the school is.
+ * A child past the subject's last grade knows all of it; a child before its first grade starts at its beginning.
+ */
+const learner = (p = child()) => ({
+  grade: Math.max(minGrade(), Math.min(p.grade, maxGrade())),
+  reachedOrder: p.grade > maxGrade() ? 999 : p.grade < minGrade() ? 0 : state(p).reachedOrder,
+});
 
 export { applyTheme };
 
 // --- routing ------------------------------------------------------------------------------------
 const ROUTES = { profiles: viewProfiles, home: viewHome, topics: viewTopics, skills: viewTopics, parent: viewParent, guide: viewGuide, play: viewPlay, x: viewExtra,
-  topic: (id) => viewPlay('topic', null, id) };
+  topic: (id) => viewPlay('topic', null, id), lesson: viewLesson,
+  skill: (id) => (SK.byId.get(id)?.topic ? practiseSkill(SK.byId.get(id)) : go('topics')) };
 function go(route, arg) { location.hash = arg ? `#/${route}/${arg}` : `#/${route}`; }
 function route() {
   const [, name = '', arg] = location.hash.split('/');
@@ -95,7 +106,7 @@ function viewProfiles() {
 
 function editProfile(p) {
   const isNew = !p;
-  p = p || { id: `p${Date.now().toString(36)}`, name: '', grade: 2, avatar: AVATARS[0], subjects: {} };
+  p = p || { id: `p${Date.now().toString(36)}`, name: '', grade: subjectGrades().has(2) ? 2 : minGrade(), avatar: AVATARS[0], subjects: {} };
   const st = state(p);
   const dlg = h('dialog', { class: 'md-dialog' });
   const name = h('input', { value: p.name, maxlength: 20, required: true, autocomplete: 'off', id: 'pname' });
@@ -103,7 +114,7 @@ function editProfile(p) {
   // grades the subject has no exercises for yet are shown but cannot be chosen (unless the child is already there)
   const gradeSel = h('div', { class: 'md-segmented grade-pick', role: 'radiogroup', 'aria-labelledby': 'pgrade' },
     GRADES.map((g) => {
-      const ready = g <= maxGrade();
+      const ready = subjectGrades().has(g);
       return h('button', { type: 'button', role: 'radio', 'aria-checked': String(g === grade), 'aria-pressed': String(g === grade),
         'aria-label': t('profiles.grade', { g }) + (ready ? '' : ` · ${t('site.soon')}`), title: ready ? null : t('site.soon'),
         disabled: !ready && g !== grade, onclick: (e) => {
@@ -118,7 +129,7 @@ function editProfile(p) {
     clear(reached);
     reached.append(h('option', { value: 0 }, t('profile.reached.start')));
     for (const s of SK.list.filter((x) => x.grade === grade && !x.blocked)) reached.append(h('option', { value: s.order, selected: s.order === st.reachedOrder && grade === p.grade }, titleOf(s)));
-    reachedBox.hidden = grade > maxGrade();
+    reachedBox.hidden = !subjectGrades().has(grade);
   }
   const av = h('div', { class: 'avatar-pick' }, AVATARS.map((a) => h('button', { type: 'button', 'aria-pressed': String(a === avatar), onclick: (e) => {
     avatar = a; [...av.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
@@ -200,6 +211,16 @@ function practiseTopic(tp) {
   if (location.hash === `#/topic/${tp.id}`) viewPlay('topic', null, tp.id); else go('topic', tp.id);
 }
 
+/** Practise one skill of a topic (a lesson of the textbook): opened first if it is locked. */
+function practiseSkill(sk) {
+  const st = state();
+  const open = unlockedSkills(SK, learner(), st.progress);
+  if (!open.has(sk.id)) openSkills(st.progress, [sk.id]);
+  st.focus = sk.topic;
+  save();
+  if (location.hash === `#/skill/${sk.id}`) viewPlay('topic', null, sk.topic, [sk.id]); else go('skill', sk.id);
+}
+
 // --- home ---------------------------------------------------------------------------------------
 function viewHome() {
   const p = child(), st = state(p);
@@ -241,6 +262,7 @@ function topicCard(p, st) {
     tp ? h('p', { class: 'md-body-medium muted' }, t('topics.grade', { g: tp.grade }), ' · ', t('topics.count', { m: info.mastered, n: info.total })) : null,
     h('div', { class: 'row' },
       tp ? h('button', { class: 'md-btn filled', onclick: () => practiseTopic(tp) }, icon('play_arrow', true), t('topics.practise')) : null,
+      tp ? lessonButton(tp) : null,
       h('button', { class: 'md-btn text', onclick: () => go('topics') }, icon('menu_book'), t('home.topic.choose'))));
 }
 
@@ -251,14 +273,14 @@ function viewExtra(id) {
 }
 
 // --- player -------------------------------------------------------------------------------------
-function viewPlay(kind = 'normal', preset = null, topicId = null) {
+function viewPlay(kind = 'normal', preset = null, topicId = null, only = null) {
   const p = child(), st = state(p);
   const rng = makeRng(now() & 0xffffffff);
   decay(st.progress, now());
   const tp = kind === 'topic' ? SK.topicById.get(topicId) : null;
   if (kind === 'topic' && !tp) return go('topics');
   const session = preset || composeSession({ skills: SK, registry: S.registry, data: DATA, progress: st.progress, profile: learner(p), rng, now: now(), kind,
-    n: kind === 'topic' ? 10 : 11, focus: tp?.skills });
+    n: kind === 'topic' ? 10 : 11, focus: only || tp?.skills });
   const queue = session.items.slice();
   const total = queue.length;
   const results = [];
@@ -343,7 +365,7 @@ function viewPlay(kind = 'normal', preset = null, topicId = null) {
     if (kind === 'topic') {
       const nx = nextTopic(tp.id);
       return [home,
-        h('button', { class: 'md-btn outlined large', onclick: () => viewPlay('topic', null, tp.id) }, icon('replay'), t('home.again')),
+        h('button', { class: 'md-btn outlined large', onclick: () => viewPlay('topic', null, tp.id, only) }, icon('replay'), t('home.again')),
         nx ? h('button', { class: 'md-btn filled large', onclick: () => practiseTopic(nx) }, icon('skip_next'), t('summary.nextTopic')) : null].filter(Boolean);
     }
     if (kind === 'normal') return [home,
@@ -351,7 +373,8 @@ function viewPlay(kind = 'normal', preset = null, topicId = null) {
       h('button', { class: 'md-btn filled large', onclick: () => viewPlay('normal') }, icon('replay'), t('home.again'))];
     return [home];
   }
-  if (kind === 'topic') card.before(h('p', { class: 'md-label-large muted topic-line', lang: S.lang }, icon('menu_book'), ' ', titleOf(tp)));
+  if (kind === 'topic') card.before(h('p', { class: 'md-label-large muted topic-line', lang: S.lang }, icon('menu_book'), ' ',
+    only?.length === 1 ? titleOf(SK.byId.get(only[0])) : titleOf(tp)));
   if (!queue.length) return finish();
   next();
 }
@@ -381,7 +404,9 @@ function viewTopics() {
     return h('div', { class: `skill-item ${kind === 'locked' || kind === 'blocked' ? 'locked' : 'open'} ${kind}` }, icon(ic, kind === 'mastered'),
       h('div', { class: 'text' }, h('div', { class: 'md-title-small', lang: S.lang }, titleOf(s)),
         h('div', { class: 'supporting' }, t(`skills.${kind}`), ' · ', S.registry.gamesFor(s.id).map((g) => S.registry.GAMES[g].title).join(', '))),
-      kind !== 'locked' && kind !== 'blocked' ? dots(lvl) : null);
+      kind !== 'locked' && kind !== 'blocked' ? dots(lvl) : null,
+      kind !== 'blocked' && S.registry.gamesFor(s.id).length ? h('button', { class: 'md-icon-btn md-state', 'aria-label': t('topics.practiseSkill', { s: titleOf(s) }),
+        title: t('topics.practiseSkill', { s: titleOf(s) }), onclick: () => practiseSkill(s) }, icon('play_arrow')) : null);
   };
   const ic = { locked: 'lock', learning: 'school', assumed: 'task_alt', mastered: 'verified' };
   const topicCardOf = (tp) => {
@@ -394,7 +419,8 @@ function viewTopics() {
       h('div', { class: 'meter wide' }, h('span', { style: { width: `${info.total ? (info.mastered / info.total) * 100 : 0}%` } })),
       h('div', { class: 'row' },
         h('button', { class: `md-btn ${info.status === 'locked' ? 'outlined' : 'filled'}`, onclick: () => practiseTopic(tp) },
-          icon(info.status === 'locked' ? 'lock_open' : 'play_arrow'), t(info.status === 'locked' ? 'topics.openPractise' : 'topics.practise'))),
+          icon(info.status === 'locked' ? 'lock_open' : 'play_arrow'), t(info.status === 'locked' ? 'topics.openPractise' : 'topics.practise')),
+        lessonButton(tp)),
       h('details', { class: 'topic-skills' }, h('summary', { class: 'md-label-large' }, t('topics.skills', { n: tp.skills.length })),
         tp.skills.map((id) => skillRow(SK.byId.get(id)))));
   };
@@ -403,6 +429,32 @@ function viewTopics() {
   const sections = [L.grade, ...grades.filter((g) => g !== L.grade).reverse()].filter((g) => grades.includes(g)).map((g) =>
     [h('h2', { class: 'section-title' }, t('skills.grade', { g })), ...SK.topics.filter((x) => x.grade === g).map(topicCardOf)]);
   shell('topics', topBar(t('topics.title')), h('main', { class: 'screen stack' }, h('p', { class: 'md-body-medium muted' }, t('topics.hint')), sections));
+}
+
+// --- topic lessons: the theory of a topic, read before practising --------------------------------------
+const lessonButton = (tp) => (tp.lesson && S.base ? h('button', { class: 'md-btn tonal', onclick: () => go('lesson', tp.id) }, icon('auto_stories'), t('lesson.read')) : null);
+const lessonCache = new Map();
+async function viewLesson(id) {
+  const tp = SK.topicById.get(id);
+  if (!tp?.lesson || !S.base) return go('topics');
+  const host = h('div', { class: 'guide-host' }, h('p', { class: 'muted' }, '…'));
+  shell('topics', topBar(t('lesson.title'), { back: () => history.length > 1 ? history.back() : go('topics'),
+    actions: [h('button', { class: 'md-icon-btn md-state', 'aria-label': t('lesson.print'), onclick: () => window.print() }, icon('print'))] }),
+    h('main', { class: 'screen stack lesson' }, host,
+      h('div', { class: 'row lesson-end' },
+        h('button', { class: 'md-btn filled large', onclick: () => practiseTopic(tp) }, icon('play_arrow', true), t('lesson.practise')))));
+  try {
+    if (!lessonCache.has(id)) {
+      const res = await fetch(new URL(tp.lesson, S.base));
+      if (!res.ok) throw new Error(`${res.status}`);
+      lessonCache.set(id, await res.text());
+    }
+    clear(host);
+    host.append(renderMarkdown(lessonCache.get(id)));
+  } catch {
+    clear(host);
+    host.append(h('p', { class: 'muted' }, t('lesson.error')));
+  }
 }
 
 // --- parent view --------------------------------------------------------------------------------

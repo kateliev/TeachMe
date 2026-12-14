@@ -1,0 +1,48 @@
+# Simple sentences for the review of grade VII punctuation (the same `gaps` format as sentences.yaml).
+#   part: the part of the sentence the comma is about — address (обръщение), interjection (междуметие),
+#         homogeneous (еднородни части), repeated (повторени части), isolated (обособена част),
+#         parenthetical (вметнати думи), introductory (въвеждащи думи)
+# Drafted by the agent; the owner checks every sentence (verified).
+sentences:
+  # обръщение
+  - {id: p01, part: address, text: "Иване, ела да ми помогнеш!", gaps: [{at: ела, rule: addr}], verified: false}
+  - {id: p02, part: address, text: "Благодаря ти, мамо, за помощта.", gaps: [{at: мамо, rule: addr}, {at: за помощта, rule: addr}], verified: false}
+  - {id: p03, part: address, text: "Деца, време е за обяд.", gaps: [{at: време, rule: addr}], verified: false}
+  - {id: p04, part: address, text: "Какво ще правиш утре, Мария?", gaps: [{at: Мария, rule: addr}], verified: false}
+  - {id: p05, part: address, text: "Слушайте, приятели, имам една идея.", gaps: [{at: приятели, rule: addr}, {at: имам, rule: addr}], verified: false}
+  - {id: p06, part: address, text: "Госпожо, може ли да изляза?", gaps: [{at: може, rule: addr}], verified: false}
+  # междуметие
+  - {id: p07, part: interjection, text: "Ох, колко съм уморен!", gaps: [{at: колко, rule: interj}], verified: false}
+  - {id: p08, part: interjection, text: "Ах, какъв прекрасен ден!", gaps: [{at: какъв, rule: interj}], verified: false}
+  - {id: p09, part: interjection, text: "Ура, пак сме заедно!", gaps: [{at: пак, rule: interj}], verified: false}
+  # еднородни части
+  - {id: p10, part: homogeneous, text: "На пазара купихме ябълки, круши и сливи.", gaps: [{at: круши, rule: homog}, {at: и сливи, rule: homog_i}], verified: false}
+  - {id: p11, part: homogeneous, text: "Денят беше слънчев, топъл, приятен.", gaps: [{at: топъл, rule: homog}, {at: приятен, rule: homog}], verified: false}
+  - {id: p12, part: homogeneous, text: "Той е умен, но мързелив.", gaps: [{at: но, rule: homog_adv}], verified: false}
+  - {id: p13, part: homogeneous, text: "Стаята беше малка, но уютна.", gaps: [{at: но, rule: homog_adv}], verified: false}
+  - {id: p14, part: homogeneous, text: "Децата пееха и танцуваха до късно.", gaps: [{at: и танцуваха, rule: homog_i}], verified: false}
+  - {id: p15, part: homogeneous, text: "Ще пиеш ли чай или кафе?", gaps: [{at: или, rule: homog_i}], verified: false}
+  - {id: p16, part: homogeneous, text: "В раницата си носеше тетрадки, учебници, моливи и гумичка.", gaps: [{at: учебници, rule: homog}, {at: моливи, rule: homog}, {at: и гумичка, rule: homog_i}], verified: false}
+  - {id: p17, part: homogeneous, text: "Не на мен, а на теб се обадиха.", gaps: [{at: а на, rule: homog_adv}], verified: false}
+  # повторени части
+  - {id: p18, part: repeated, text: "Вървяхме, вървяхме и най-сетне стигнахме.", gaps: [{at: вървяхме и, rule: repeat}], verified: false}
+  - {id: p19, part: repeated, text: "Чаках, чаках, но никой не дойде.", gaps: [{at: чаках, rule: repeat}, {at: но, rule: homog_adv}], verified: false}
+  # обособени части
+  - {id: p20, part: isolated, text: "Уморени от пътя, туристите заспаха веднага.", gaps: [{at: туристите, rule: isolated}], verified: false}
+  - {id: p21, part: isolated, text: "Децата, зарадвани от снега, изтичаха навън.", gaps: [{at: зарадвани, rule: isolated}, {at: изтичаха, rule: isolated}], verified: false}
+  - {id: p22, part: isolated, text: "Влязох в стаята, пълна с хора.", gaps: [{at: пълна, rule: isolated}], verified: false}
+  - {id: p23, part: isolated, text: "Иван, моят най-добър приятел, живее в Пловдив.", gaps: [{at: моят, rule: isolated}, {at: живее, rule: isolated}], verified: false}
+  - {id: p24, part: isolated, text: "Скрит зад дървото, котаракът дебнеше птиците.", gaps: [{at: котаракът, rule: isolated}], verified: false}
+  - {id: p25, part: isolated, text: "Тръгнахме рано сутринта, преди изгрев.", gaps: [{at: преди, rule: isolated}], verified: false}
+  # вметнати думи
+  - {id: p26, part: parenthetical, text: "Разбира се, ще ти помогна.", gaps: [{at: ще ти, rule: parenth}], verified: false}
+  - {id: p27, part: parenthetical, text: "Той, изглежда, е забравил за срещата.", gaps: [{at: изглежда, rule: parenth}, {at: е забравил, rule: parenth}], verified: false}
+  - {id: p28, part: parenthetical, text: "Първо, трябва да прочетем условието.", gaps: [{at: трябва, rule: parenth}], verified: false}
+  - {id: p30, part: parenthetical, text: "Ти, напротив, трябва да говориш повече.", gaps: [{at: напротив, rule: parenth}, {at: трябва, rule: parenth}], verified: false}
+  # въвеждащи думи (без запетая)
+  - {id: p31, part: introductory, text: "Вероятно утре ще вали.", gaps: [{at: утре, rule: intro_word}], verified: false}
+  - {id: p32, part: introductory, text: "Навярно вече са пристигнали.", gaps: [{at: вече, rule: intro_word}], verified: false}
+  - {id: p33, part: introductory, text: "Може би ще се видим довечера.", gaps: [{at: ще се, rule: intro_word}], verified: false}
+  - {id: p34, part: introductory, text: "Според мен той е прав.", gaps: [{at: той, rule: intro_word}], verified: false}
+  - {id: p35, part: introductory, text: "Значи срещата е утре.", gaps: [{at: срещата, rule: intro_word}], verified: false}
+  - {id: p36, part: introductory, text: "Всъщност аз не съм виновен.", gaps: [{at: аз, rule: intro_word}], verified: false}

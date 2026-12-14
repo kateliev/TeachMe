@@ -1,0 +1,4 @@
+/* TeachMe — Български език (гимназия) · subject theme.
+   A subject re-colours itself here by overriding the M3 colour roles from shared/css/m3.css, never by editing the
+   shared files and never with raw colours. This subject uses the shared palettes, so nothing is overridden. */
+:root { }

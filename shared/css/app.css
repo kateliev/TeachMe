@@ -19,7 +19,10 @@
 .avatar.large { width: 72px; height: 72px; font-size: 40px; }
 .profile-card { display: flex; align-items: center; gap: 16px; }
 /* the grade picker: grades without exercises yet are greyed and in italics */
-.grade-pick { align-self: start; }
+.grade-pick { align-self: start; display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); border-radius: var(--md-shape-lg); }
+.grade-pick button { min-width: 44px; }
+.grade-pick button:nth-child(6n+1) { border-left: 0; }
+.grade-pick button:nth-child(n+7) { border-top: 1px solid var(--md-outline); }
 .grade-pick button:disabled { font-style: italic; }
 .avatar-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .avatar-pick button { height: 48px; border-radius: var(--md-shape-md); border: 1px solid var(--md-outline-variant); background: transparent; font-size: 26px; cursor: pointer; }
@@ -375,3 +378,32 @@ a.tile { text-decoration: none; color: inherit; }
 .essay-tip { display: grid; gap: 6px; padding: 14px 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .essay-tip-head { display: flex; align-items: center; gap: 6px; font: var(--md-title-small); }
 .essay a { color: var(--md-primary); }
+
+/* commas: tap the gaps between the words of a sentence */
+.commas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; row-gap: 6px; padding: 18px 12px;
+  border-radius: var(--md-shape-lg); background: var(--md-surface-container); font: var(--md-title-large); line-height: 1.4; }
+.commas .cw { padding: 2px 1px; }
+.cgap { min-width: 26px; height: 44px; margin: 0 1px; padding: 0; border: 1px dashed var(--md-outline-variant); border-radius: var(--md-shape-sm);
+  background: transparent; color: var(--md-on-surface); font: inherit; font-weight: 700; cursor: pointer; }
+.cgap[aria-pressed="true"] { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-style: solid; }
+.cgap.right { background: var(--md-success-container); color: var(--md-on-success-container); border-color: transparent; }
+.cgap.wrong { background: var(--md-error-container); color: var(--md-on-error-container); border-color: transparent; }
+.cgap.missed { outline: 2px dashed var(--md-error); color: var(--md-error); }
+.cgap:disabled { cursor: default; }
+@media (max-width: 480px) { .commas { font: var(--md-title-medium); } .cgap { min-width: 22px; height: 40px; } }
+
+/* tables in lessons and essays */
+.essay-table { overflow-x: auto; }
+.essay table { border-collapse: collapse; width: 100%; font: var(--md-body-medium); }
+.essay th, .essay td { border: 1px solid var(--md-outline-variant); padding: 6px 10px; text-align: left; vertical-align: top; }
+.essay th { background: var(--md-surface-container-high); font-weight: 700; }
+
+/* topic lessons */
+.lesson-end { justify-content: center; margin: 8px 0 24px; }
+@media print {
+  .md-nav-bar, .md-top-bar, .lesson-end, .md-snackbar { display: none !important; }
+  .app.has-nav { padding: 0 !important; }
+  .essay { max-width: none; font-size: 11pt; line-height: 1.45; }
+  .essay h2 { break-after: avoid; }
+  .essay table, .essay-quote, .essay-tip { break-inside: avoid; }
+}

@@ -49,6 +49,13 @@ export function renderMarkdown(src, { onlyTips = false } = {}) {
       const q = [];
       while (i < lines.length && lines[i].startsWith('>')) q.push(lines[i++].replace(/^>\s?/, ''));
       blocks.push({ type: 'quote', text: q.join(' ') });
+    } else if (line.startsWith('|')) {
+      // a simple table: | a | b |, the second line | --- | --- | marks the header
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith('|')) rows.push(lines[i++]);
+      const cells = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+      const head = rows.length > 1 && /^\|[\s:|-]+\|?\s*$/.test(rows[1]) ? cells(rows[0]) : null;
+      blocks.push({ type: 'table', head, rows: rows.slice(head ? 2 : 0).map(cells) });
     } else if (line.startsWith('- ')) {
       const items = [];
       while (i < lines.length && lines[i].startsWith('- ')) items.push(lines[i++].slice(2).trim());
@@ -60,7 +67,7 @@ export function renderMarkdown(src, { onlyTips = false } = {}) {
     } else {
       const p = [];
       while (i < lines.length && lines[i].trim() && !lines[i].startsWith('#') && !lines[i].startsWith('```')
-        && !lines[i].startsWith('> ') && !lines[i].startsWith('- ') && !/^\d+\.\s+/.test(lines[i]) && !/^---+\s*$/.test(lines[i])) {
+        && !lines[i].startsWith('> ') && !lines[i].startsWith('- ') && !lines[i].startsWith('|') && !/^\d+\.\s+/.test(lines[i]) && !/^---+\s*$/.test(lines[i])) {
         p.push(lines[i++].trim());
       }
       const text = p.join(' ');
@@ -91,6 +98,9 @@ export function renderMarkdown(src, { onlyTips = false } = {}) {
       case 'ul': art.append(h('ul', {}, b.items.map((it) => h('li', {}, ...inlineNodes(it))))); break;
       case 'ol': art.append(h('ol', {}, b.items.map((it) => h('li', {}, ...inlineNodes(it))))); break;
       case 'tip': art.append(tipCard(b.text)); break;
+      case 'table': art.append(h('div', { class: 'essay-table' }, h('table', {},
+        b.head ? h('thead', {}, h('tr', {}, b.head.map((c) => h('th', {}, ...inlineNodes(c))))) : null,
+        h('tbody', {}, b.rows.map((r) => h('tr', {}, r.map((c) => h('td', {}, ...inlineNodes(c))))))))); break;
       case 'p': art.append(h('p', {}, ...inlineNodes(b.text))); break;
       default: break;
     }

@@ -2,7 +2,9 @@
 
 Exercises for school children on the official МОН curricula. First subject: Български език, grades I–III
 (`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–III: the app and printable sheets
-(`subjects/math/`, plan in `subjects/math/PLAN.md`). More grades and subjects will follow:
+(`subjects/math/`, plan in `subjects/math/PLAN.md`). Third: Български език for the high school, grade VIII first
+(`subjects/bel-high/`, plan in `subjects/bel-high/PLAN.md`): lessons per topic and exercises from sentence banks.
+More grades and subjects will follow:
 keep everything that is not about one subject in `shared/`.
 
 ## Conventions
@@ -36,6 +38,7 @@ keep everything that is not about one subject in `shared/`.
 ```
 python subjects/bel/tools/build.py --draft
 python subjects/math/tools/build.py --draft
-python -m pytest subjects/bel/tests subjects/math/tests
-node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs
+python subjects/bel-high/tools/build.py --draft
+python -m pytest subjects/bel/tests subjects/math/tests subjects/bel-high/tests
+node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs subjects/bel-high/tests/js/*.test.mjs
 ```
