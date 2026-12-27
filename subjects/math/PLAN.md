@@ -85,11 +85,9 @@ same id) with new figures in `js/draw.js` (окръжност, транспор�
 templates with `minMax: 10000`; new kinds `area_rect`, `area_square`, `area_side`. Doubts: `curriculum/REVIEW.md` and
 `content/REVIEW.md`, section "Grade IV". Next: a printable grade-IV sheet.
 
-### TODO — Състезателна математика (a new section, to discuss with the owner first)
-A separate section for competition maths, in the style of the European Kangaroo (Европейско кенгуру) and other
-contests for grades 1–4: logic problems, mazes, counting figures, "who bought what". The contest problems themselves
-are not ours to copy; our own problems in that style would be data for the owner to verify. Not started: the owner
-wants to talk about the scope first.
+### Състезателна математика → its own subject
+Built as `subjects/math-contest/` (see its `PLAN.md`): methods for contest problems, grade III first, not tied to the
+МОН programme.
 
 Next (not built yet): Колонка with carry cells typed digit by digit; Решен пример with fading gaps; bar model built by
 dragging (now: choose the right bar model); pictures fading with the child's level.

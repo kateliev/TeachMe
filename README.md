@@ -15,6 +15,7 @@ each time from data, so they cannot be learnt by heart.
 |---|---|---|
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–IV | playable; the word bank and the grade-IV data are a draft waiting for review |
 | [Математика](subjects/math/) | I–IV | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
+| [Състезателна математика](subjects/math-contest/) | III | playable draft; methods for contest problems, **not** tied to the МОН programme |
 
 **Български език** trains the language part of the programme: sounds and letters, syllables, spelling,
 parts of speech, sentences. The exercises come from an annotated word bank.
@@ -26,6 +27,12 @@ The child answers on an on-screen number pad, draws on squared paper, reads cloc
 specific hint for a typical mistake ("Провери преминаването през десетицата"). The number facts (7 + 5, 6 · 8 …)
 come back one by one, the weak ones more often. Money is in euro, as in the grade-I programme changed in
 January 2026.
+
+**Състезателна математика** teaches the methods that contest and olympiad problems need: обратен ход, чертеж с
+отсечки, предположение, таблица, изброяване, броене на фигури, закономерности, везни, цифри, възраст и календар,
+най-лошият случай, четност. Each method has a lesson, guided problems, problems made new each time and a bank of our
+own problems in a contest style. After every problem the child sees the whole solution. This section is not part of
+any МОН programme.
 
 ## Printable sheets
 
@@ -121,8 +128,9 @@ Children's profiles are shared by all subjects; each subject keeps its own progr
 ```
 python subjects/bel/tools/build.py --draft      # check the data and write data/*.json (--draft: also unverified entries)
 python subjects/math/tools/build.py --draft
-python -m pytest subjects/bel/tests subjects/math/tests   # data tests
-node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs
+python subjects/math-contest/tools/build.py --draft
+python -m pytest subjects/bel/tests subjects/math/tests subjects/math-contest/tests   # data tests
+node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs subjects/math-contest/tests/js/*.test.mjs
 python subjects/bel/tools/review.py              # review page for the word bank
 ```
 

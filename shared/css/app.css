@@ -130,6 +130,9 @@
 .md-sheet p { margin: 4px 0 16px; font: var(--md-body-large); }
 .md-sheet .answer { font: var(--md-title-medium); }
 .md-sheet .md-btn.filled { width: 100%; }
+.md-sheet { max-height: 78vh; overflow-y: auto; }
+.md-sheet .solution { margin: 4px 0 16px; padding: 8px 12px; border-left: 3px solid currentColor; }
+.md-sheet .solution p { margin: 2px 0; font: var(--md-body-large); }
 .md-sheet.ok .md-btn.filled { background: var(--md-success); color: var(--md-on-success); }
 .md-sheet.bad .md-btn.filled { background: var(--md-error); color: var(--md-on-error); }
 

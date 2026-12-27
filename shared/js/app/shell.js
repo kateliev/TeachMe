@@ -10,6 +10,7 @@
 //        lesson; registry (its own games) makes the "similar item" after a mistake; again() replays from the summary
 //   base                             → optional URL of the subject folder; topics with `lesson` (a Markdown file
 //                                      path relative to it) get a lesson reader (#/lesson/<topic id>)
+// An item with `explainAlways` shows its `explain` after a right answer too (a worked solution); lines become paragraphs.
 // Children (profiles) are shared by all subjects; per-subject state lives in profile.subjects[id].
 import { makeRng } from '../core/rng.js';
 import { unlockedSkills } from '../core/skills.js';
@@ -390,9 +391,15 @@ function feedback(sheet, r, item, onNext) {
   put(sheet, h('h3', {}, icon(r.correct ? 'check_circle' : 'cancel', true), r.correct ? t('fb.right') : t('fb.wrong')),
     !r.correct && r.answer ? h('p', { class: 'answer', lang: S.lang }, `${t('fb.answer')} ${r.answer}`) : null,
     !r.correct && r.hint ? h('p', { class: 'hint', lang: S.lang }, icon('lightbulb'), ' ', r.hint) : null,
-    item.explain && (!r.correct || item.kind === 'steps') ? h('p', { lang: S.lang }, item.explain) : null, btn);
+    item.explain && (!r.correct || item.kind === 'steps' || item.explainAlways) ? explainBox(item.explain) : null, btn);
   requestAnimationFrame(() => { sheet.classList.add('open'); btn.focus({ preventScroll: true }); });
 }
+
+/** The explanation under the feedback: one paragraph per line (a worked solution has several). */
+const explainBox = (text) => {
+  const lines = String(text).split('\n').filter((x) => x.trim());
+  return lines.length > 1 ? h('div', { class: 'solution', lang: S.lang }, lines.map((x) => h('p', {}, x))) : h('p', { lang: S.lang }, text);
+};
 
 const dots = (lvl) => h('span', { class: 'level-dots', 'aria-label': `${lvl}/5` }, [1, 2, 3, 4, 5].map((i) => h('i', { class: i <= lvl ? 'on' : '' })));
 

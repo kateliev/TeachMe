@@ -4,6 +4,9 @@ Exercises for school children on the official МОН curricula. First subject: �
 (`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–IV: the app and printable sheets
 (`subjects/math/`, plan in `subjects/math/PLAN.md`). Third: Български език for the high school, grade VIII first
 (`subjects/bel-high/`, plan in `subjects/bel-high/PLAN.md`): lessons per topic and exercises from sentence banks.
+Fourth: Състезателна математика, grade III first (`subjects/math-contest/`, plan in `subjects/math-contest/PLAN.md`):
+methods for contest problems. **Not tied to the МОН programme**: its own list of methods, no quotes; and no trace of
+where a problem idea came from (no contest names, years or problem numbers anywhere).
 More grades and subjects will follow:
 keep everything that is not about one subject in `shared/`.
 
@@ -18,7 +21,7 @@ keep everything that is not about one subject in `shared/`.
   `--md-*` roles. All CSS in external files.
 - **All visible text in JSON:** `shared/i18n/<lang>/app.json` and `subjects/<id>/i18n/<lang>/ui.json`
   (each with a `_license` key). Item texts are made by the generators.
-- **Curriculum:** every skill has the exact quote and page from the official programme and names its `topic`
+- **Curriculum:** (all subjects but Състезателна математика) every skill has the exact quote and page from the official programme and names its `topic`
   (the programme's own topics, `topics:` at the top of each grade file, also with quote and page); the checker
   must pass (`python shared/tools/curriculum.py subjects/<id>`).
 - **Data is drafted by the agent and verified by the owner.** Never set `verified: true` yourself. List
@@ -39,6 +42,7 @@ keep everything that is not about one subject in `shared/`.
 python subjects/bel/tools/build.py --draft
 python subjects/math/tools/build.py --draft
 python subjects/bel-high/tools/build.py --draft
-python -m pytest subjects/bel/tests subjects/math/tests subjects/bel-high/tests
-node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs subjects/bel-high/tests/js/*.test.mjs
+python subjects/math-contest/tools/build.py --draft
+python -m pytest subjects/bel/tests subjects/math/tests subjects/bel-high/tests subjects/math-contest/tests
+node --test shared/tests/*.test.mjs subjects/bel/tests/js/*.test.mjs subjects/math/tests/js/*.test.mjs subjects/bel-high/tests/js/*.test.mjs subjects/math-contest/tests/js/*.test.mjs
 ```

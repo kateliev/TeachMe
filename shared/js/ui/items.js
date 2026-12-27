@@ -8,6 +8,8 @@ import { cellsItem } from './cells.js';
  * mistake (see the `number` kind).
  * Any item (and any step of a `steps` item) may carry `figure`: SVG or HTML markup made by the subject's own code
  * (never text from the data), drawn under the question. Choice options may carry `optionFigures` the same way.
+ * A `choice` or `number` item (or step) may carry `tryHint`: after the first wrong answer the hint shows and the child
+ * tries once more (a right second answer counts as right, as with the `hints` of a number).
  */
 export function renderItem(item, root, done, t) {
   clear(root);
@@ -35,7 +37,7 @@ function figureBox(markup, cls = 'figure') {
   return d;
 }
 
-function choiceBlock(c, root, onPick, { highlight } = {}) {
+function choiceBlock(c, root, onPick, { highlight, t } = {}) {
   root.append(h('p', { class: 'prompt' }, c.question));
   const f = figureBox(c.figure);
   if (f) root.append(f);
@@ -44,10 +46,22 @@ function choiceBlock(c, root, onPick, { highlight } = {}) {
   const figs = c.optionFigures;
   const wide = !figs && (c.optionStyle === 'sentence' || c.options.some((o) => o.length > 22));
   const box = h('div', { class: `options${wide ? ' wide' : ''}${figs ? ' figures' : ''}`, role: 'group' });
+  const hintBox = c.tryHint ? h('p', { class: 'try-hint', role: 'status', 'aria-live': 'polite', hidden: true }) : null;
+  let retried = false;
   const btns = c.options.map((o, i) => h('button', {
     class: `option md-state${c.optionStyle === 'emoji' ? ' emoji' : ''}${c.optionStyle === 'mark' ? ' mark' : ''}`, lang: 'bg',
     'aria-label': figs ? o : null,
     onclick: () => {
+      if (i !== c.answer && hintBox && !retried) {
+        // the first wrong pick: this option is out, the hint shows, one more try
+        retried = true;
+        btns[i].disabled = true;
+        btns[i].classList.add('wrong');
+        hintBox.replaceChildren(icon('lightbulb'), ' ', c.tryHint, t ? ` ${t('fb.tryAgain')}` : '');
+        hintBox.hidden = false;
+        return;
+      }
+      if (hintBox) hintBox.hidden = true;
       btns.forEach((b) => { b.disabled = true; });
       btns[c.answer].classList.add('right');
       if (i !== c.answer) btns[i].classList.add('wrong');
@@ -58,6 +72,7 @@ function choiceBlock(c, root, onPick, { highlight } = {}) {
   }, figs ? figureBox(figs[i], 'option-figure') : o));
   box.append(...btns);
   root.append(box);
+  if (hintBox) root.append(hintBox);
 }
 
 /**
@@ -94,7 +109,7 @@ function numberBlock(c, root, onAnswer, t) {
   };
   const finish = () => {
     const right = val === want;
-    const hint = right ? null : c.hints?.[val] || null;
+    const hint = right ? null : c.hints?.[val] || c.tryHint || null;
     if (!right && hint && !retried) {
       retried = true;
       clearNext = true;
@@ -128,8 +143,8 @@ function numberBlock(c, root, onAnswer, t) {
 }
 
 const RENDER = {
-  choice(item, root, done) {
-    choiceBlock(item, root, (ok, ans) => done({ correct: ok, answer: ans }));
+  choice(item, root, done, t) {
+    choiceBlock(item, root, (ok, ans) => done({ correct: ok, answer: ans }), { t });
   },
 
   number(item, root, done, t) {
@@ -156,7 +171,7 @@ const RENDER = {
         else done({ correct: true, answer: answers.join(' · ') });
       };
       if (s.kind === 'number') numberBlock(s, box, next, t);
-      else choiceBlock(s, box, (ok, ans) => next(ok, ans));
+      else choiceBlock(s, box, (ok, ans) => next(ok, ans), { t });
     };
     run(0);
   },
