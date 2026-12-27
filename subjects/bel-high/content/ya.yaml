@@ -1,0 +1,49 @@
+# Променливо Я (VI клас). Every pair has a form with Я and a related form with Е; [ ] marks the changing vowel.
+#   why: why the second form has Е — next (в следващата сричка има е, и или мека съгласна) | unstressed (неударена)
+#   exceptions: forms that keep Я although the next syllable has е (the rule does not apply).
+# Written for TeachMe. Drafted by the agent; the owner checks every entry (verified). See REVIEW.md.
+pairs:
+  - {id: y01, ya: "б[я]л", e: "б[е]ли", why: next, verified: false}
+  - {id: y02, ya: "хл[я]б", e: "хл[е]бар", why: unstressed, verified: false}
+  - {id: y03, ya: "мл[я]ко", e: "мл[е]чен", why: next, verified: false}
+  - {id: y04, ya: "ц[я]л", e: "ц[е]ли", why: next, verified: false}
+  - {id: y05, ya: "т[я]ло", e: "т[е]ла", why: unstressed, verified: false}
+  - {id: y06, ya: "м[я]сто", e: "м[е]ста", why: unstressed, verified: false}
+  - {id: y07, ya: "зв[я]р", e: "зв[е]рове", why: unstressed, verified: false}
+  - {id: y08, ya: "гол[я]м", e: "гол[е]ми", why: next, verified: false}
+  - {id: y09, ya: "сн[я]г", e: "сн[е]жен", why: next, verified: false}
+  - {id: y10, ya: "л[я]то", e: "л[е]тен", why: next, verified: false}
+  - {id: y11, ya: "в[я]ра", e: "в[е]рен", why: next, verified: false}
+  - {id: y12, ya: "с[я]нка", e: "с[е]нки", why: next, verified: false}
+  - {id: y13, ya: "бр[я]г", e: "бр[е]гове", why: unstressed, verified: false}
+  - {id: y14, ya: "гр[я]х", e: "гр[е]шен", why: next, verified: false}
+  - {id: y15, ya: "в[я]тър", e: "в[е]трове", why: unstressed, verified: false}
+  - {id: y16, ya: "см[я]х", e: "см[е]шен", why: next, verified: false}
+  - {id: y17, ya: "л[я]в", e: "л[е]ви", why: next, verified: false}
+  - {id: y18, ya: "б[я]гам", e: "б[е]гач", why: unstressed, verified: false}
+  - {id: y19, ya: "м[я]рка", e: "м[е]рки", why: next, verified: false}
+  - {id: y20, ya: "цв[я]т", e: "цв[е]тен", why: next, verified: false}
+  - {id: y21, ya: "т[я]сно", e: "т[е]сен", why: next, verified: false}
+  - {id: y22, ya: "об[я]д", e: "об[е]ди", why: next, verified: false}
+  - {id: y23, ya: "вид[я]л", e: "вид[е]ли", why: next, verified: false}
+  - {id: y24, ya: "жив[я]л", e: "жив[е]ли", why: next, verified: false}
+  - {id: y25, ya: "върв[я]л", e: "върв[е]ли", why: next, verified: false}
+  - {id: y26, ya: "п[я]л", e: "п[е]ли", why: next, verified: false}
+  - {id: y27, ya: "пр[я]сно", e: "пр[е]сен", why: next, verified: false}
+  - {id: y28, ya: "гн[я]в", e: "гн[е]вен", why: next, verified: false}
+  - {id: y29, ya: "б[я]х", e: "б[е]ше", why: next, verified: false}
+  - {id: y30, ya: "с[я]дам", e: "с[е]дя", why: unstressed, verified: false}
+  - {id: y31, ya: "б[я]ла", e: "б[е]лота", why: unstressed, verified: false}
+  - {id: y32, ya: "гол[я]ма", e: "гол[е]мина", why: unstressed, verified: false}
+  - {id: y34, ya: "лет[я]л", e: "лет[е]ли", why: next, verified: false}
+  - {id: y35, ya: "вид[я]н", e: "вид[е]ни", why: next, verified: false}
+
+exceptions:
+  - {id: x01, word: "вид[я]хме", base: видях, verified: false}
+  - {id: x02, word: "вид[я]хте", base: видях, verified: false}
+  - {id: x03, word: "б[я]хме", base: бях, verified: false}
+  - {id: x04, word: "б[я]хте", base: бях, verified: false}
+  - {id: x05, word: "върв[я]хме", base: вървях, verified: false}
+  - {id: x06, word: "жив[я]хте", base: живях, verified: false}
+  - {id: x07, word: "лет[я]хме", base: летях, verified: false}
+  - {id: x08, word: "сед[я]хме", base: седях, verified: false}

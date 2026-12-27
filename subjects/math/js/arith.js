@@ -7,7 +7,7 @@ export const SYM = { '+': '+', '-': '−', '*': '·', '/': ':' };
 export const OPS = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b };
 
 /** Bulgarian number format: a space between thousands only from 5 digits up (10 000), none below. */
-export const num = (n) => (Math.abs(n) >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(n));
+export const num = (n) => (n < 0 ? '−' : '') + (Math.abs(n) >= 10000 ? String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : String(Math.abs(n)));
 
 /** "7 + 5", "(12 − 4) · 3" from tokens. */
 export function fmt(tokens) {

@@ -1,9 +1,33 @@
-# Български език, VIII клас (гимназия) — plan
+# Български език, V–XII клас — plan (grades V, VI and VIII so far)
 
 Owner: Vassil (final reviewer). Same rules as `subjects/bel/PLAN.md` (generated items, unlock rule, mastery, lesson
 composer, "extend by data") and `CLAUDE.md`. This file holds only what is different for the high-school grades.
 
-## 0. Goal and scope
+## Grade V (added 2026-12-27) ✅ draft
+
+All 16 topics of `up_v_bge.pdf` (curriculum `grade-5.yaml`, 25 skills) plus the plan of a text from the communication
+hours; 8 lessons (`lessons/g5-*.md`, topics 1–2, 3–4, 5–6, 7–8, 9 and 14, 10–11, 12–13, 15–16). Content in
+`content/g5_*.yaml` (общуване, текстове, лексика, морфеми и правопис, части на речта, местоимения, глаголи, части на
+изречението); the text kinds reuse the fragments of `science.yaml`. Games in `js/games/grade5.js` (Речева ситуация,
+Речев етикет, Логическо ударение, Тема и план, Подреди плана, Значение на думата, Граматично значение, Морфеми, Част на
+речта, Какво е местоимението, Лице и число, Спрежение, Част на изречението, Пълен или кратък член) and grade-V modes in
+the grade-VI games with the same id (Намери думите, Подреди, Как се пише, Вярно или не, Грешната дума, Правилната форма,
+Глаголни форми, Глаголно време, Кое време подхожда, Вид текст); `games/index.js` merges games with the same id. Every
+grade-V skill has ≥ 3 games. Grade VI now builds on grade V (its first skills require grade-V skills; описание,
+повествование, разсъждение moved to grade V). Not done: dialogue, introducing oneself and the answer to a life question —
+they need a teacher. Doubts: REVIEW.md, section "Grade V".
+
+## Grade VI (added 2026-12-27) ✅ draft
+
+All 15 topics of `up_vi_bge.pdf` (curriculum `grade-6.yaml`, 19 skills), 8 lessons (`lessons/g6-*.md`), content in
+`pronouns.yaml`, `ya.yaml`, `verbs.yaml`, `wordclass.yaml`, `science.yaml` and new sentences in `simple.yaml`
+(междуметия, еднородни части with `hom`). Games in `js/games/grade6.js` (Теза, аргумент, извод; Вид текст; Урочна
+статия; Заглавие и теза; За какво е; Род и число; Правилната форма; Я или е; Глаголни форми; Глаголно време; Кое
+време подхожда; Каква е думата; Със съюз или без; Намери думите; Подреди; Как се пише; Вярно или не; Грешната дума)
+plus the comma games for еднородни части, междуметия and the compound sentence. Every grade-VI skill has ≥ 3 games.
+Not done: the communication topics (отговор на научен въпрос, обява и покана) — they need a teacher. Doubts: REVIEW.md.
+
+## 0. Goal and scope (grade VIII)
 
 - **Now:** the language component ("компонент Български език") of grade VIII, **first term** (първи срок), plus the
   complex sentence and its punctuation, which the owner asked for now (in the programme it is topic 9, usually taught

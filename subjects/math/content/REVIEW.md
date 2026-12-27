@@ -57,3 +57,26 @@ child chooses the right one of three); pictures fading with the level; the writt
 - **Area units** are in `units.yaml` (`quantity: area`, grade 4).
 - Few different items (`FEW_ITEMS`): the circle, the six solids, the parts of a cube.
 - **Not built for grade IV yet:** a printable sheet; the calculator line of the programme.
+
+## Grade V (added 2026-12-27)
+
+- **Units** are written in Latin letters from grade V (cm, mm, dm, m, km, cm², m², cm³, dm³, km/h, h, min, kg, €), as
+  the programme says. The words of grades I–IV stay in Cyrillic.
+- **Mixed numbers** are written „2 1/3“ (with a no-break space); improper results are shown as mixed numbers in the
+  choices, and typed as the numerator over the reduced denominator.
+- **Word problems** of grade V are frames in `js/games/grade5.js` (НОД, НОК, част от число, процент, скорост, лице,
+  повърхнина, обем), not templates of `problems.yaml`. Please read them; prices are in euro.
+- **Quadrilaterals on squared paper**: the parallelogram is never a rhombus by chance; the triangle's height may lie
+  outside it (the explanation says so).
+- **Задачи за движение**: walkers up to 6 km/h, cyclists up to 30 km/h, cars and trains above.
+
+## Grade VI (added 2026-12-27)
+
+The grade-VI items are made in `js/games/grade6.js` (no new YAML): word problems for equations (намислено число,
+три последователни числа, „k пъти повече“, обиколка на правоъгълник, билети, възрасти), for proportions (ябълки,
+бензин, машина, брашно; работници, скорост, тетрадки), situations for negative numbers (температура, морско равнище,
+етаж, точки, цена), experiments for probability (зарче, торба с топчета, карти, монета), the bar charts (книжарница,
+паралелки, валежи) and the true/false statements on polygons, circles and solids. Please read a few dozen of each in
+the app (topic lessons on the Теми screen). Doubts:
+- „Отговорът е правдоподобен“: the wrong answers shown are a negative or a fractional count.
+- Real objects for the solids: шестостенен молив as a prism, стъклената пирамида пред Лувъра as a regular pyramid.

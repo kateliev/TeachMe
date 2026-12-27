@@ -25,8 +25,12 @@ CONTENT = ROOT / "content"
 LICENSE = "TeachMe, Математика: data. CC BY-NC-SA 4.0 (see LICENSE-CONTENT)."
 
 AREAS = {"Числа", "Геометрични фигури и тела", "Измерване", "Моделиране"}
+# Grades V–VII name their areas differently (the expected results of the grade-VI programme).
+AREAS_6 = {"Числа. Алгебра", "Фигури и тела", "Функции. Измерване", "Логически знания",
+           "Елементи от вероятности и статистика", "Моделиране"}
 PARAM_KEYS = {"max", "ops", "cross", "tens", "table", "factors", "digits", "steps", "kinds", "units", "coins",
-              "shapes", "minutes", "parts", "measure"}
+              "shapes", "minutes", "parts", "measure",
+              "min", "dens", "exps"}   # grade VI: negative numbers, denominators of fractions, biggest exponent
 # The relations js/problems.js knows (keep in step with KINDS there; the JS tests check it the other way).
 KINDS = {"join", "take", "compare_diff", "more", "less", "more_total", "less_total", "more_less_sum",
          "times_more", "times_less", "times_total", "groups", "share", "groups_plus",
@@ -113,8 +117,9 @@ def check_content(c: dict, skills: dict) -> list[str]:
     mistakes = set(c["mistakes"]["mistakes"])
     templates = c["problems"]["templates"]
     for s in skills.values():
-        if s.get("area") not in AREAS:
-            errs.append(f"{s['id']}: area must be one of {sorted(AREAS)}")
+        areas = AREAS if s["grade"] <= 4 else AREAS_6
+        if s.get("area") not in areas:
+            errs.append(f"{s['id']}: area must be one of {sorted(areas)}")
         p = s.get("params", {})
         extra = set(p) - PARAM_KEYS
         if extra:

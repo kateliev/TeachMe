@@ -17,10 +17,11 @@ const c = makeContent(JSON.parse(readFileSync(new URL('data/content.json', root)
 const skills = makeSkills(curriculum, { baseTerms: BASE_TERMS });
 const N = Number(process.env.BELH_N || 300);
 
-// Skills whose content is not written yet (first-term topics 1–6, see PLAN.md). Remove a line when its games come.
-export const NO_GAMES_YET = new Set(skills.list.filter((s) => !s.id.startsWith('g8.punct') && !s.id.startsWith('g8.syn')).map((s) => s.id));
+// Skills whose content is not written yet (grade VIII topics 1–6, see PLAN.md). Remove a line when its games come.
+export const NO_GAMES_YET = new Set(skills.list.filter((s) => s.grade === 8 && !s.id.startsWith('g8.punct') && !s.id.startsWith('g8.syn')).map((s) => s.id));
 
-const textOf = (it) => [it.question, it.display, ...(it.options || []), it.explain, ...(it.bins || []), ...(it.cards || []).map((x) => x.text), ...(it.tokens || [])].filter(Boolean).join(' ');
+const textOf = (it) => [it.question, it.display, ...(it.options || []), it.explain, ...(it.bins || []), ...(it.cards || []).map((x) => x.text), ...(it.tokens || []),
+  ...Object.values(it.fixes || {})].filter(Boolean).join(' ');
 
 function checkItem(it, where) {
   assert.ok(it.key, `${where}: no key`);
@@ -37,6 +38,14 @@ function checkItem(it, where) {
     assert.ok(it.bins.length >= 2, `${where}: bins`);
     it.bins.forEach((b, i) => assert.ok(it.cards.some((x) => x.bin === i), `${where}: empty bin ${b}`));
     assert.equal(new Set(it.cards.map((x) => x.text)).size, it.cards.length, `${where}: cards repeat`);
+  } else if (it.kind === 'tapword') {
+    assert.ok(it.tokens.length >= 2, `${where}: tokens`);
+    assert.ok(it.wrong.every((i) => i >= 0 && i < it.tokens.length), `${where}: bad index`);
+    assert.ok(it.wrong.length >= 1 || it.allowNone, `${where}: nothing to tap`);
+    if (it.layout === 'list') assert.equal(new Set(it.tokens).size, it.tokens.length, `${where}: lines repeat`);
+  } else if (it.kind === 'order') {
+    assert.equal(new Set(it.items).size, it.items.length, `${where}: items repeat`);
+    assert.deepEqual(it.items.slice().sort(), it.answer.slice().sort(), `${where}: items and answer differ`);
   } else assert.fail(`${where}: unknown kind ${it.kind}`);
 }
 
@@ -93,6 +102,17 @@ test('a topic lesson of the syntax topic has ten items from several games', () =
   const ses = composeSession({ skills, registry, data: { c }, progress, profile: { grade: 8, reachedOrder: 0 }, rng: makeRng(5), now: Date.now(), kind: 'topic', n: 10, focus: tp.skills });
   assert.equal(ses.items.length, 10);
   assert.ok(new Set(ses.items.map((i) => i.game)).size >= 3);
+});
+
+test('a topic lesson of every grade-V and grade-VI topic has ten items from several games', () => {
+  for (const tp of skills.topics.filter((t) => t.grade === 5 || t.grade === 6)) {
+    const progress = newProgress();
+    progress.opened = tp.skills.slice();
+    const ses = composeSession({ skills, registry, data: { c }, progress, profile: { grade: tp.grade, reachedOrder: 0 }, rng: makeRng(9), now: Date.now(), kind: 'topic', n: 10, focus: tp.skills });
+    assert.equal(ses.items.length, 10, tp.id);
+    assert.ok(new Set(ses.items.map((i) => i.game)).size >= 3, `${tp.id}: games ${new Set(ses.items.map((i) => i.game))}`);
+    assert.ok(ses.items.every((i) => tp.skills.includes(i.skill)), `${tp.id}: an item from another topic`);
+  }
 });
 
 test('the game list is complete', () => {

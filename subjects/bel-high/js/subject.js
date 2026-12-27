@@ -1,4 +1,4 @@
-/*! TeachMe — Български език (гимназия) · the subject module for the shared app shell · PolyForm Noncommercial 1.0.0 */
+/*! TeachMe — Български език (V–XII клас) · the subject module for the shared app shell · PolyForm Noncommercial 1.0.0 */
 // See shared/js/app/shell.js for what a subject module provides.
 import { makeSkills } from '../../../shared/js/core/skills.js';
 import { makeContent } from './data.js';

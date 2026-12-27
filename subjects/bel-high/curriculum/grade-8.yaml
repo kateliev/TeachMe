@@ -94,7 +94,7 @@ skills:
     quote: "Спазва изучените книжовни езикови правила."
     page: 2
     terms: [езикова норма]
-    requires: [g8.lang.norms]
+    requires: [g8.lang.norms, g6.syn.homogeneous]
     order: 5
     topic: g8.t1
     content: [simple, punctuation]
@@ -242,7 +242,7 @@ skills:
     quote: "Използва уместно различни синтактични конструкции според целта на общуване."
     page: 3
     terms: [сложно съчинено изречение]
-    requires: []
+    requires: [g6.syn.compound]
     order: 18
     topic: g8.t9
     content: [sentences, punctuation]
@@ -356,11 +356,7 @@ terms:
   - term: електронно писмо
     definition_bg: "Писмо, изпратено по електронна поща (имейл). Има тема, обръщение, основен текст, заключителна формула и подпис."
     example: "Тема: Въпрос за домашната работа"
-  # terms of grade VII that the first-term skills use (not new in VIII)
-  - term: сложно съчинено изречение
-    official: false
-    definition_bg: "(VII клас) Сложно изречение от равноправни прости изречения, свързани със съчинителни съюзи (и, а, но, или, та…) или без съюз."
-    example: "Валеше дъжд, но ние излязохме."
+  # terms of grade VII that the first-term skills use (not new in VIII); „сложно съчинено изречение“ is in grade-6.yaml
   - term: сложно съставно изречение
     official: false
     definition_bg: "(VII клас) Сложно изречение от главно и едно или повече подчинени изречения; подчиненото зависи от главното и отговаря на въпрос от него."

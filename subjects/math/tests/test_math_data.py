@@ -28,11 +28,13 @@ def test_content_has_no_problems():
     assert build.check_content(CONTENT, SKILLS) == []
 
 
-def test_four_grades_and_every_area():
-    assert [g["grade"] for g in GRADES] == [1, 2, 3, 4]
+def test_grades_and_every_area():
+    assert [g["grade"] for g in GRADES] == [1, 2, 3, 4, 5, 6]
     for g in (1, 2, 3, 4):
         areas = {s["area"] for s in SKILLS.values() if s["grade"] == g}
         assert areas == build.AREAS, g
+    for g in (5, 6):
+        assert {s["area"] for s in SKILLS.values() if s["grade"] == g} == build.AREAS_6, g
 
 
 def test_every_skill_has_quote_page_terms_and_params_where_numbers_matter():

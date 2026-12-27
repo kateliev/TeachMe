@@ -1,0 +1,90 @@
+# Grade V, topics 9 and 14: parts of speech (изменяеми и неизменяеми), adverbs and prepositions and their spelling.
+# pos: noun, adj, num, pron, verb (изменяеми); adv, prep (неизменяеми, учени в V клас). The owner checks every entry.
+words:
+  - {id: n1, verified: false, word: "прозорец", pos: noun}
+  - {id: n2, verified: false, word: "радост", pos: noun}
+  - {id: n3, verified: false, word: "планина", pos: noun}
+  - {id: n4, verified: false, word: "дете", pos: noun}
+  - {id: n5, verified: false, word: "приятелство", pos: noun}
+  - {id: n6, verified: false, word: "учителка", pos: noun}
+  - {id: j1, verified: false, word: "зелен", pos: adj}
+  - {id: j2, verified: false, word: "весела", pos: adj}
+  - {id: j3, verified: false, word: "дървено", pos: adj}
+  - {id: j4, verified: false, word: "интересни", pos: adj}
+  - {id: j5, verified: false, word: "смел", pos: adj}
+  - {id: j6, verified: false, word: "зимен", pos: adj}
+  - {id: u1, verified: false, word: "пет", pos: num}
+  - {id: u2, verified: false, word: "третият", pos: num}
+  - {id: u3, verified: false, word: "двама", pos: num}
+  - {id: u4, verified: false, word: "стотина", pos: num}
+  - {id: u5, verified: false, word: "първа", pos: num}
+  - {id: u6, verified: false, word: "десет", pos: num}
+  - {id: r1, verified: false, word: "аз", pos: pron}
+  - {id: r2, verified: false, word: "негов", pos: pron}
+  - {id: r3, verified: false, word: "ние", pos: pron}
+  - {id: r4, verified: false, word: "твоя", pos: pron}
+  - {id: r5, verified: false, word: "тя", pos: pron}
+  - {id: r6, verified: false, word: "себе си", pos: pron}
+  - {id: v1, verified: false, word: "пиша", pos: verb}
+  - {id: v2, verified: false, word: "тичаше", pos: verb}
+  - {id: v3, verified: false, word: "ще дойдат", pos: verb}
+  - {id: v4, verified: false, word: "говорим", pos: verb}
+  - {id: v5, verified: false, word: "прочетох", pos: verb}
+  - {id: v6, verified: false, word: "рисува", pos: verb}
+  - {id: a1, verified: false, word: "бързо", pos: adv}
+  - {id: a2, verified: false, word: "вчера", pos: adv}
+  - {id: a3, verified: false, word: "тук", pos: adv}
+  - {id: a4, verified: false, word: "много", pos: adv}
+  - {id: a5, verified: false, word: "наляво", pos: adv}
+  - {id: a6, verified: false, word: "тихо", pos: adv}
+  - {id: a7, verified: false, word: "утре", pos: adv}
+  - {id: a8, verified: false, word: "отдавна", pos: adv}
+  - {id: p1, verified: false, word: "на", pos: prep}
+  - {id: p2, verified: false, word: "под", pos: prep}
+  - {id: p3, verified: false, word: "със", pos: prep}
+  - {id: p4, verified: false, word: "през", pos: prep}
+  - {id: p5, verified: false, word: "до", pos: prep}
+  - {id: p6, verified: false, word: "между", pos: prep}
+  - {id: p7, verified: false, word: "без", pos: prep}
+  - {id: p8, verified: false, word: "за", pos: prep}
+
+# sentences with their words tagged (each tagged word stands once in the sentence)
+sentences:
+  - {id: s1, verified: false, text: "Малкото коте спи спокойно на стола.", tags: {коте: noun, стола: noun, Малкото: adj, спи: verb, спокойно: adv, на: prep}}
+  - {id: s2, verified: false, text: "Вчера трима ученици прочетоха интересна книга.", tags: {ученици: noun, книга: noun, интересна: adj, трима: num, прочетоха: verb, Вчера: adv}}
+  - {id: s3, verified: false, text: "Ние бързо тръгнахме към старата гара.", tags: {Ние: pron, гара: noun, старата: adj, тръгнахме: verb, бързо: adv, към: prep}}
+  - {id: s4, verified: false, text: "Под високия бор растат пет гъби.", tags: {бор: noun, гъби: noun, високия: adj, пет: num, растат: verb, Под: prep}}
+  - {id: s5, verified: false, text: "Тя пее тихо в хора на училището.", tags: {Тя: pron, хора: noun, училището: noun, пее: verb, тихо: adv, в: prep, на: prep}}
+  - {id: s6, verified: false, text: "Утре първият урок започва в осем.", tags: {урок: noun, първият: num, осем: num, започва: verb, Утре: adv, в: prep}}
+  - {id: s7, verified: false, text: "Дядо ми разказа смешна история за кучето.", tags: {Дядо: noun, история: noun, кучето: noun, смешна: adj, ми: pron, разказа: verb, за: prep}}
+  - {id: s8, verified: false, text: "Децата тичаха весело из зелената ливада.", tags: {Децата: noun, ливада: noun, зелената: adj, тичаха: verb, весело: adv, из: prep}}
+  - {id: s9, verified: false, text: "Аз отдавна чакам второто писмо от братовчед си.", tags: {Аз: pron, писмо: noun, братовчед: noun, второто: num, чакам: verb, отдавна: adv, от: prep}}
+  - {id: s10, verified: false, text: "Над града летяха много щъркели.", tags: {града: noun, щъркели: noun, летяха: verb, много: adv, Над: prep}}
+  - {id: s11, verified: false, text: "Сестра ми рисува красиви цветя с акварел.", tags: {Сестра: noun, цветя: noun, акварел: noun, красиви: adj, ми: pron, рисува: verb, с: prep}}
+  - {id: s12, verified: false, text: "Двамата приятели се разходиха бавно край реката.", tags: {приятели: noun, реката: noun, Двамата: num, разходиха: verb, бавно: adv, край: prep}}
+
+# spelling of adverbs: together or apart
+adv_spelling:
+  - {id: z1, verified: false, right: "вкъщи", wrong: ["в къщи"], rule: "Наречието „вкъщи“ (къде? — у дома) се пише слято."}
+  - {id: z2, verified: false, right: "наляво", wrong: ["на ляво"], rule: "Наречието „наляво“ се пише слято."}
+  - {id: z3, verified: false, right: "отгоре", wrong: ["от горе"], rule: "Наречието „отгоре“ се пише слято."}
+  - {id: z4, verified: false, right: "наистина", wrong: ["на истина"], rule: "Наречието „наистина“ се пише слято."}
+  - {id: z5, verified: false, right: "отдавна", wrong: ["от давна"], rule: "Наречието „отдавна“ се пише слято."}
+  - {id: z6, verified: false, right: "веднага", wrong: ["в една га", "вед нага"], rule: "Наречието „веднага“ се пише слято."}
+  - {id: z7, verified: false, right: "изведнъж", wrong: ["из веднъж"], rule: "Наречието „изведнъж“ се пише слято."}
+  - {id: z8, verified: false, right: "понякога", wrong: ["по някога"], rule: "Наречието „понякога“ се пише слято."}
+  - {id: z9, verified: false, right: "напред", wrong: ["на пред"], rule: "Наречието „напред“ се пише слято."}
+  - {id: z10, verified: false, right: "надясно", wrong: ["на дясно"], rule: "Наречието „надясно“ се пише слято."}
+  - {id: z11, verified: false, right: "отляво", wrong: ["от ляво"], rule: "Наречието „отляво“ се пише слято."}
+  - {id: z12, verified: false, right: "насреща", wrong: ["на среща"], rule: "Наречието „насреща“ се пише слято."}
+
+# в/във, с/със: the preposition before the next word
+prep_forms:
+  - {id: q1, verified: false, text: "Ще се видим ___ вторник.", right: "във", wrong: "в", rule: "Пред дума, която започва с в или ф, пишем „във“."}
+  - {id: q2, verified: false, text: "Отидох на кино ___ сестра си.", right: "със", wrong: "с", rule: "Пред дума, която започва със с или з, пишем „със“."}
+  - {id: q3, verified: false, text: "Живеем ___ голям град.", right: "в", wrong: "във", rule: "Пред други звукове пишем „в“."}
+  - {id: q4, verified: false, text: "Пиша ___ молив.", right: "с", wrong: "със", rule: "Пред други звукове пишем „с“."}
+  - {id: q6, verified: false, text: "Играхме ___ Захари в парка.", right: "със", wrong: "с", rule: "Пред дума, която започва със з, пишем „със“."}
+  - {id: q7, verified: false, text: "Работя ___ фабрика за играчки.", right: "във", wrong: "в", rule: "Пред дума, която започва с ф, пишем „във“."}
+  - {id: q8, verified: false, text: "Разходихме се ___ гората.", right: "в", wrong: "във", rule: "Пред г пишем „в“."}
+  - {id: q9, verified: false, text: "Ям супа ___ лъжица.", right: "с", wrong: "със", rule: "Пред л пишем „с“."}

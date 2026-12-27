@@ -14,7 +14,8 @@ each time from data, so they cannot be learnt by heart.
 | Subject | Grades | State |
 |---|---|---|
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–IV | playable; the word bank and the grade-IV data are a draft waiting for review |
-| [Математика](subjects/math/) | I–IV | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
+| [Математика](subjects/math/) | I–VI | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
+| [Български език · V–XII клас](subjects/bel-high/) | V, VI, VIII | playable draft; lessons per topic and exercises from sentence banks (grades V and VI: all topics; grade VIII: the complex sentence and punctuation) |
 | [Състезателна математика](subjects/math-contest/) | III | playable draft; methods for contest problems, **not** tied to the МОН programme |
 
 **Български език** trains the language part of the programme: sounds and letters, syllables, spelling,

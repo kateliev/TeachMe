@@ -1,0 +1,138 @@
+# Grade V, topics 5–6: lexical and grammatical meaning, words with several meanings, direct and figurative meaning,
+# homonyms, synonyms, antonyms. Meanings are our own short wording, not copied from a dictionary.
+# The owner checks every entry (verified: false).
+# gram: a word form, its part of speech and its grammatical meaning; wrong: grammatical meanings that do not fit.
+gram:
+  - {id: g1, verified: false, word: "книгите", pos: "съществително име", right: "женски род, множествено число, членувана форма", wrong: ["женски род, единствено число, членувана форма", "мъжки род, множествено число, нечленувана форма"]}
+  - {id: g2, verified: false, word: "столът", pos: "съществително име", right: "мъжки род, единствено число, пълен член", wrong: ["мъжки род, единствено число, кратък член", "мъжки род, множествено число, членувана форма"]}
+  - {id: g3, verified: false, word: "морета", pos: "съществително име", right: "среден род, множествено число, нечленувана форма", wrong: ["среден род, единствено число, нечленувана форма", "женски род, множествено число, членувана форма"]}
+  - {id: g4, verified: false, word: "високата", pos: "прилагателно име", right: "женски род, единствено число, членувана форма", wrong: ["женски род, множествено число, членувана форма", "среден род, единствено число, нечленувана форма"]}
+  - {id: g5, verified: false, word: "зелени", pos: "прилагателно име", right: "множествено число, нечленувана форма", wrong: ["мъжки род, единствено число, нечленувана форма", "множествено число, членувана форма"]}
+  - {id: g6, verified: false, word: "пишем", pos: "глагол", right: "1 лице, множествено число, сегашно време", wrong: ["3 лице, множествено число, сегашно време", "1 лице, единствено число, сегашно време"]}
+  - {id: g7, verified: false, word: "четеш", pos: "глагол", right: "2 лице, единствено число, сегашно време", wrong: ["3 лице, единствено число, сегашно време", "2 лице, множествено число, сегашно време"]}
+  - {id: g8, verified: false, word: "ще играят", pos: "глагол", right: "3 лице, множествено число, бъдеще време", wrong: ["3 лице, множествено число, сегашно време", "1 лице, множествено число, бъдеще време"]}
+  - {id: g9, verified: false, word: "детето", pos: "съществително име", right: "среден род, единствено число, членувана форма", wrong: ["среден род, множествено число, членувана форма", "мъжки род, единствено число, членувана форма"]}
+  - {id: g10, verified: false, word: "ученика", pos: "съществително име", right: "мъжки род, единствено число, кратък член", wrong: ["мъжки род, единствено число, пълен член", "мъжки род, множествено число, нечленувана форма"]}
+  - {id: g11, verified: false, word: "малкото", pos: "прилагателно име", right: "среден род, единствено число, членувана форма", wrong: ["среден род, множествено число, членувана форма", "мъжки род, единствено число, кратък член"]}
+  - {id: g12, verified: false, word: "рисуваш", pos: "глагол", right: "2 лице, единствено число, сегашно време", wrong: ["1 лице, единствено число, сегашно време", "2 лице, множествено число, сегашно време"]}
+  - {id: g13, verified: false, word: "третият", pos: "числително име", right: "мъжки род, единствено число, пълен член", wrong: ["мъжки род, единствено число, кратък член", "женски род, единствено число, членувана форма"]}
+  - {id: g14, verified: false, word: "градове", pos: "съществително име", right: "мъжки род, множествено число, нечленувана форма", wrong: ["мъжки род, единствено число, нечленувана форма", "мъжки род, множествено число, членувана форма"]}
+
+# lexical meaning: our own short definitions
+lex:
+  - {id: x1, verified: false, word: "библиотека", right: "място, където се пазят и се заемат книги", wrong: ["магазин за тетрадки", "стая за спорт"]}
+  - {id: x2, verified: false, word: "летище", right: "място, откъдето излитат и където кацат самолети", wrong: ["място, където спират влаковете", "голяма поляна за летен отдих"]}
+  - {id: x3, verified: false, word: "пустиня", right: "суха местност с много пясък и малко растения", wrong: ["голяма гора с високи дървета", "празна стая без мебели"]}
+  - {id: x4, verified: false, word: "речник", right: "книга, в която думите са подредени по азбучен ред и обяснени", wrong: ["човек, който говори много", "тетрадка за домашни"]}
+  - {id: x5, verified: false, word: "пристанище", right: "място на брега, където спират кораби", wrong: ["място за паркиране на коли", "спирка на автобус"]}
+  - {id: x6, verified: false, word: "смел", right: "който не се страхува", wrong: ["който обича да се смее", "който е много висок"]}
+  - {id: x7, verified: false, word: "трудолюбив", right: "който обича да работи и работи много", wrong: ["който е много уморен", "който работи трудно"]}
+  - {id: x8, verified: false, word: "архитект", right: "човек, който проектира сгради", wrong: ["човек, който строи пътища", "човек, който рисува портрети"]}
+  - {id: x9, verified: false, word: "отбор", right: "група хора, които играят или работят заедно", wrong: ["избор на най-доброто", "голям магазин"]}
+  - {id: x10, verified: false, word: "шепна", right: "говоря много тихо", wrong: ["говоря много бързо", "пея силно"]}
+
+# words with several meanings: each meaning with a sentence of its own (the word stands once in the sentence)
+poly:
+  - id: p1
+    verified: false
+    word: крак
+    senses:
+      - {m: "част от тялото на човек или животно", s: "Котето си нарани крака.", form: "крака"}
+      - {m: "долна част, на която стои предмет", s: "Единият крак на масата се клати.", form: "крак"}
+  - id: p2
+    verified: false
+    word: глава
+    senses:
+      - {m: "горната част на тялото с лицето", s: "Боли ме главата.", form: "главата"}
+      - {m: "част от книга", s: "Прочетох първата глава от романа.", form: "глава"}
+      - {m: "ръководител, най-важният човек", s: "Дядо е глава на семейството.", form: "глава"}
+  - id: p3
+    verified: false
+    word: дръжка
+    senses:
+      - {m: "част, за която хващаме предмет", s: "Дръжката на чашата се счупи.", form: "Дръжката"}
+      - {m: "част на врата, с която я отваряме", s: "Натисни дръжката на вратата.", form: "дръжката"}
+  - id: p4
+    verified: false
+    word: език
+    senses:
+      - {m: "орган в устата", s: "Изгорих си езика с чая.", form: "езика"}
+      - {m: "средство за общуване на един народ", s: "Сестра ми учи испански език.", form: "език"}
+  - id: p5
+    verified: false
+    word: ключ
+    senses:
+      - {m: "предмет, с който се отключва", s: "Забравих ключа за вкъщи.", form: "ключа"}
+      - {m: "отговор, решение на задача", s: "Учителят ни даде ключа към задачите.", form: "ключа"}
+      - {m: "знак в началото на нотния ред", s: "Нарисувай сол ключ в тетрадката.", form: "ключ"}
+  - id: p6
+    verified: false
+    word: мишка
+    senses:
+      - {m: "малко животно гризач", s: "Котката гони една мишка.", form: "мишка"}
+      - {m: "уред, с който се работи на компютър", s: "Мишката на компютъра не работи.", form: "Мишката"}
+  - id: p7
+    verified: false
+    word: лист
+    senses:
+      - {m: "част от растение", s: "През есента всеки лист пожълтява.", form: "лист"}
+      - {m: "парче хартия", s: "Вземи чист лист за контролното.", form: "лист"}
+
+# direct (true) or figurative (false) meaning of the marked word in the sentence (the word stands once)
+figurative:
+  - {id: f1, verified: false, text: "Мама има златен пръстен.", word: "златен", direct: true}
+  - {id: f2, verified: false, text: "Баба има златно сърце.", word: "златно", direct: false}
+  - {id: f3, verified: false, text: "Водата в реката е студена.", word: "студена", direct: true}
+  - {id: f4, verified: false, text: "Той ме посрещна със студен поглед.", word: "студен", direct: false}
+  - {id: f5, verified: false, text: "Камъкът е тежък.", word: "тежък", direct: true}
+  - {id: f6, verified: false, text: "Имах тежък ден.", word: "тежък", direct: false}
+  - {id: f7, verified: false, text: "Ножът е остър.", word: "остър", direct: true}
+  - {id: f8, verified: false, text: "Тя има остър ум.", word: "остър", direct: false}
+  - {id: f9, verified: false, text: "Слънцето грее силно.", word: "грее", direct: true}
+  - {id: f10, verified: false, text: "Лицето на детето грее от радост.", word: "грее", direct: false}
+  - {id: f11, verified: false, text: "Котето е меко и пухкаво.", word: "меко", direct: true}
+  - {id: f12, verified: false, text: "Дядо има меко сърце.", word: "меко", direct: false}
+  - {id: f13, verified: false, text: "Огънят гори в камината.", word: "гори", direct: true}
+  - {id: f14, verified: false, text: "Сърцето ми гори от нетърпение.", word: "гори", direct: false}
+  - {id: f15, verified: false, text: "Чантата е празна.", word: "празна", direct: true}
+  - {id: f16, verified: false, text: "Това са празни приказки.", word: "празни", direct: false}
+
+# homonyms: the same word with two unrelated meanings, each with its sentence (the word stands once)
+homonyms:
+  - {id: h1, verified: false, word: "кола", a: {m: "автомобил", s: "Татко паркира колата пред блока."}, b: {m: "сладка газирана напитка", s: "Не пий толкова много кола."}}
+  - {id: h2, verified: false, word: "бор", a: {m: "иглолистно дърво", s: "Високият бор се люлее от вятъра."}, b: {m: "химичен елемент", s: "Борът е химичен елемент."}}
+  - {id: h3, verified: false, word: "град", a: {m: "голямо населено място", s: "Живеем в голям град."}, b: {m: "ледени зърна, които падат от небето", s: "Градът унищожи реколтата."}}
+  - {id: h5, verified: false, word: "рак", a: {m: "животно с щипки", s: "В реката видяхме рак."}, b: {m: "тежка болест", s: "Учените търсят лек за рака."}}
+  - {id: h6, verified: false, word: "мина", a: {m: "място, откъдето се вади руда или въглища", s: "Дядо работеше в мината."}, b: {m: "част от молива, която пише", s: "Мината на молива се счупи."}}
+  - {id: h7, verified: false, word: "лама", a: {m: "животно от Южна Америка", s: "В зоопарка видяхме лама."}, b: {m: "будистки монах", s: "Ламата се молеше в храма."}}
+  - {id: h8, verified: false, word: "брак", a: {m: "женитба, семейна връзка", s: "Бракът им е щастлив."}, b: {m: "развалена, негодна стока", s: "Тези обувки са брак."}}
+
+synonyms:
+  - {id: y1, verified: false, words: [хубав, красив, прекрасен]}
+  - {id: y2, verified: false, words: [бърз, пъргав, бързоног]}
+  - {id: y3, verified: false, words: [говоря, приказвам]}
+  - {id: y4, verified: false, words: [страх, уплаха, ужас]}
+  - {id: y5, verified: false, words: [приятел, другар]}
+  - {id: y6, verified: false, words: [малък, мъничък, дребен]}
+  - {id: y7, verified: false, words: [смел, храбър, безстрашен]}
+  - {id: y8, verified: false, words: [гледам, наблюдавам, съзерцавам]}
+  - {id: y9, verified: false, words: [умен, мъдър, разумен]}
+  - {id: y10, verified: false, words: [весел, радостен, жизнерадостен]}
+  - {id: y11, verified: false, words: [започвам, почвам]}
+  - {id: y12, verified: false, words: [тъжен, печален, унил]}
+
+antonyms:
+  - {id: a1, verified: false, a: висок, b: нисък}
+  - {id: a2, verified: false, a: горещ, b: студен}
+  - {id: a3, verified: false, a: ден, b: нощ}
+  - {id: a4, verified: false, a: бърз, b: бавен}
+  - {id: a5, verified: false, a: добър, b: лош}
+  - {id: a6, verified: false, a: влизам, b: излизам}
+  - {id: a7, verified: false, a: радост, b: тъга}
+  - {id: a8, verified: false, a: начало, b: край}
+  - {id: a9, verified: false, a: силен, b: слаб}
+  - {id: a10, verified: false, a: светъл, b: тъмен}
+  - {id: a11, verified: false, a: смея се, b: плача}
+  - {id: a12, verified: false, a: стар, b: млад}
+  - {id: a13, verified: false, a: близо, b: далеч}
+  - {id: a14, verified: false, a: истина, b: лъжа}

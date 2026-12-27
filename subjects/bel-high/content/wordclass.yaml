@@ -1,0 +1,91 @@
+# Съюз, междуметие, частица (VI клас).
+#   words:     single words for the sorting game (conj | interj | part). Words that are also another part of speech
+#              (да, дали, като, когато, пък, нито …) are left out on purpose.
+#   sentences: `tags` name every conjunction, interjection and particle in the sentence (the word as it stands);
+#              the "find" games ask for one class and accept exactly these words.
+#   spelling:  the right spelling against wrong ones, with the rule.
+# Written for TeachMe. Drafted by the agent; the owner checks every entry (verified). See REVIEW.md.
+words:
+  - {id: k01, word: и, kind: conj, verified: false}
+  - {id: k02, word: а, kind: conj, verified: false}
+  - {id: k03, word: но, kind: conj, verified: false}
+  - {id: k04, word: или, kind: conj, verified: false}
+  - {id: k05, word: ала, kind: conj, verified: false}
+  - {id: k06, word: обаче, kind: conj, verified: false}
+  - {id: k07, word: защото, kind: conj, verified: false}
+  - {id: k08, word: понеже, kind: conj, verified: false}
+  - {id: k09, word: че, kind: conj, verified: false}
+  - {id: k10, word: ако, kind: conj, verified: false}
+  - {id: k11, word: за да, kind: conj, verified: false}
+  - {id: k12, word: тъй като, kind: conj, verified: false}
+  - {id: k13, word: макар че, kind: conj, verified: false}
+  - {id: k14, word: въпреки че, kind: conj, verified: false}
+  - {id: k15, word: ах, kind: interj, verified: false}
+  - {id: k16, word: ох, kind: interj, verified: false}
+  - {id: k17, word: уф, kind: interj, verified: false}
+  - {id: k18, word: ура, kind: interj, verified: false}
+  - {id: k19, word: браво, kind: interj, verified: false}
+  - {id: k20, word: хей, kind: interj, verified: false}
+  - {id: k21, word: леле, kind: interj, verified: false}
+  - {id: k22, word: олеле, kind: interj, verified: false}
+  - {id: k23, word: бум, kind: interj, verified: false}
+  - {id: k24, word: мяу, kind: interj, verified: false}
+  - {id: k25, word: бау, kind: interj, verified: false}
+  - {id: k26, word: ало, kind: interj, verified: false}
+  - {id: k27, word: пст, kind: interj, verified: false}
+  - {id: k28, word: не, kind: part, verified: false}
+  - {id: k29, word: ли, kind: part, verified: false}
+  - {id: k30, word: нали, kind: part, verified: false}
+  - {id: k31, word: само, kind: part, verified: false}
+  - {id: k32, word: дори, kind: part, verified: false}
+  - {id: k33, word: даже, kind: part, verified: false}
+  - {id: k34, word: нека, kind: part, verified: false}
+  - {id: k35, word: ето, kind: part, verified: false}
+  - {id: k36, word: чак, kind: part, verified: false}
+  - {id: k37, word: едва, kind: part, verified: false}
+  - {id: k38, word: ще, kind: part, verified: false}
+  - {id: k39, word: по-, kind: part, verified: false}
+  - {id: k40, word: най-, kind: part, verified: false}
+  - {id: k41, word: уж, kind: part, verified: false}
+
+sentences:
+  - {id: q01, text: "Ох, колко съм уморен, но ще довърша задачата.", tags: {Ох: interj, но: conj, ще: part}, verified: false}
+  - {id: q02, text: "Ще дойдеш ли с нас на кино?", tags: {Ще: part, ли: part}, verified: false}
+  - {id: q03, text: "Ура, утре е празник!", tags: {Ура: interj}, verified: false}
+  - {id: q04, text: "Иван и Мария рисуват, а Петър чете.", tags: {и: conj, а: conj}, verified: false}
+  - {id: q05, text: "Нали утре е събота?", tags: {Нали: part}, verified: false}
+  - {id: q06, text: "Дори учителят не знаеше отговора.", tags: {Дори: part, не: part}, verified: false}
+  - {id: q07, text: "Само Ани реши задачата, защото беше внимателна.", tags: {Само: part, защото: conj}, verified: false}
+  - {id: q08, text: "Нека започнем урока.", tags: {Нека: part}, verified: false}
+  - {id: q09, text: "Ето го автобусът!", tags: {Ето: part}, verified: false}
+  - {id: q10, text: "Ако вали, ще останем вкъщи.", tags: {Ако: conj, ще: part}, verified: false}
+  - {id: q11, text: "Хей, чакай ме!", tags: {Хей: interj}, verified: false}
+  - {id: q12, text: "Уф, пак забравих тетрадката си.", tags: {Уф: interj}, verified: false}
+  - {id: q13, text: "Знам, че си прав, обаче не съм съгласен.", tags: {че: conj, обаче: conj, не: part}, verified: false}
+  - {id: q14, text: "Ще пием чай или кафе?", tags: {Ще: part, или: conj}, verified: false}
+  - {id: q15, text: "Браво, отлично се справи!", tags: {Браво: interj}, verified: false}
+  - {id: q16, text: "Даже котката се уплаши от гръмотевицата.", tags: {Даже: part}, verified: false}
+  - {id: q17, text: "Понеже беше студено, облякохме якетата си.", tags: {Понеже: conj}, verified: false}
+  - {id: q18, text: "Мяу, обади се котето и се сви на кълбо.", tags: {Мяу: interj, и: conj}, verified: false}
+  - {id: q19, text: "Едва днес разбрах истината.", tags: {Едва: part}, verified: false}
+  - {id: q20, text: "Не тичай по коридора!", tags: {Не: part}, verified: false}
+  - {id: q21, text: "Леле, колко е голям този сладолед!", tags: {Леле: interj}, verified: false}
+  - {id: q22, text: "Чак вечерта се прибрахме, но бяхме доволни.", tags: {Чак: part, но: conj}, verified: false}
+  - {id: q23, text: "Олеле, изпуснах автобуса и закъснях!", tags: {Олеле: interj, и: conj}, verified: false}
+  - {id: q24, text: "Той уж учеше, а всъщност гледаше през прозореца.", tags: {уж: part, а: conj}, verified: false}
+
+spelling:
+  - {id: z01, right: "по-голям", wrong: ["по голям", "поголям"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}
+  - {id: z02, right: "най-хубав", wrong: ["най хубав", "найхубав"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}
+  - {id: z03, right: "по-добре", wrong: ["по добре", "подобре"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}
+  - {id: z04, right: "най-много", wrong: ["най много", "наймного"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}
+  - {id: z05, right: "по-скоро", wrong: ["по скоро", "поскоро"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}
+  - {id: z06, right: "не знам", wrong: ["незнам"], rule: "Отрицателната частица „не“ пред глагол се пише отделно.", verified: false}
+  - {id: z07, right: "не искам", wrong: ["неискам"], rule: "Отрицателната частица „не“ пред глагол се пише отделно.", verified: false}
+  - {id: z08, right: "не мога", wrong: ["немога"], rule: "Отрицателната частица „не“ пред глагол се пише отделно.", verified: false}
+  - {id: z09, right: "не съм", wrong: ["несъм"], rule: "Отрицателната частица „не“ пред глагол се пише отделно.", verified: false}
+  - {id: z10, right: "Ще дойдеш ли?", wrong: ["Ще дойдешли?", "Ще дойдеш-ли?"], rule: "Въпросителната частица „ли“ се пише отделно.", verified: false}
+  - {id: z11, right: "Вярно ли е?", wrong: ["Верноли е?", "Вярноли е?"], rule: "Въпросителната частица „ли“ се пише отделно.", verified: false}
+  - {id: z12, right: "ще чета", wrong: ["щечета", "ще-чета"], rule: "Частицата „ще“ се пише отделно от глагола.", verified: false}
+  - {id: z13, right: "Нали?", wrong: ["На ли?", "Наали?"], rule: "„Нали“ е една дума — пише се слято.", verified: false}
+  - {id: z14, right: "най-сетне", wrong: ["най сетне", "найсетне"], rule: "Частиците „по“ и „най“ за степенуване се пишат с малко тире.", verified: false}

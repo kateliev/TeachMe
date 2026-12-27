@@ -8,7 +8,7 @@ Owner: Vassil (final reviewer). App: plain JS ES modules. Pipeline and checks: P
 
 ## 0. Goal
 
-- Train the mathematics of grades I, II, III and IV as the official МОН programmes define it.
+- Train the mathematics of grades I, II, III and IV, and now VI, as the official МОН programmes define it.
 - Player: a child in grade 1–4, weekly practice, short lessons.
 - No memorising answers (every item is generated) and not boring (many game types over the same skills).
 - Exception: **number facts** (± within 20, the multiplication table) are meant to become automatic. They are tracked
@@ -22,6 +22,8 @@ Owner: Vassil (final reviewer). App: plain JS ES modules. Pipeline and checks: P
 | Математика, II клас (2023) | `up_ii_math.pdf` | https://www.mon.bg/nfs/2023/11/up_ii_math.pdf |
 | Математика, III клас (2023) | `up_iii_math.pdf` | https://www.mon.bg/nfs/2023/11/up_iii_math.pdf |
 | Математика, IV клас (2023) | `up_iv_math.pdf` | https://www.mon.bg/nfs/2023/11/up_iv_math.pdf |
+| Математика, VI клас | `up_vi_math.pdf` | https://www.mon.bg/nfs/2023/11/up_vi_math.pdf |
+| Математика, V клас (for later) | `up_v_math.pdf` | https://www.mon.bg/nfs/2023/11/up_v_math.pdf |
 
 Checked on mon.bg on 2026-12-10: grades II–IV are still the 2023 versions; grade I was changed in January 2026 and now
 speaks of **евро и евроцент/цент** instead of лев and стотинка. The PDFs are not committed; their text dumps
@@ -77,6 +79,17 @@ Where the formats come from: the pyramid, the triangle and the magic square are 
 (Wittmann & Müller, *Handbuch produktiver Rechenübungen*); the line with only its ends follows the number-line studies
 of Siegler and Ramani; "always, sometimes or never" is from NRICH; the race to the target is the game of Nim.
 
+### Phase 7 — grade V ✅ draft
+`curriculum/grade-5.yaml`: 39 skills in the programme's five topics (делимост, обикновени дроби, десетични дроби,
+основни геометрични фигури, геометрични тела), the logic and statistics results of the programme under topics 1 and 3.
+The modes are in `js/games/grade5.js` (`G5`, added to the games with the same id); values are numbers or fractions
+[numerator, denominator] (shown reduced, improper ones as mixed numbers), and fraction answers are chosen or typed as a
+numerator. Units in Latin letters (cm, m², cm³, km/h), as the programme asks from grade V. Params: `max`, `dens`,
+`digits` (digits after the decimal comma). Grade VI now builds on grade V: `g6.rat.numbers` requires the last grade-V
+skills, and the grade-V words (дроб, процент, просто число, степен, обем …) moved from `grade-6.yaml` to `grade-5.yaml`.
+No new figures yet (a labelled box and the nets of the cube and the box would help). Doubts: `curriculum/REVIEW.md`
+and `content/REVIEW.md`, section "Grade V".
+
 ### Phase 6 — grade IV ✅ draft
 `curriculum/grade-4.yaml`: 24 skills in the programme's seven topics (числата до милион, римски цифри, окръжност,
 градус и транспортир, геометрични тела, лице и мерни единици за лице, × и : с едно- и двуцифрено число, неизвестен
@@ -84,6 +97,15 @@ of Siegler and Ramani; "always, sometimes or never" is from NRICH; the race to t
 same id) with new figures in `js/draw.js` (окръжност, транспортир, тела). Word problems with numbers above 1000 use only
 templates with `minMax: 10000`; new kinds `area_rect`, `area_square`, `area_side`. Doubts: `curriculum/REVIEW.md` and
 `content/REVIEW.md`, section "Grade IV". Next: a printable grade-IV sheet.
+
+### Phase 7 — grade VI ✅ draft
+There is no grade V yet. `curriculum/grade-6.yaml`: 33 skills in the six topics of `up_vi_math.pdf` (рационални
+числа, степенуване, уравнения, пропорции, вероятности и статистика, геометрични фигури и тела), with the programme's
+own areas (`AREAS_6` in `tools/build.py`). Modes in `js/games/grade6.js` (`G6`, added to the games with the same id,
+like `G4`): most skills have one "core" (expression, value, typical wrong values) shown as a number item, true/false,
+a mistake hunt and a choice. New figures in `js/draw.js`: coordinate plane, regular polygon, right triangle, bar chart,
+triangular prism. The shared number pad got a ± key and a decimal comma (`signed`, `decimal` on a number item).
+Doubts: `curriculum/REVIEW.md` and `content/REVIEW.md`, section "Grade VI". Next: grade V; sheets for grade VI.
 
 ### Състезателна математика → its own subject
 Built as `subjects/math-contest/` (see its `PLAN.md`): methods for contest problems, grade III first, not tied to the

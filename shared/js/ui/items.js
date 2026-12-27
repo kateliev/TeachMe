@@ -77,7 +77,10 @@ function choiceBlock(c, root, onPick, { highlight, t } = {}) {
 
 /**
  * A number answer: an on-screen pad and the keyboard digits. c: {question, figure?, display? (with "_" for the
- * answer), answer, unit?, hints?: {wrong value: text}}. onAnswer(correct, answerText, hint).
+ * answer), answer, unit?, hints?: {wrong value: text}, signed?, decimal?}. onAnswer(correct, answerText, hint).
+ * `signed` adds a key that changes the sign (and the "-" key); `decimal` adds the decimal comma ("," or "."). The
+ * value is kept as JavaScript writes numbers ("-3.5"), so it is compared with String(answer) and is the key of `hints`;
+ * the child sees "−3,5".
  */
 function numberBlock(c, root, onAnswer, t) {
   if (c.question) root.append(h('p', { class: 'prompt' }, c.question));
@@ -88,23 +91,26 @@ function numberBlock(c, root, onAnswer, t) {
   const gap = d?.querySelector('.gap');
   const want = String(c.answer);
   const max = Math.max(want.length + 1, 3);
+  const pretty = (v) => v.replace('-', '−').replace('.', ',');
   let val = '', over = false, retried = false, clearNext = false;
   const shown = h('span', { class: 'num-value' });
   const field = h('div', { class: 'num-field', role: 'status', 'aria-live': 'polite' }, shown, c.unit ? h('span', { class: 'num-unit' }, c.unit) : null);
   const hintBox = h('p', { class: 'try-hint', role: 'status', 'aria-live': 'polite', hidden: true });
   const draw = () => {
-    shown.textContent = val || ' ';
+    shown.textContent = pretty(val) || ' ';
     field.classList.toggle('empty', !val);
-    if (gap) gap.textContent = val || ' ';
-    ok.disabled = !val || over;
+    if (gap) gap.textContent = pretty(val) || ' ';
+    ok.disabled = !val || val === '-' || val.endsWith('.') || over;
   };
   const press = (k) => {
     if (over) return;
-    if (k === 'ok') { if (val) finish(); return; }
+    if (k === 'ok') { if (!ok.disabled) finish(); return; }
     field.classList.remove('wrong');
+    if (clearNext && k !== 'del') { val = ''; clearNext = false; }
     if (k === 'del') { val = val.slice(0, -1); clearNext = false; }
-    else if (clearNext) { val = k; clearNext = false; }
-    else if (val.length < max) val = val === '0' ? k : val + k;
+    else if (k === 'sign') val = val.startsWith('-') ? val.slice(1) : `-${val}`;
+    else if (k === '.') { if (!val.includes('.') && val.length < max) val = `${val === '' || val === '-' ? `${val}0` : val}.`; }
+    else if (val.length < max) val = val === '0' ? k : val === '-0' ? `-${k}` : val + k;
     draw();
   };
   const finish = () => {
@@ -124,16 +130,20 @@ function numberBlock(c, root, onAnswer, t) {
     field.classList.add(right ? 'right' : 'wrong');
     pad.querySelectorAll('button').forEach((b) => { b.disabled = true; });
     document.removeEventListener('keydown', onKey);
-    onAnswer(right, want + (c.unit ? ` ${c.unit}` : ''), hint);
+    onAnswer(right, pretty(want) + (c.unit ? ` ${c.unit}` : ''), hint);
   };
   const key = (k, label = k, cls = '') => h('button', { class: `numkey md-state ${cls}`, 'data-k': k, 'aria-label': label, onclick: () => press(k) },
-    k === 'del' ? icon('backspace') : k === 'ok' ? icon('check') : k);
+    k === 'del' ? icon('backspace') : k === 'ok' ? icon('check') : k === 'sign' ? '±' : k === '.' ? ',' : k);
   const ok = key('ok', t ? t('check') : 'OK', 'ok');
+  const extra = [c.signed ? key('sign', t ? t('num.sign') : '±', 'sign') : null, c.decimal ? key('.', t ? t('num.comma') : ',', 'comma') : null].filter(Boolean);
   const pad = h('div', { class: 'numpad', role: 'group' },
+    ...extra, ...(extra.length === 1 ? [h('span')] : []), ...(extra.length ? [h('span')] : []),
     ...['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => key(k)), key('del', t ? t('num.del') : '⌫', 'del'), key('0'), ok);
   const onKey = (e) => {
     if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
     if (/^[0-9]$/.test(e.key)) press(e.key);
+    else if (c.signed && (e.key === '-' || e.key === '+')) press('sign');
+    else if (c.decimal && (e.key === ',' || e.key === '.')) press('.');
     else if (e.key === 'Backspace') press('del');
     else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
   };

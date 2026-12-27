@@ -1,0 +1,49 @@
+# Grade V, topics 10–11: personal and reflexive personal pronouns, possessive and reflexive possessive pronouns.
+# kind: personal, refl (възвратно лично), poss (притежателно), refl_poss (възвратно притежателно).
+# The owner checks every entry (verified: false).
+# sentences: one marked pronoun (it stands once in the sentence), its kind, person (1–3, or 0 for the reflexive) and number.
+sentences:
+  - {id: s1, verified: false, text: "Утре аз ще донеса топката.", word: "аз", kind: personal, person: 1, number: sg}
+  - {id: s2, verified: false, text: "Видях го вчера в парка.", word: "го", kind: personal, person: 3, number: sg}
+  - {id: s3, verified: false, text: "Ние ще отидем на екскурзия.", word: "Ние", kind: personal, person: 1, number: pl}
+  - {id: s4, verified: false, text: "Учителката ви похвали за проекта.", word: "ви", kind: personal, person: 2, number: pl}
+  - {id: s5, verified: false, text: "Обадих ѝ се по телефона.", word: "ѝ", kind: personal, person: 3, number: sg}
+  - {id: s6, verified: false, text: "Те тръгнаха рано сутринта.", word: "Те", kind: personal, person: 3, number: pl}
+  - {id: s7, verified: false, text: "Чакам те пред училището.", word: "те", kind: personal, person: 2, number: sg}
+  - {id: s8, verified: false, text: "Котето се мие с лапичка.", word: "се", kind: refl, person: 0, number: sg}
+  - {id: s9, verified: false, text: "Мария мисли само за себе си.", word: "себе", kind: refl, person: 0, number: sg}
+  - {id: s10, verified: false, text: "Децата се радват на снега.", word: "се", kind: refl, person: 0, number: pl}
+  - {id: s11, verified: false, text: "Моят брат свири на китара.", word: "Моят", kind: poss, person: 1, number: sg}
+  - {id: s12, verified: false, text: "Вашата учителка е много мила.", word: "Вашата", kind: poss, person: 2, number: pl}
+  - {id: s13, verified: false, text: "Взех неговия молив по погрешка.", word: "неговия", kind: poss, person: 3, number: sg}
+  - {id: s14, verified: false, text: "Къщата им е до реката.", word: "им", kind: poss, person: 3, number: pl}
+  - {id: s15, verified: false, text: "Нашето куче обича да тича.", word: "Нашето", kind: poss, person: 1, number: pl}
+  - {id: s16, verified: false, text: "Ани взе своята чанта и излезе.", word: "своята", kind: refl_poss, person: 0, number: sg}
+  - {id: s17, verified: false, text: "Петър обича своето куче.", word: "своето", kind: refl_poss, person: 0, number: sg}
+  - {id: s18, verified: false, text: "Децата подредиха стаята си.", word: "си", kind: refl_poss, person: 0, number: pl}
+  - {id: s19, verified: false, text: "Твоята рисунка е най-хубава.", word: "Твоята", kind: poss, person: 2, number: sg}
+  - {id: s20, verified: false, text: "Техният отбор спечели купата.", word: "Техният", kind: poss, person: 3, number: pl}
+
+# the right form in a sentence; ___ is the gap
+forms:
+  - {id: f1, verified: false, kind: personal, text: "Дадох книгата на ___.", right: "нея", wrong: "ней", why: "След „на“, „с“, „за“ пишем пълната форма „нея“: на нея."}
+  - {id: f2, verified: false, kind: personal, text: "Видях ___ вчера в парка.", right: "го", wrong: "му", why: "Видях кого? — него, кратко „го“."}
+  - {id: f3, verified: false, kind: personal, text: "Обадих ___ се по телефона.", right: "ѝ", wrong: "я", why: "Обадих се на кого? — на нея, кратко „ѝ“."}
+  - {id: f4, verified: false, kind: personal, text: "Помогнах ___ да реши задачата.", right: "му", wrong: "го", why: "Помогнах на кого? — на него, кратко „му“."}
+  - {id: f5, verified: false, kind: personal, text: "Не ___ разбрах, повтори.", right: "те", wrong: "ти", why: "Не разбрах кого? — теб, кратко „те“."}
+  - {id: f6, verified: false, kind: personal, text: "Кажи ___ истината!", right: "ми", wrong: "ме", why: "Кажи на кого? — на мен, кратко „ми“."}
+  - {id: f7, verified: false, kind: personal, text: "Дойдоха на рождения ден с ___.", right: "тях", wrong: "те", why: "След „с“, „на“, „за“ пишем формата „тях“: с тях."}
+  - {id: f8, verified: false, kind: personal, text: "Чакаме ___ пред киното.", right: "ви", wrong: "вие", why: "Чакаме кого? — вас, кратко „ви“."}
+  - {id: f9, verified: false, kind: refl, text: "Ние ___ радваме на снега.", right: "се", wrong: "си", why: "Радваме се — възвратното местоимение „се“."}
+  - {id: f10, verified: false, kind: refl, text: "Той ___ мие ръцете преди ядене.", right: "си", wrong: "се", why: "Мие на кого ръцете? — на себе си, кратко „си“."}
+  - {id: f11, verified: false, kind: refl, text: "Иван погледна ___ в огледалото.", right: "себе си", wrong: "него", why: "Иван гледа самия себе си — възвратно местоимение. „Него“ би значело друг човек."}
+  - {id: f12, verified: false, kind: refl, text: "Сестра ми често говори на ___.", right: "себе си", wrong: "нея", why: "Говори на самата себе си — възвратно местоимение."}
+  - {id: f13, verified: false, kind: refl_poss, text: "Ани взе ___ чанта и излезе.", right: "своята", wrong: "нейната", why: "Чантата е на подлога (Ани) — пишем „своята“."}
+  - {id: f14, verified: false, kind: refl_poss, text: "Петър обича ___ куче.", right: "своето", wrong: "неговото", why: "Кучето е на подлога (Петър) — пишем „своето“."}
+  - {id: f15, verified: false, kind: refl_poss, text: "Учениците подредиха ___ чинове.", right: "своите", wrong: "техните", why: "Чиновете са на подлога (учениците) — пишем „своите“."}
+  - {id: f16, verified: false, kind: poss, text: "Това е ___ книга — на Мария.", right: "нейната", wrong: "своята", why: "Мария не е подлог в изречението — пишем „нейната“."}
+  - {id: f17, verified: false, kind: poss, text: "___ брат е студент.", right: "Моят", wrong: "Моя", why: "„Моят брат“ е подлог — пълен член."}
+  - {id: f18, verified: false, kind: poss, text: "Видях ___ брат на улицата.", right: "твоя", wrong: "твоят", why: "„твоя брат“ не е подлог — кратък член."}
+  - {id: f19, verified: false, kind: poss, text: "___ приятел ще дойде довечера.", right: "Техният", wrong: "Техния", why: "„Техният приятел“ е подлог — пълен член."}
+  - {id: f20, verified: false, kind: poss, text: "Срещнахме ___ съсед в асансьора.", right: "вашия", wrong: "вашият", why: "„вашия съсед“ не е подлог — кратък член."}
+  - {id: f21, verified: false, kind: poss, text: "___ отбор спечели мача.", right: "Нашият", wrong: "Нашия", why: "„Нашият отбор“ е подлог — пълен член."}

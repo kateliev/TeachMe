@@ -1,4 +1,4 @@
-/*! TeachMe — Български език (гимназия) · sentence games: kind of sentence, kind of clause, conjunctions, sorting · PolyForm Noncommercial 1.0.0 */
+/*! TeachMe — Български език (V–XII клас) · sentence games: kind of sentence, kind of clause, conjunctions, sorting · PolyForm Noncommercial 1.0.0 */
 import { choice, pickFree } from './util.js';
 import { PUNCT } from './commas.js';
 
@@ -24,21 +24,25 @@ export const CONJ = {
 const subName = (x) => (x.type === 'adverbial' ? `${SUB.adverbial} ${ADV[x.adv]}` : SUB[x.type]);
 const withSub = (pool, f = () => true) => pool.filter((s) => (s.sub || []).some(f));
 
+/** The link between the clauses of a compound sentence. */
+function linkItem(ctx) {
+  const s = pickFree(ctx, ctx.c.compound);
+  if (!s) return null;
+  const right = LINK[s.link];
+  return choice(ctx.rng, right, Object.values(LINK).filter((x) => x !== right), {
+    question: 'Каква е връзката между простите изречения?', display: s.text,
+    key: `skind:link:${s.id}`, words: [s.id], terms: ctx.skill.terms, explain: `${s.text} — ${right} връзка.`,
+  });
+}
+
 /** Вид изречение: the kind of a complex sentence, or the link of a compound one. */
 export const skind = {
   id: 'skind',
   title: 'Вид изречение',
   icon: 'account_tree',
   modes: {
-    'g8.syn.compound': (ctx) => {
-      const s = pickFree(ctx, ctx.c.compound);
-      if (!s) return null;
-      const right = LINK[s.link];
-      return choice(ctx.rng, right, Object.values(LINK).filter((x) => x !== right), {
-        question: 'Каква е връзката между простите изречения?', display: s.text,
-        key: `skind:link:${s.id}`, words: [s.id], terms: ctx.skill.terms, explain: `${s.text} — ${right} връзка.`,
-      });
-    },
+    'g6.syn.compound': linkItem,
+    'g8.syn.compound': linkItem,
     'g8.syn.complex_kinds': (ctx) => {
       const s = pickFree(ctx, [...ctx.c.compound, ...ctx.c.subordinate]);
       if (!s) return null;

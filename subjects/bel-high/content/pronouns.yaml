@@ -1,0 +1,200 @@
+# Местоимения за VI клас: показателни, въпросителни, относителни, отрицателни, неопределителни, обобщителни.
+#   words:     kind (dem | interr | rel | neg | indef | general), group (what it stands for: person | quality | possess |
+#              quantity | place | time | manner | cause), g (m | f | n | pl) where the word has gender and number.
+#   sentences: a sentence with one pronoun of the given kind (`word`, as it stands in the text); the "find" game
+#              asks for it. Other pronouns of other kinds may stand in the sentence.
+#   forms:     a sentence with a gap (___) and the right form against a wrong one (кой/кого, който/когото, чийто/чиито …).
+# Written for TeachMe. Drafted by the agent; the owner checks every entry (verified). See REVIEW.md.
+words:
+  # показателни
+  - {id: w01, word: този, kind: dem, group: person, g: m, verified: false}
+  - {id: w02, word: тази, kind: dem, group: person, g: f, verified: false}
+  - {id: w03, word: това, kind: dem, group: person, g: n, verified: false}
+  - {id: w04, word: тези, kind: dem, group: person, g: pl, verified: false}
+  - {id: w05, word: онзи, kind: dem, group: person, g: m, verified: false}
+  - {id: w06, word: онази, kind: dem, group: person, g: f, verified: false}
+  - {id: w07, word: онова, kind: dem, group: person, g: n, verified: false}
+  - {id: w08, word: онези, kind: dem, group: person, g: pl, verified: false}
+  - {id: w09, word: такъв, kind: dem, group: quality, g: m, verified: false}
+  - {id: w10, word: такава, kind: dem, group: quality, g: f, verified: false}
+  - {id: w11, word: такова, kind: dem, group: quality, g: n, verified: false}
+  - {id: w12, word: такива, kind: dem, group: quality, g: pl, verified: false}
+  - {id: w13, word: толкова, kind: dem, group: quantity, verified: false}
+  - {id: w14, word: тук, kind: dem, group: place, verified: false}
+  - {id: w15, word: там, kind: dem, group: place, verified: false}
+  - {id: w16, word: сега, kind: dem, group: time, verified: false}
+  - {id: w17, word: тогава, kind: dem, group: time, verified: false}
+  - {id: w18, word: така, kind: dem, group: manner, verified: false}
+  - {id: w19, word: затова, kind: dem, group: cause, verified: false}
+  # въпросителни
+  - {id: w20, word: кой, kind: interr, group: person, g: m, verified: false}
+  - {id: w21, word: коя, kind: interr, group: person, g: f, verified: false}
+  - {id: w22, word: кое, kind: interr, group: person, g: n, verified: false}
+  - {id: w23, word: кои, kind: interr, group: person, g: pl, verified: false}
+  - {id: w24, word: кого, kind: interr, group: person, verified: false}
+  - {id: w25, word: какъв, kind: interr, group: quality, g: m, verified: false}
+  - {id: w26, word: каква, kind: interr, group: quality, g: f, verified: false}
+  - {id: w27, word: какви, kind: interr, group: quality, g: pl, verified: false}
+  - {id: w28, word: чий, kind: interr, group: possess, g: m, verified: false}
+  - {id: w29, word: чия, kind: interr, group: possess, g: f, verified: false}
+  - {id: w30, word: чие, kind: interr, group: possess, g: n, verified: false}
+  - {id: w31, word: чии, kind: interr, group: possess, g: pl, verified: false}
+  - {id: w32, word: колко, kind: interr, group: quantity, verified: false}
+  - {id: w33, word: къде, kind: interr, group: place, verified: false}
+  - {id: w34, word: кога, kind: interr, group: time, verified: false}
+  - {id: w35, word: как, kind: interr, group: manner, verified: false}
+  - {id: w36, word: защо, kind: interr, group: cause, verified: false}
+  # относителни
+  - {id: w37, word: който, kind: rel, group: person, g: m, verified: false}
+  - {id: w38, word: която, kind: rel, group: person, g: f, verified: false}
+  - {id: w39, word: което, kind: rel, group: person, g: n, verified: false}
+  - {id: w40, word: които, kind: rel, group: person, g: pl, verified: false}
+  - {id: w41, word: когото, kind: rel, group: person, verified: false}
+  - {id: w42, word: какъвто, kind: rel, group: quality, g: m, verified: false}
+  - {id: w43, word: каквато, kind: rel, group: quality, g: f, verified: false}
+  - {id: w44, word: каквито, kind: rel, group: quality, g: pl, verified: false}
+  - {id: w45, word: чийто, kind: rel, group: possess, g: m, verified: false}
+  - {id: w46, word: чиято, kind: rel, group: possess, g: f, verified: false}
+  - {id: w47, word: чието, kind: rel, group: possess, g: n, verified: false}
+  - {id: w48, word: чиито, kind: rel, group: possess, g: pl, verified: false}
+  - {id: w49, word: колкото, kind: rel, group: quantity, verified: false}
+  - {id: w50, word: където, kind: rel, group: place, verified: false}
+  - {id: w51, word: когато, kind: rel, group: time, verified: false}
+  - {id: w52, word: както, kind: rel, group: manner, verified: false}
+  # отрицателни
+  - {id: w53, word: никой, kind: neg, group: person, g: m, verified: false}
+  - {id: w54, word: никоя, kind: neg, group: person, g: f, verified: false}
+  - {id: w55, word: никое, kind: neg, group: person, g: n, verified: false}
+  - {id: w56, word: никои, kind: neg, group: person, g: pl, verified: false}
+  - {id: w57, word: никого, kind: neg, group: person, verified: false}
+  - {id: w58, word: нищо, kind: neg, group: person, verified: false}
+  - {id: w59, word: никакъв, kind: neg, group: quality, g: m, verified: false}
+  - {id: w60, word: никаква, kind: neg, group: quality, g: f, verified: false}
+  - {id: w61, word: никакви, kind: neg, group: quality, g: pl, verified: false}
+  - {id: w62, word: ничий, kind: neg, group: possess, g: m, verified: false}
+  - {id: w63, word: ничия, kind: neg, group: possess, g: f, verified: false}
+  - {id: w64, word: никъде, kind: neg, group: place, verified: false}
+  - {id: w65, word: никога, kind: neg, group: time, verified: false}
+  - {id: w66, word: никак, kind: neg, group: manner, verified: false}
+  # неопределителни
+  - {id: w67, word: някой, kind: indef, group: person, g: m, verified: false}
+  - {id: w68, word: някоя, kind: indef, group: person, g: f, verified: false}
+  - {id: w69, word: някое, kind: indef, group: person, g: n, verified: false}
+  - {id: w70, word: някои, kind: indef, group: person, g: pl, verified: false}
+  - {id: w71, word: някого, kind: indef, group: person, verified: false}
+  - {id: w72, word: нещо, kind: indef, group: person, verified: false}
+  - {id: w73, word: някакъв, kind: indef, group: quality, g: m, verified: false}
+  - {id: w74, word: някаква, kind: indef, group: quality, g: f, verified: false}
+  - {id: w75, word: някакви, kind: indef, group: quality, g: pl, verified: false}
+  - {id: w76, word: нечий, kind: indef, group: possess, g: m, verified: false}
+  - {id: w77, word: нечия, kind: indef, group: possess, g: f, verified: false}
+  - {id: w78, word: няколко, kind: indef, group: quantity, verified: false}
+  - {id: w79, word: някъде, kind: indef, group: place, verified: false}
+  - {id: w80, word: някога, kind: indef, group: time, verified: false}
+  - {id: w81, word: някак, kind: indef, group: manner, verified: false}
+  # обобщителни
+  - {id: w82, word: всеки, kind: general, group: person, g: m, verified: false}
+  - {id: w83, word: всяка, kind: general, group: person, g: f, verified: false}
+  - {id: w84, word: всяко, kind: general, group: person, g: n, verified: false}
+  - {id: w85, word: всички, kind: general, group: person, g: pl, verified: false}
+  - {id: w86, word: всичко, kind: general, group: person, verified: false}
+  - {id: w87, word: всякакъв, kind: general, group: quality, g: m, verified: false}
+  - {id: w88, word: всякаква, kind: general, group: quality, g: f, verified: false}
+  - {id: w89, word: всякакви, kind: general, group: quality, g: pl, verified: false}
+  - {id: w90, word: навсякъде, kind: general, group: place, verified: false}
+  - {id: w91, word: винаги, kind: general, group: time, verified: false}
+  - {id: w92, word: всякак, kind: general, group: manner, verified: false}
+
+sentences:
+  # показателни
+  - {id: s01, kind: dem, word: Тази, text: "Тази книга е много интересна.", verified: false}
+  - {id: s02, kind: dem, word: Онзи, text: "Онзи облак прилича на кораб.", verified: false}
+  - {id: s03, kind: dem, word: Такива, text: "Такива хора рядко се срещат.", verified: false}
+  - {id: s04, kind: dem, word: Тук, text: "Тук ще построят нова библиотека.", verified: false}
+  - {id: s05, kind: dem, word: Тогава, text: "Тогава още не познавах Мария.", verified: false}
+  - {id: s06, kind: dem, word: така, text: "Направи го така, както ти показах.", verified: false}
+  - {id: s07, kind: dem, word: Затова, text: "Затова закъсняхме за влака.", verified: false}
+  - {id: s08, kind: dem, word: Онова, text: "Онова момче е мой братовчед.", verified: false}
+  - {id: s09, kind: dem, word: толкова, text: "Не бях виждал толкова сняг.", verified: false}
+  # въпросителни
+  - {id: s10, kind: interr, word: Кой, text: "Кой е написал тази книга?", verified: false}
+  - {id: s11, kind: interr, word: Кого, text: "Кого чакаш пред училището?", verified: false}
+  - {id: s12, kind: interr, word: Какъв, text: "Какъв е любимият ти сезон?", verified: false}
+  - {id: s13, kind: interr, word: Чия, text: "Чия е тази раница?", verified: false}
+  - {id: s14, kind: interr, word: Колко, text: "Колко струва билетът?", verified: false}
+  - {id: s15, kind: interr, word: Къде, text: "Къде прекарахте лятото?", verified: false}
+  - {id: s16, kind: interr, word: Кога, text: "Кога започва концертът?", verified: false}
+  - {id: s17, kind: interr, word: Защо, text: "Защо не дойде вчера?", verified: false}
+  - {id: s18, kind: interr, word: Как, text: "Как се казва новото момиче?", verified: false}
+  # относителни
+  - {id: s19, kind: rel, word: която, text: "Книгата, която ми подари, е прекрасна.", verified: false}
+  - {id: s20, kind: rel, word: когото, text: "Човекът, когото видяхме вчера, е известен художник.", verified: false}
+  - {id: s21, kind: rel, word: чиято, text: "Това е момичето, чиято рисунка спечели наградата.", verified: false}
+  - {id: s22, kind: rel, word: където, text: "Отидохме там, където цъфтяха липите.", verified: false}
+  - {id: s23, kind: rel, word: когато, text: "Ще дойда, когато свърша домашното.", verified: false}
+  - {id: s24, kind: rel, word: колкото, text: "Вземи толкова, колкото ти трябва.", verified: false}
+  - {id: s25, kind: rel, word: който, text: "Ученикът, който отговаря, е мой съсед.", verified: false}
+  - {id: s26, kind: rel, word: чиито, text: "Децата, чиито родители дойдоха, се зарадваха.", verified: false}
+  # отрицателни
+  - {id: s27, kind: neg, word: Никой, text: "Никой не знаеше отговора.", verified: false}
+  - {id: s28, kind: neg, word: никого, text: "Не видях никого на площада.", verified: false}
+  - {id: s29, kind: neg, word: Нищо, text: "Нищо не може да ни спре.", verified: false}
+  - {id: s30, kind: neg, word: Никъде, text: "Никъде не намерих ключовете си.", verified: false}
+  - {id: s31, kind: neg, word: никога, text: "Той никога не закъснява.", verified: false}
+  - {id: s32, kind: neg, word: ничия, text: "Тази чанта е ничия.", verified: false}
+  - {id: s33, kind: neg, word: Никаква, text: "Никаква помощ не беше нужна.", verified: false}
+  # неопределителни
+  - {id: s34, kind: indef, word: Някой, text: "Някой чука на вратата.", verified: false}
+  - {id: s35, kind: indef, word: Някои, text: "Някои ученици вече си тръгнаха.", verified: false}
+  - {id: s36, kind: indef, word: нещо, text: "Чух нещо странно в гората.", verified: false}
+  - {id: s37, kind: indef, word: Някъде, text: "Някъде наблизо лаеше куче.", verified: false}
+  - {id: s38, kind: indef, word: Някога, text: "Някога тук е имало езеро.", verified: false}
+  - {id: s39, kind: indef, word: нечия, text: "На пейката беше забравена нечия шапка.", verified: false}
+  - {id: s40, kind: indef, word: няколко, text: "Купихме няколко ябълки.", verified: false}
+  # обобщителни
+  - {id: s41, kind: general, word: Всеки, text: "Всеки ученик получи диплома.", verified: false}
+  - {id: s42, kind: general, word: Всички, text: "Всички се зарадваха на снега.", verified: false}
+  - {id: s43, kind: general, word: винаги, text: "Той винаги помага на приятелите си.", verified: false}
+  - {id: s44, kind: general, word: Навсякъде, text: "Навсякъде имаше цветя.", verified: false}
+  - {id: s45, kind: general, word: всякакви, text: "В магазина имаше всякакви плодове.", verified: false}
+  - {id: s46, kind: general, word: Всичко, text: "Всичко ще бъде наред.", verified: false}
+  - {id: s47, kind: general, word: Всяка, text: "Всяка сутрин тичам в парка.", verified: false}
+
+forms:
+  # показателни
+  - {id: f01, kind: dem, text: "___ дървета са много стари.", right: Тези, wrong: Този, why: "„дървета“ е в множествено число.", verified: false}
+  - {id: f02, kind: dem, text: "___ момче е мой брат.", right: Това, wrong: Този, why: "„момче“ е от среден род.", verified: false}
+  - {id: f03, kind: dem, text: "___ жена е моята учителка.", right: Онази, wrong: Онзи, why: "„жена“ е от женски род.", verified: false}
+  - {id: f04, kind: dem, text: "___ град не бях виждал.", right: Такъв, wrong: Такава, why: "„град“ е от мъжки род.", verified: false}
+  - {id: f05, kind: dem, text: "___ задачи решаваме всеки ден.", right: Такива, wrong: Такъв, why: "„задачи“ е в множествено число.", verified: false}
+  # въпросителни
+  - {id: f06, kind: interr, text: "___ търсиш?", right: Кого, wrong: Кой, why: "Търсиш — кого? Търси се лице, което е допълнение, а не подлог.", verified: false}
+  - {id: f07, kind: interr, text: "С ___ отиде на кино?", right: кого, wrong: кой, why: "След предлог се казва „кого“.", verified: false}
+  - {id: f08, kind: interr, text: "___ ти каза това?", right: Кой, wrong: Кого, why: "Питаме за подлога — „кой“.", verified: false}
+  - {id: f09, kind: interr, text: "На ___ даде книгата?", right: кого, wrong: кой, why: "След предлог се казва „кого“.", verified: false}
+  - {id: f10, kind: interr, text: "За ___ говорите?", right: кого, wrong: кой, why: "След предлог се казва „кого“.", verified: false}
+  - {id: f11, kind: interr, text: "___ от вас ще отговаря?", right: Кой, wrong: Кого, why: "Питаме за подлога — „кой“.", verified: false}
+  - {id: f12, kind: interr, text: "___ са тези ключове?", right: Чии, wrong: Чий, why: "„ключове“ е в множествено число.", verified: false}
+  # относителни
+  - {id: f13, kind: rel, text: "Човекът, ___ чакаш, вече дойде.", right: когото, wrong: който, why: "Чакаш — кого? Относителното местоимение е допълнение — „когото“.", verified: false}
+  - {id: f14, kind: rel, text: "Учителят, ___ ни преподава, е строг.", right: който, wrong: когото, why: "Кой ни преподава? Местоимението е подлог — „който“.", verified: false}
+  - {id: f15, kind: rel, text: "Приятелят, на ___ писах, ми отговори.", right: когото, wrong: който, why: "След предлог се казва „когото“.", verified: false}
+  - {id: f16, kind: rel, text: "Децата, ___ книги се изгубиха, ги намериха.", right: чиито, wrong: чийто, why: "„книги“ е в множествено число — „чиито“.", verified: false}
+  - {id: f17, kind: rel, text: "Авторът, ___ роман четем, е български писател.", right: чийто, wrong: чиито, why: "„роман“ е в единствено число, мъжки род — „чийто“.", verified: false}
+  - {id: f18, kind: rel, text: "Жената, ___ куче се изгуби, го търсеше цял ден.", right: чието, wrong: чиято, why: "Формата се съгласува с „куче“ (среден род), а не с „жената“.", verified: false}
+  - {id: f19, kind: rel, text: "Писателката, ___ книга купих, ще дойде в училище.", right: чиято, wrong: чийто, why: "„книга“ е от женски род — „чиято“.", verified: false}
+  - {id: f20, kind: rel, text: "Момичето, с ___ танцувах, е от Варна.", right: което, wrong: която, why: "„момичето“ е от среден род.", verified: false}
+  # отрицателни
+  - {id: f21, kind: neg, text: "Не познавам ___ тук.", right: никого, wrong: никой, why: "Познавам — кого? Допълнение — „никого“.", verified: false}
+  - {id: f22, kind: neg, text: "___ не ми се обади.", right: Никой, wrong: Никого, why: "Местоимението е подлог — „никой“.", verified: false}
+  - {id: f23, kind: neg, text: "На ___ не казах тайната.", right: никого, wrong: никой, why: "След предлог се казва „никого“.", verified: false}
+  - {id: f24, kind: neg, text: "Тази гора е ___ — тя е на всички.", right: ничия, wrong: ничий, why: "„гора“ е от женски род.", verified: false}
+  # неопределителни
+  - {id: f25, kind: indef, text: "___ ученици не са си написали домашното.", right: Някои, wrong: Някой, why: "„Някои“ (множествено число) — за много ученици; „някой“ е за едно лице.", verified: false}
+  - {id: f26, kind: indef, text: "___ е оставил вратата отворена.", right: Някой, wrong: Някои, why: "Едно лице, глаголът е в единствено число — „някой“.", verified: false}
+  - {id: f27, kind: indef, text: "Търсиш ли ___?", right: някого, wrong: някой, why: "Търсиш — кого? Допълнение — „някого“.", verified: false}
+  - {id: f28, kind: indef, text: "___ думи не разбрах.", right: Някои, wrong: Някой, why: "„думи“ е в множествено число.", verified: false}
+  # обобщителни
+  - {id: f29, kind: general, text: "___ от нас има мечта.", right: Всеки, wrong: Всички, why: "Глаголът „има“ е в единствено число — „всеки“.", verified: false}
+  - {id: f30, kind: general, text: "___ дойдоха на тържеството.", right: Всички, wrong: Всеки, why: "Глаголът „дойдоха“ е в множествено число — „всички“.", verified: false}
+  - {id: f31, kind: general, text: "___ вечер четем приказка.", right: Всяка, wrong: Всеки, why: "„вечер“ е от женски род.", verified: false}

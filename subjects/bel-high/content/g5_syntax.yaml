@@ -1,0 +1,37 @@
+# Grade V, topics 15–16: the parts of the simple sentence and the article of masculine nouns (пълен и кратък член).
+# roles: subj (подлог), pred (сказуемо), obj (допълнение), adv (обстоятелствено пояснение), attr (определение).
+# Every tagged word stands once in its sentence. The owner checks every entry (verified: false).
+sentences:
+  - {id: s1, verified: false, text: "Малкият котарак пие мляко.", tags: {котарак: subj, пие: pred, мляко: obj, Малкият: attr}}
+  - {id: s2, verified: false, text: "Вчера учениците посадиха млади дръвчета.", tags: {учениците: subj, посадиха: pred, дръвчета: obj, Вчера: adv, млади: attr}}
+  - {id: s3, verified: false, text: "Баба плете червен шал.", tags: {Баба: subj, плете: pred, шал: obj, червен: attr}}
+  - {id: s4, verified: false, text: "Децата играят весело в двора.", tags: {Децата: subj, играят: pred, весело: adv, двора: adv}}
+  - {id: s5, verified: false, text: "Моят брат чете интересна книга.", tags: {брат: subj, чете: pred, книга: obj, интересна: attr, Моят: attr}}
+  - {id: s6, verified: false, text: "Сутринта слънцето изгря рано.", tags: {слънцето: subj, изгря: pred, Сутринта: adv, рано: adv}}
+  - {id: s7, verified: false, text: "Те подариха цветя на учителката.", tags: {Те: subj, подариха: pred, цветя: obj, учителката: obj}}
+  - {id: s8, verified: false, text: "Високият мъж отвори тежката врата.", tags: {мъж: subj, отвори: pred, врата: obj, Високият: attr, тежката: attr}}
+  - {id: s9, verified: false, text: "Птиците отлитат на юг през есента.", tags: {Птиците: subj, отлитат: pred, юг: adv, есента: adv}}
+  - {id: s10, verified: false, text: "Третият ученик реши задачата бързо.", tags: {ученик: subj, реши: pred, задачата: obj, бързо: adv, Третият: attr}}
+  - {id: s11, verified: false, text: "Ние гледахме филм в киното.", tags: {Ние: subj, гледахме: pred, филм: obj, киното: adv}}
+  - {id: s12, verified: false, text: "Старият рибар хвана голяма риба.", tags: {рибар: subj, хвана: pred, риба: obj, Старият: attr, голяма: attr}}
+  - {id: s13, verified: false, text: "Зелените листа шумят тихо.", tags: {листа: subj, шумят: pred, тихо: adv, Зелените: attr}}
+  - {id: s14, verified: false, text: "Мама купи хляб от магазина.", tags: {Мама: subj, купи: pred, хляб: obj, магазина: adv}}
+  - {id: s15, verified: false, text: "Умното куче донесе вестника.", tags: {куче: subj, донесе: pred, вестника: obj, Умното: attr}}
+  - {id: s16, verified: false, text: "Двамата приятели се срещнаха пред училището.", tags: {приятели: subj, срещнаха: pred, училището: adv, Двамата: attr}}
+
+# the article of a masculine noun: full (пълен член, the noun is the subject) or short (кратък член, it is not)
+articles:
+  - {id: a1, verified: false, text: "___ прочете стихотворението.", right: "Ученикът", wrong: "Ученика", subj: true}
+  - {id: a2, verified: false, text: "Учителката похвали ___.", right: "ученика", wrong: "ученикът", subj: false}
+  - {id: a3, verified: false, text: "___ лае силно.", right: "Песът", wrong: "Песа", subj: true}
+  - {id: a4, verified: false, text: "___ закъсня с десет минути.", right: "Влакът", wrong: "Влака", subj: true}
+  - {id: a5, verified: false, text: "Чакахме ___ на гарата.", right: "влака", wrong: "влакът", subj: false}
+  - {id: a6, verified: false, text: "___ на нашия град е много стар.", right: "Мостът", wrong: "Моста", subj: true}
+  - {id: a7, verified: false, text: "Минахме по ___ над реката.", right: "моста", wrong: "мостът", subj: false}
+  - {id: a8, verified: false, text: "___ духа от север.", right: "Вятърът", wrong: "Вятъра", subj: true}
+  - {id: a9, verified: false, text: "Слушахме ___ в комина.", right: "вятъра", wrong: "вятърът", subj: false}
+  - {id: a11, verified: false, text: "Днес ___ е слънчев.", right: "денят", wrong: "деня", subj: true}
+  - {id: a12, verified: false, text: "Прекарахме ___ на плажа.", right: "деня", wrong: "денят", subj: false}
+  - {id: a14, verified: false, text: "Взех ___ от масата.", right: "молива", wrong: "моливът", subj: false}
+  - {id: a15, verified: false, text: "___ се счупи.", right: "Моливът", wrong: "Молива", subj: true}
+  - {id: a16, verified: false, text: "Котката гони ___.", right: "заека", wrong: "заекът", subj: false}

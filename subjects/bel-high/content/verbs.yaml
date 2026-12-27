@@ -1,0 +1,65 @@
+# Verbs for the grade-VI forms: participles, the gerund and the tenses минало неопределено, минало предварително
+# and бъдеще време в миналото.
+#   present: the six forms of the present tense (аз, ти, той/тя/то, ние, вие, те)
+#   past:    минало деятелно свършено причастие; one word (писал → писала, писало, писали) or the four forms when
+#            the stem changes (видял, видяла, видяло, видели)
+#   pres_part, gerund: сегашно деятелно причастие and деепричастие (only verbs of несвършен вид)
+#   pass:    минало страдателно причастие, one word or four forms (only transitive verbs, here of свършен вид)
+# contexts: a sentence with a gap; the right form for the situation and wrong ones of the other tenses.
+# Written for TeachMe. Drafted by the agent; the owner checks every entry (verified). See REVIEW.md.
+imperfective:
+  - {id: v01, verb: чета, present: [чета, четеш, чете, четем, четете, четат], past: [чел, чела, чело, чели], pres_part: четящ, gerund: четейки, verified: false}
+  - {id: v02, verb: пиша, present: [пиша, пишеш, пише, пишем, пишете, пишат], past: писал, pres_part: пишещ, gerund: пишейки, verified: false}
+  - {id: v03, verb: вървя, present: [вървя, вървиш, върви, вървим, вървите, вървят], past: [вървял, вървяла, вървяло, вървели], pres_part: вървящ, gerund: вървейки, verified: false}
+  - {id: v04, verb: ходя, present: [ходя, ходиш, ходи, ходим, ходите, ходят], past: ходил, pres_part: ходещ, gerund: ходейки, verified: false}
+  - {id: v05, verb: мисля, present: [мисля, мислиш, мисли, мислим, мислите, мислят], past: мислил, pres_part: мислещ, gerund: мислейки, verified: false}
+  - {id: v06, verb: летя, present: [летя, летиш, лети, летим, летите, летят], past: [летял, летяла, летяло, летели], pres_part: летящ, gerund: летейки, verified: false}
+  - {id: v07, verb: лежа, present: [лежа, лежиш, лежи, лежим, лежите, лежат], past: лежал, pres_part: лежащ, gerund: лежейки, verified: false}
+  - {id: v08, verb: спя, present: [спя, спиш, спи, спим, спите, спят], past: спал, pres_part: спящ, gerund: спейки, verified: false}
+  - {id: v09, verb: рисувам, present: [рисувам, рисуваш, рисува, рисуваме, рисувате, рисуват], past: рисувал, pres_part: рисуващ, gerund: рисувайки, verified: false}
+  - {id: v10, verb: чакам, present: [чакам, чакаш, чака, чакаме, чакате, чакат], past: чакал, pres_part: чакащ, gerund: чакайки, verified: false}
+  - {id: v11, verb: играя, present: [играя, играеш, играе, играем, играете, играят], past: играл, pres_part: играещ, gerund: играейки, verified: false}
+  - {id: v12, verb: пея, present: [пея, пееш, пее, пеем, пеете, пеят], past: [пял, пяла, пяло, пели], pres_part: пеещ, gerund: пеейки, verified: false}
+  - {id: v13, verb: живея, present: [живея, живееш, живее, живеем, живеете, живеят], past: [живял, живяла, живяло, живели], pres_part: живеещ, gerund: живеейки, verified: false}
+  - {id: v14, verb: нося, present: [нося, носиш, носи, носим, носите, носят], past: носил, pres_part: носещ, gerund: носейки, verified: false}
+  - {id: v15, verb: уча, present: [уча, учиш, учи, учим, учите, учат], past: учил, pres_part: учещ, gerund: учейки, verified: false}
+  - {id: v16, verb: говоря, present: [говоря, говориш, говори, говорим, говорите, говорят], past: говорил, pres_part: говорещ, gerund: говорейки, verified: false}
+  - {id: v17, verb: плувам, present: [плувам, плуваш, плува, плуваме, плувате, плуват], past: плувал, pres_part: плуващ, gerund: плувайки, verified: false}
+  - {id: v18, verb: бягам, present: [бягам, бягаш, бяга, бягаме, бягате, бягат], past: бягал, pres_part: бягащ, gerund: бягайки, verified: false}
+
+perfective:
+  - {id: p01, verb: прочета, present: [прочета, прочетеш, прочете, прочетем, прочетете, прочетат], past: [прочел, прочела, прочело, прочели], pass: прочетен, verified: false}
+  - {id: p02, verb: напиша, present: [напиша, напишеш, напише, напишем, напишете, напишат], past: написал, pass: написан, verified: false}
+  - {id: p03, verb: нарисувам, present: [нарисувам, нарисуваш, нарисува, нарисуваме, нарисувате, нарисуват], past: нарисувал, pass: нарисуван, verified: false}
+  - {id: p04, verb: видя, present: [видя, видиш, види, видим, видите, видят], past: [видял, видяла, видяло, видели], pass: [видян, видяна, видяно, видени], verified: false}
+  - {id: p05, verb: направя, present: [направя, направиш, направи, направим, направите, направят], past: направил, pass: направен, verified: false}
+  - {id: p06, verb: кажа, present: [кажа, кажеш, каже, кажем, кажете, кажат], past: казал, pass: казан, verified: false}
+  - {id: p07, verb: донеса, present: [донеса, донесеш, донесе, донесем, донесете, донесат], past: [донесъл, донесла, донесло, донесли], pass: донесен, verified: false}
+  - {id: p08, verb: измия, present: [измия, измиеш, измие, измием, измиете, измият], past: измил, pass: измит, verified: false}
+  - {id: p09, verb: построя, present: [построя, построиш, построи, построим, построите, построят], past: построил, pass: построен, verified: false}
+  - {id: p10, verb: сготвя, present: [сготвя, сготвиш, сготви, сготвим, сготвите, сготвят], past: сготвил, pass: сготвен, verified: false}
+  - {id: p11, verb: разкажа, present: [разкажа, разкажеш, разкаже, разкажем, разкажете, разкажат], past: разказал, pass: разказан, verified: false}
+  - {id: p12, verb: отворя, present: [отворя, отвориш, отвори, отворим, отворите, отворят], past: отворил, pass: отворен, verified: false}
+  - {id: p13, verb: счупя, present: [счупя, счупиш, счупи, счупим, счупите, счупят], past: счупил, pass: счупен, verified: false}
+  - {id: p14, verb: облека, present: [облека, облечеш, облече, облечем, облечете, облекат], past: [облякъл, облякла, облякло, облекли], pass: облечен, verified: false}
+  - {id: p15, verb: науча, present: [науча, научиш, научи, научим, научите, научат], past: научил, pass: научен, verified: false}
+  - {id: p16, verb: изпека, present: [изпека, изпечеш, изпече, изпечем, изпечете, изпекат], past: [изпекъл, изпекла, изпекло, изпекли], pass: изпечен, verified: false}
+  - {id: p17, verb: тръгна, present: [тръгна, тръгнеш, тръгне, тръгнем, тръгнете, тръгнат], past: тръгнал, verified: false}
+  - {id: p18, verb: дойда, present: [дойда, дойдеш, дойде, дойдем, дойдете, дойдат], past: [дошъл, дошла, дошло, дошли], verified: false}
+  - {id: p19, verb: намеря, present: [намеря, намериш, намери, намерим, намерите, намерят], past: намерил, pass: намерен, verified: false}
+  - {id: p20, verb: спечеля, present: [спечеля, спечелиш, спечели, спечелим, спечелите, спечелят], past: спечелил, pass: спечелен, verified: false}
+
+contexts:
+  # tense: perfect (минало неопределено) | pluperfect (минало предварително) | future_past (бъдеще време в миналото)
+  - {id: t01, tense: pluperfect, text: "Когато пристигнахме на гарата, влакът вече ___ (тръгна).", right: "беше тръгнал", wrong: ["е тръгнал", "щеше да тръгне"], verified: false}
+  - {id: t02, tense: pluperfect, text: "Когато се събудих, мама вече ___ (изпека) питката.", right: "беше изпекла", wrong: ["е изпекла", "щеше да изпече"], verified: false}
+  - {id: t03, tense: pluperfect, text: "Преди да дойдеш вчера, аз вече ___ (напиша) домашното.", right: "бях написал", wrong: ["съм написал", "щях да напиша"], verified: false}
+  - {id: t04, tense: pluperfect, text: "Когато звънецът би, учениците вече ___ (реша) задачите.", right: "бяха решили", wrong: ["са решили", "щяха да решат"], verified: false}
+  - {id: t05, tense: perfect, text: "До днес ___ (прочета) три книги от поредицата.", right: "съм прочел", wrong: ["бях прочел", "щях да прочета"], verified: false}
+  - {id: t06, tense: perfect, text: "Учените ___ (открия) нов вид пеперуда в Родопите.", right: "са открили", wrong: ["бяха открили", "щяха да открият"], verified: false}
+  - {id: t07, tense: perfect, text: "Досега никой не ___ (изкача) този връх през зимата.", right: "е изкачил", wrong: ["беше изкачил", "щеше да изкачи"], verified: false}
+  - {id: t08, tense: perfect, text: "Брат ми ___ (посетя) много страни и сега пише книга за пътуванията си.", right: "е посетил", wrong: ["беше посетил", "щеше да посети"], verified: false}
+  - {id: t09, tense: future_past, text: "Ако знаех, ___ (дойда) по-рано.", right: "щях да дойда", wrong: ["бях дошъл", "съм дошъл"], verified: false}
+  - {id: t10, tense: future_past, text: "Мислех, че ___ (вали) цял ден, но слънцето изгря.", right: "щеше да вали", wrong: ["беше валяло", "е валяло"], verified: false}
+  - {id: t11, tense: future_past, text: "Мислехме, че ___ (закъснея) за концерта, но пристигнахме навреме.", right: "щяхме да закъснеем", wrong: ["бяхме закъснели", "сме закъснели"], verified: false}
+  - {id: t12, tense: future_past, text: "Обещах, че ___ (помогна) на баба, но се разболях.", right: "щях да помогна", wrong: ["бях помогнал", "съм помогнал"], verified: false}

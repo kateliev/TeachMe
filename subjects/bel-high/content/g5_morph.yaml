@@ -1,0 +1,108 @@
+# Grade V, topics 7–8: morphemes, spelling at the border of morphemes, unstressed vowels, consonant clusters,
+# подвижно Ъ and непостоянно Ъ. The owner checks every entry (verified: false), above all the morpheme splits.
+# words: a word split into its morphemes: pre (представка), root (корен), suf (наставки), end (окончание); "" = none.
+words:
+  - {id: w1, verified: false, word: "надпис", pre: "над", root: "пис", suf: "", end: ""}
+  - {id: w2, verified: false, word: "писател", pre: "", root: "пис", suf: "ател", end: ""}
+  - {id: w3, verified: false, word: "учителка", pre: "", root: "уч", suf: "ител-к", end: "а"}
+  - {id: w4, verified: false, word: "подводен", pre: "под", root: "вод", suf: "ен", end: ""}
+  - {id: w5, verified: false, word: "безлесен", pre: "без", root: "лес", suf: "ен", end: ""}
+  - {id: w6, verified: false, word: "градинар", pre: "", root: "град", suf: "ин-ар", end: ""}
+  - {id: w7, verified: false, word: "снежинка", pre: "", root: "снеж", suf: "ин-к", end: "а"}
+  - {id: w8, verified: false, word: "морски", pre: "", root: "мор", suf: "ск", end: "и"}
+  - {id: w9, verified: false, word: "приказка", pre: "при", root: "каз", suf: "к", end: "а"}
+  - {id: w10, verified: false, word: "разходка", pre: "раз", root: "ход", suf: "к", end: "а"}
+  - {id: w11, verified: false, word: "изход", pre: "из", root: "ход", suf: "", end: ""}
+  - {id: w12, verified: false, word: "горичка", pre: "", root: "гор", suf: "ичк", end: "а"}
+  - {id: w13, verified: false, word: "прелетни", pre: "пре", root: "лет", suf: "н", end: "и"}
+  - {id: w14, verified: false, word: "читалище", pre: "", root: "чит", suf: "алищ", end: "е"}
+  - {id: w15, verified: false, word: "отговор", pre: "от", root: "говор", suf: "", end: ""}
+  - {id: w16, verified: false, word: "книжарница", pre: "", root: "книж", suf: "ар-ниц", end: "а"}
+  - {id: w18, verified: false, word: "съученик", pre: "съ", root: "уч", suf: "еник", end: ""}
+
+# word families: words with one root, and a word that only looks like them (another root)
+families:
+  - {id: fa1, verified: false, root: "вод", words: [вода, воден, подводен, водопад], odd: водач, why: "„водач“ е от „водя“ (водя някого), а не от „вода“."}
+  - {id: fa2, verified: false, root: "гор", words: [гора, горски, горичка, горист], odd: горещ, why: "„горещ“ е от „горя“, а не от „гора“."}
+  - {id: fa3, verified: false, root: "сол", words: [сол, солен, солница, осолявам], odd: солист, why: "„солист“ е човек, който пее или свири сам; няма връзка със солта."}
+  - {id: fa4, verified: false, root: "мор", words: [море, морски, моряк, задморски], odd: морков, why: "„морков“ няма връзка с морето."}
+  - {id: fa5, verified: false, root: "снег", words: [сняг, снежен, снежинка, снежко], odd: снимка, why: "„снимка“ е от „снимам“, няма връзка със снега."}
+  - {id: fa6, verified: false, root: "пис", words: [пиша, писател, надпис, писмо], odd: писък, why: "„писък“ е силен тънък вик — от „пищя“, а не от „пиша“."}
+  - {id: fa7, verified: false, root: "уч", words: [уча, учител, ученик, научен], odd: учтив, why: "„учтив“ значи вежлив — няма връзка с ученето."}
+  - {id: fa8, verified: false, root: "лет", words: [летя, полет, летец, прелетен], odd: лято, why: "„лято“ е сезонът — няма връзка с летенето."}
+
+# spelling where two morphemes meet
+border:
+  - {id: b1, verified: false, right: "беззвучен", wrong: ["безвучен", "бесзвучен"], rule: "без- + звук: двете з остават."}
+  - {id: b2, verified: false, right: "оттук", wrong: ["отук", "одтук"], rule: "от- + тук: двете т остават."}
+  - {id: b3, verified: false, right: "изпит", wrong: ["испит", "изъпит"], rule: "Представката из- се пише със з, макар да се изговаря [с]."}
+  - {id: b4, verified: false, right: "безполезен", wrong: ["бесполезен", "безъполезен"], rule: "Представката без- се пише със з, макар да се изговаря [с]."}
+  - {id: b5, verified: false, right: "разказ", wrong: ["расказ", "раздказ"], rule: "Представката раз- се пише със з."}
+  - {id: b6, verified: false, right: "подпис", wrong: ["потпис", "подъпис"], rule: "Представката под- се пише с д, макар да се изговаря [т]."}
+  - {id: b7, verified: false, right: "отговор", wrong: ["одговор", "отъговор"], rule: "Представката от- се пише с т, макар да се изговаря [д]."}
+  - {id: b8, verified: false, right: "градски", wrong: ["гратски", "гарадски"], rule: "Коренът град запазва д пред наставката -ски."}
+  - {id: b9, verified: false, right: "братски", wrong: ["брацки", "бравски"], rule: "Коренът брат запазва т пред наставката -ски."}
+  - {id: b10, verified: false, right: "иззвъня", wrong: ["извъня", "исзвъня"], rule: "из- + звъня: двете з остават."}
+  - {id: b11, verified: false, right: "оттам", wrong: ["отам", "одтам"], rule: "от- + там: двете т остават."}
+  - {id: b12, verified: false, right: "беззаконие", wrong: ["безаконие", "бесзаконие"], rule: "без- + закон: двете з остават."}
+  - {id: b13, verified: false, right: "разсеян", wrong: ["расеян", "рассеян"], rule: "Представката раз- се пише със з и пред с."}
+  - {id: b14, verified: false, right: "предсказание", wrong: ["претсказание", "предказание"], rule: "Представката пред- се пише с д, макар да се изговаря [т]."}
+
+# unstressed vowels: the vowel in [ ], the letter it is mixed up with, and a form where it is stressed
+vowels:
+  - {id: v1, verified: false, word: "д[ъ]бове", other: "а", check: "дъб"}
+  - {id: v2, verified: false, word: "з[ъ]би", other: "а", check: "зъб"}
+  - {id: v3, verified: false, word: "гл[а]ва", other: "ъ", check: "глави"}
+  - {id: v4, verified: false, word: "стр[а]на", other: "ъ", check: "страни"}
+  - {id: v5, verified: false, word: "р[а]мене", other: "ъ", check: "рамо"}
+  - {id: v6, verified: false, word: "г[о]ра", other: "у", check: "гори"}
+  - {id: v7, verified: false, word: "в[о]да", other: "у", check: "води"}
+  - {id: v8, verified: false, word: "к[о]за", other: "у", check: "кози"}
+  - {id: v9, verified: false, word: "к[у]чета", other: "о", check: "куче"}
+  - {id: v10, verified: false, word: "[у]чител", other: "о", check: "уча"}
+  - {id: v11, verified: false, word: "п[о]лета", other: "у", check: "поле"}
+  - {id: v12, verified: false, word: "с[у]хар", other: "о", check: "сух"}
+  - {id: v13, verified: false, word: "р[е]ка", other: "и", check: "реки"}
+  - {id: v14, verified: false, word: "п[и]сател", other: "е", check: "пиша"}
+  - {id: v15, verified: false, word: "з[и]ма", other: "е", check: "зими"}
+  - {id: v16, verified: false, word: "с[и]лач", other: "е", check: "сила"}
+  - {id: v17, verified: false, word: "р[и]бар", other: "е", check: "риба"}
+  - {id: v18, verified: false, word: "м[е]тла", other: "и", check: "мета"}
+
+# consonant clusters: the right spelling, the wrong one, and a related word that shows the consonant
+clusters:
+  - {id: c1, verified: false, right: "радостна", wrong: "радосна", check: "радост"}
+  - {id: c2, verified: false, right: "честна", wrong: "чесна", check: "чест"}
+  - {id: c3, verified: false, right: "вестник", wrong: "весник", check: "вест"}
+  - {id: c4, verified: false, right: "участник", wrong: "учасник", check: "участ"}
+  - {id: c5, verified: false, right: "празник", wrong: "праздник", check: "празен"}
+  - {id: c6, verified: false, right: "лесно", wrong: "лестно", check: "лесен"}
+  - {id: c7, verified: false, right: "известна", wrong: "извесна", check: "вест"}
+  - {id: c8, verified: false, right: "опасна", wrong: "опастна", check: "опасен"}
+  - {id: c9, verified: false, right: "здравей", wrong: "здраствей", check: "здраве"}
+  - {id: c10, verified: false, right: "късно", wrong: "къстно", check: "късен"}
+  - {id: c11, verified: false, right: "гостна", wrong: "госна", check: "гост"}
+  - {id: c12, verified: false, right: "грозна", wrong: "грозтна", check: "грозен"}
+
+# подвижно Ъ: the two forms, the group in [ ]
+moving:
+  - {id: m1, verified: false, a: "в[ръ]х", b: "в[ър]хове"}
+  - {id: m2, verified: false, a: "к[ръ]в", b: "к[ър]вав"}
+  - {id: m3, verified: false, a: "г[ръ]б", b: "г[ър]бът"}
+  - {id: m4, verified: false, a: "г[ръ]м", b: "г[ър]меж"}
+  - {id: m5, verified: false, a: "г[ръ]д", b: "г[ър]ди"}
+
+# непостоянно Ъ: the form with ъ and the form without it
+dropping:
+  - {id: d1, verified: false, with: "сладък", without: "сладка"}
+  - {id: d2, verified: false, with: "тънък", without: "тънка"}
+  - {id: d3, verified: false, with: "кротък", without: "кротка"}
+  - {id: d4, verified: false, with: "нисък", without: "ниска"}
+  - {id: d5, verified: false, with: "близък", without: "близка"}
+  - {id: d6, verified: false, with: "гладък", without: "гладка"}
+  - {id: d7, verified: false, with: "тежък", without: "тежка"}
+  - {id: d8, verified: false, with: "добър", without: "добра"}
+  - {id: d9, verified: false, with: "мокър", without: "мокра"}
+  - {id: d10, verified: false, with: "бодър", without: "бодра"}
+  - {id: d11, verified: false, with: "хитър", without: "хитра"}
+  - {id: d12, verified: false, with: "остър", without: "остра"}

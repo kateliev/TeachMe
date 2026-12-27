@@ -1,7 +1,9 @@
-# Simple sentences for the review of grade VII punctuation (the same `gaps` format as sentences.yaml).
+# Simple sentences for the punctuation of grade VI (еднородни части, междуметия) and the review of grade VII
+# punctuation in grade VIII (the same `gaps` format as sentences.yaml).
 #   part: the part of the sentence the comma is about — address (обръщение), interjection (междуметие),
 #         homogeneous (еднородни части), repeated (повторени части), isolated (обособена част),
 #         parenthetical (вметнати думи), introductory (въвеждащи думи)
+#   hom: the homogeneous parts (еднородни части) as they stand in the text, for the "find" game.
 # Drafted by the agent; the owner checks every sentence (verified).
 sentences:
   # обръщение
@@ -16,14 +18,14 @@ sentences:
   - {id: p08, part: interjection, text: "Ах, какъв прекрасен ден!", gaps: [{at: какъв, rule: interj}], verified: false}
   - {id: p09, part: interjection, text: "Ура, пак сме заедно!", gaps: [{at: пак, rule: interj}], verified: false}
   # еднородни части
-  - {id: p10, part: homogeneous, text: "На пазара купихме ябълки, круши и сливи.", gaps: [{at: круши, rule: homog}, {at: и сливи, rule: homog_i}], verified: false}
-  - {id: p11, part: homogeneous, text: "Денят беше слънчев, топъл, приятен.", gaps: [{at: топъл, rule: homog}, {at: приятен, rule: homog}], verified: false}
-  - {id: p12, part: homogeneous, text: "Той е умен, но мързелив.", gaps: [{at: но, rule: homog_adv}], verified: false}
-  - {id: p13, part: homogeneous, text: "Стаята беше малка, но уютна.", gaps: [{at: но, rule: homog_adv}], verified: false}
-  - {id: p14, part: homogeneous, text: "Децата пееха и танцуваха до късно.", gaps: [{at: и танцуваха, rule: homog_i}], verified: false}
-  - {id: p15, part: homogeneous, text: "Ще пиеш ли чай или кафе?", gaps: [{at: или, rule: homog_i}], verified: false}
-  - {id: p16, part: homogeneous, text: "В раницата си носеше тетрадки, учебници, моливи и гумичка.", gaps: [{at: учебници, rule: homog}, {at: моливи, rule: homog}, {at: и гумичка, rule: homog_i}], verified: false}
-  - {id: p17, part: homogeneous, text: "Не на мен, а на теб се обадиха.", gaps: [{at: а на, rule: homog_adv}], verified: false}
+  - {id: p10, part: homogeneous, text: "На пазара купихме ябълки, круши и сливи.", gaps: [{at: круши, rule: homog}, {at: и сливи, rule: homog_i}], hom: [ябълки, круши, сливи], verified: false}
+  - {id: p11, part: homogeneous, text: "Денят беше слънчев, топъл, приятен.", gaps: [{at: топъл, rule: homog}, {at: приятен, rule: homog}], hom: [слънчев, топъл, приятен], verified: false}
+  - {id: p12, part: homogeneous, text: "Той е умен, но мързелив.", gaps: [{at: но, rule: homog_adv}], hom: [умен, мързелив], verified: false}
+  - {id: p13, part: homogeneous, text: "Стаята беше малка, но уютна.", gaps: [{at: но, rule: homog_adv}], hom: [малка, уютна], verified: false}
+  - {id: p14, part: homogeneous, text: "Децата пееха и танцуваха до късно.", gaps: [{at: и танцуваха, rule: homog_i}], hom: [пееха, танцуваха], verified: false}
+  - {id: p15, part: homogeneous, text: "Ще пиеш ли чай или кафе?", gaps: [{at: или, rule: homog_i}], hom: [чай, кафе], verified: false}
+  - {id: p16, part: homogeneous, text: "В раницата си носеше тетрадки, учебници, моливи и гумичка.", gaps: [{at: учебници, rule: homog}, {at: моливи, rule: homog}, {at: и гумичка, rule: homog_i}], hom: [тетрадки, учебници, моливи, гумичка], verified: false}
+  - {id: p17, part: homogeneous, text: "Не на мен, а на теб се обадиха.", gaps: [{at: а на, rule: homog_adv}], hom: [мен, теб], verified: false}
   # повторени части
   - {id: p18, part: repeated, text: "Вървяхме, вървяхме и най-сетне стигнахме.", gaps: [{at: вървяхме и, rule: repeat}], verified: false}
   - {id: p19, part: repeated, text: "Чаках, чаках, но никой не дойде.", gaps: [{at: чаках, rule: repeat}, {at: но, rule: homog_adv}], verified: false}
@@ -46,3 +48,29 @@ sentences:
   - {id: p34, part: introductory, text: "Според мен той е прав.", gaps: [{at: той, rule: intro_word}], verified: false}
   - {id: p35, part: introductory, text: "Значи срещата е утре.", gaps: [{at: срещата, rule: intro_word}], verified: false}
   - {id: p36, part: introductory, text: "Всъщност аз не съм виновен.", gaps: [{at: аз, rule: intro_word}], verified: false}
+  # междуметия (VI клас)
+  - {id: p40, part: interjection, text: "Ах, колко е красиво морето!", gaps: [{at: колко, rule: interj}], verified: false}
+  - {id: p41, part: interjection, text: "Ура, спечелихме мача!", gaps: [{at: спечелихме, rule: interj}], verified: false}
+  - {id: p42, part: interjection, text: "Олеле, изпуснах автобуса!", gaps: [{at: изпуснах, rule: interj}], verified: false}
+  - {id: p43, part: interjection, text: "Хей, почакай малко!", gaps: [{at: почакай, rule: interj}], verified: false}
+  - {id: p44, part: interjection, text: "Уф, колко е горещо днес!", gaps: [{at: колко, rule: interj}], verified: false}
+  - {id: p45, part: interjection, text: "Браво, решил си задачата правилно!", gaps: [{at: решил, rule: interj}], verified: false}
+  - {id: p46, part: interjection, text: "Леле, какъв голям сладолед!", gaps: [{at: какъв, rule: interj}], verified: false}
+  - {id: p47, part: interjection, text: "Ало, кой се обажда?", gaps: [{at: кой, rule: interj}], verified: false}
+  # еднородни части (VI клас)
+  - {id: p50, part: homogeneous, text: "Във вазата имаше рози, лалета и нарциси.", gaps: [{at: лалета, rule: homog}, {at: и нарциси, rule: homog_i}], hom: [рози, лалета, нарциси], verified: false}
+  - {id: p51, part: homogeneous, text: "Котката мяучеше, драскаше и не ни оставяше на мира.", gaps: [{at: драскаше, rule: homog}, {at: и не, rule: homog_i}], hom: [мяучеше, драскаше, оставяше], verified: false}
+  - {id: p52, part: homogeneous, text: "И мама, и татко дойдоха на тържеството.", gaps: [{at: и татко, rule: homog_rep}], hom: [мама, татко], verified: false}
+  - {id: p53, part: homogeneous, text: "Ще отидем или на море, или на планина.", gaps: [{at: или на планина, rule: homog_rep}], hom: [море, планина], verified: false}
+  - {id: p54, part: homogeneous, text: "Нито Иван, нито Петър знаеше отговора.", gaps: [{at: нито Петър, rule: homog_rep}], hom: [Иван, Петър], verified: false}
+  - {id: p55, part: homogeneous, text: "Денят беше студен, но слънчев.", gaps: [{at: но, rule: homog_adv}], hom: [студен, слънчев], verified: false}
+  - {id: p56, part: homogeneous, text: "Учителката говореше бавно и ясно.", gaps: [{at: и ясно, rule: homog_i}], hom: [бавно, ясно], verified: false}
+  - {id: p57, part: homogeneous, text: "Прочетох не една, а три книги.", gaps: [{at: а три, rule: homog_adv}], hom: [една, три], verified: false}
+  - {id: p58, part: homogeneous, text: "Децата тичаха, смееха се, пееха.", gaps: [{at: смееха, rule: homog}, {at: пееха, rule: homog}], hom: [тичаха, смееха, пееха], verified: false}
+  - {id: p59, part: homogeneous, text: "В гората растат дъбове, букове, борове и брези.", gaps: [{at: букове, rule: homog}, {at: борове, rule: homog}, {at: и брези, rule: homog_i}], hom: [дъбове, букове, борове, брези], verified: false}
+  - {id: p60, part: homogeneous, text: "Вземи молив или химикалка.", gaps: [{at: или химикалка, rule: homog_i}], hom: [молив, химикалка], verified: false}
+  - {id: p61, part: homogeneous, text: "Морето беше спокойно, синьо, безкрайно.", gaps: [{at: синьо, rule: homog}, {at: безкрайно, rule: homog}], hom: [спокойно, синьо, безкрайно], verified: false}
+  - {id: p62, part: homogeneous, text: "Сестра ми свири на пиано и на цигулка.", gaps: [{at: и на цигулка, rule: homog_i}], hom: [пиано, цигулка], verified: false}
+  - {id: p63, part: homogeneous, text: "Той е малък, но смел.", gaps: [{at: но, rule: homog_adv}], hom: [малък, смел], verified: false}
+  - {id: p64, part: homogeneous, text: "И в дъжд, и в сняг кучето ни чакаше пред вратата.", gaps: [{at: и в сняг, rule: homog_rep}], hom: [дъжд, сняг], verified: false}
+  - {id: p65, part: homogeneous, text: "Нито пишеше, нито четеше, а само гледаше през прозореца.", gaps: [{at: нито четеше, rule: homog_rep}, {at: а само, rule: homog_adv}], hom: [пишеше, четеше, гледаше], verified: false}

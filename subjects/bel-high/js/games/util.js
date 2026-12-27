@@ -1,4 +1,4 @@
-/*! TeachMe — Български език (гимназия) · helpers shared by the item generators · PolyForm Noncommercial 1.0.0 */
+/*! TeachMe — Български език (V–XII клас) · helpers shared by the item generators · PolyForm Noncommercial 1.0.0 */
 
 export const uniq = (a) => [...new Set(a)];
 

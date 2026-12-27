@@ -63,3 +63,42 @@ numbers matter, `params`. Lines the app does not train are under `excluded:` wit
 8. **The protractor** in the games has one scale (0 on the right). The hint for the classic mistake (reading the other
    scale: 180° − x) appears when the child types that value.
 9. **Prerequisites added because of the items' words:** `g4.geo.circle` needs `g1.meas.measure_segment` (сантиметър).
+
+## Grade V (added 2026-12-27)
+
+Source: `up_v_math.pdf` (mon.bg, nfs/2023/11). 39 skills in the five topics; every quote checked by the tool.
+- **Logic and statistics** have no topic of their own in the programme (only expected results on pages 1–2): the
+  logic skill is under topic 1 (statements about divisibility), the tables and charts under topic 3 (where the
+  programme lists them). Please confirm.
+- **„просто и съставно число“** is quoted from the column of new terms (page 3) — there is no sentence of its own.
+- **Areas of figures** are split in two skills (успоредник и ромб; триъгълник и трапец) with the same quote.
+- **Terms moved from grade VI**: съждение, отрицание на съждение, степен, просто число, прост множител, десетична
+  дроб, процент, обикновена дроб, диаграма, развивка, лице на повърхнина, обем. The grade-VI definitions of обем and
+  лице на повърхнина (with prisms and cylinders) were replaced by the simpler grade-V ones.
+- `excluded`: interpreting a model result in words, „следва“ and „еквивалентност“, open everyday cases.
+
+## Grade VI (added 2026-12-27)
+
+The app has no grade V yet; grade VI follows grade IV.
+
+1. **Source:** `up_vi_math.pdf` (mon.bg, nfs/2023/11). Topics `g6.t1`–`g6.t6` as in the content table: Рационални
+   числа, Степенуване, Уравнения, Пропорции, Елементи от вероятности и статистика, Геометрични фигури и тела.
+2. **Areas:** grade VI names its areas differently (Числа. Алгебра; Фигури и тела; Функции. Измерване; Логически знания;
+   Елементи от вероятности и статистика; Моделиране). `tools/build.py` has them as `AREAS_6`.
+3. **Skills (33)** from the content table (pp. 3–6) and the expected results (pp. 1–2). Left out, under `excluded:`:
+   explaining a result in words, collecting data, "ако…, то…", "следва", "еквивалентност" (no game yet).
+4. **Grade-V words** the items use are defined with `official: false` and "(V клас)": дроб, десетична дроб, процент,
+   просто число, обем; and words the programme uses without listing them (уравнение, корен, хипотенуза, катет,
+   множество, сечение, обединение, вероятност, средноаритметично, призма, развивка …). Please read the definitions.
+5. **Prerequisites:** `g6.rat.numbers` requires 19 skills of grades I–IV. Together with what they require they name
+   every term of grades I–IV, so the grade-VI items may use any earlier word (произведение, обиколка, градус …). For a
+   child in grade VI these skills are known anyway. `g6.geo.polygon` requires `g6.rat.numbers` (the topics come in
+   order). Is this the right way, or should grade VI get a "base terms" list instead?
+6. **Ranges** (`params`): integers mostly −30…30; decimals with one digit in ±; fractions only in comparing and powers.
+   Powers up to 100 000. Pythagorean triples up to 60. Circle and solids with π as a coefficient ("10π см"), and the
+   circumference also with π ≈ 3,14.
+7. **The number pad** has a ± key (and a decimal comma where the answer may be a decimal) for every grade-VI number
+   item, also where the answer is positive, so that the pad does not give the sign away.
+8. **Quadrants** are numbered I–IV anticlockwise from the upper right. **Symmetric points:** spoken of as "спрямо
+   абсцисната ос / ординатната ос / координатното начало".
+9. **Probability** is written as a reduced fraction ("1/2"), 0 for impossible and 1 for certain events.

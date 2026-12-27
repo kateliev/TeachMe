@@ -50,3 +50,61 @@ These keys look machine-made; some answers contradict the textbook's own rule in
 - The owner's own test (`test-bel-8-klas-punktuacia.md`): №4 and part II sentence 5 expect a comma before the
   уточняваща дума („…, веднага щом…“, „…, чак след като…“). By item 1 there is no comma there, so in №4 all four
   options have a mistake.
+
+## Grade V (added 2026-12-27)
+
+Source: `up_v_bge.pdf` (mon.bg, nfs/2023/11). All 16 topics, 25 skills, 8 lessons. Everything is `verified: false`.
+- **Where:** grade V is in this subject (now "Български език · V–XII клас") like grade VI. Words the child knows from
+  grades III–IV (подлог, сказуемо, корен, представка, наставка, окончание, неударена гласна) are defined here with
+  `official: false` and have no term pattern, so the games may use them.
+- **Plan of a text** (`g5.text.plan`) is a skill although it is in the communication hours (page 7): ordering and
+  completing a plan can be checked. Dialogue, introducing oneself and the answer to a life question are `excluded`.
+- **Подвижно Ъ** (`content/g5_morph.yaml`, `moving`): I did not state the rule with counting consonants; the lesson and
+  the games say "пишем, както изговаряме, сверяваме двете форми" (връх — върхове). Please give the exact wording of
+  the rule you want, and check the five pairs.
+- **Непостоянно Ъ**: only adjectives -ък/-ър → -ка/-ра (сладък — сладка, добър — добра). Nouns (вятър — ветрове, огън —
+  огньове) are left out because they mix in other changes.
+- **Морфеми** (`words`): please check every split, above all учителка (уч-ител-к-а), читалище (чит-алищ-е),
+  съученик (съ-уч-еник), градинар (град-ин-ар). The game asks only for one morpheme at a time and never for a
+  suffix written with a hyphen (тел-к).
+- **Word families**: the "odd" words (водач, горещ, солист, морков, снимка, писък, учтив, лято) — check that you agree
+  they are another root for a grade-V child.
+- **Неударени гласни** (`vowels`): the check words (глава — глави, страна — страни, рамене — рамо, река — реки,
+  метла — мета) — please confirm the stress.
+- **Глаголи** (`g5_verbs.yaml`): 20 verbs with aorist, imperfect and both participles. Third conjugation and вървя,
+  седя have forms that sound the same in both tenses; the games skip them where the answer would be ambiguous. The
+  imperfect participle plural with е (четял — четели) is asked only for verbs with -ял (чета, плета, вървя, седя).
+  The term „променливо я“ is a grade-VI term, so grade V says only "я се променя в е".
+- **Етикет и официално общуване** (`g5_comm.yaml`): the wrong formulas include slang (Мерси, бе!; Сори) on purpose.
+  „книжовни думи“ was replaced by „подбрани думи“ (книжовен език is a grade-VIII term).
+- **Логическо ударение**: one stressed word per question; for phrases (Нова година) the question was changed.
+- **Членуване**: the rule "пълен член, когато е подлог" with the check "той / него". Proper names and neuter nouns
+  are left out of the article game.
+- **Lexis**: homonyms (кола, бор, град, рак, мина, лама, брак) — „мина“ на молив and „брак“ (негодна стока) please check;
+  synonym groups were cut to pairs where the third word was doubtful.
+
+## Grade VI (added 2026-12-27)
+
+Source: `up_vi_bge.pdf` (mon.bg, nfs/2023/11). All 15 topics, 19 skills, 8 lessons (some topics share a lesson:
+1–2, 3–6, 8–9, 10–12). The 17 hours on communication (отговор на научен въпрос, обява и покана) are under `excluded`:
+the student writes a text of their own and a teacher checks it.
+- **Where:** grade VI is in this subject (now "Български език · V–XII клас"), not in `subjects/bel/`: like grade VIII
+  it is built on sentences, short texts and rules. Moving it is cheap if you prefer otherwise.
+- **„сложно съчинено изречение“** is a new term of grade VI (the grade-VIII file called it grade VII). It is now defined
+  in `grade-6.yaml`; `g8.syn.compound` requires `g6.syn.compound`, and `g8.punct.simple` requires
+  `g6.syn.homogeneous` (the comma rules of the simple sentence speak of съюз, междуметие, еднородни части).
+- **Pronouns** (`content/pronouns.yaml`): the groups (за лице или предмет, за признак, за притежание, за количество,
+  място, време, начин, причина) and which words belong to each kind. Doubtful: „какво“ is left out (pronoun for a thing
+  and neuter of „какъв“); „нищо“ and „нещо“ are under "за лице или предмет"; „толкова“ as показателно.
+- **Променливо Я** (`content/ya.yaml`): 34 pairs and 8 exceptions. The only exceptions used are the verb forms
+  -яхме/-яхте (видяхме, бяхте). Please check the "why" of each pair (next syllable or unstressed), e.g. хлебар,
+  брегове, места, седя as "unstressed".
+- **Verb forms** (`content/verbs.yaml`): сегашно деятелно причастие only of verbs whose form I am sure of (четящ,
+  пишещ, вървящ, ходещ…); wrong forms in the games are made with a prefix (прочетящ, напишейки) — the rule "only of
+  несвършен вид". Please check all present forms and participles, and the 12 sentences for choosing a tense.
+- **Съюз, междуметие, частица** (`content/wordclass.yaml`): words that are also another part of speech (да, дали, като,
+  когато, пък, нито) are left out of the games on purpose. „уж“ and „ще“ as частици.
+- **Научен текст** (`content/science.yaml`): 8 short texts written for TeachMe (thesis, three arguments, conclusion),
+  17 fragments for описание/повествование/разсъждение, 12 sentences with terms. Facts to check: кирилицата (края на IX
+  век, Преслав, над 250 милиона), Дунав — граница с Румъния.
+- **New comma rule** `homog_rep`: comma before the second of repeated conjunctions between homogeneous parts.

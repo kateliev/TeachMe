@@ -66,7 +66,9 @@ function checkShape(it, where) {
     if (c.optionFigures) assert.equal(c.optionFigures.length, c.options.length, `${w}: a figure per option`);
   };
   const numberOk = (c, w) => {
-    assert.ok(Number.isInteger(Number(c.answer)) && Number(c.answer) >= 0, `${w}: answer ${c.answer} is not a whole number ≥ 0`);
+    const a = Number(c.answer);
+    assert.ok(Number.isFinite(a) && (c.decimal || Number.isInteger(a)) && (c.signed || a >= 0), `${w}: answer ${c.answer} does not fit the pad (signed: ${!!c.signed}, decimal: ${!!c.decimal})`);
+    assert.equal(String(a), String(c.answer), `${w}: the answer must be a plain number`);
     for (const k of Object.keys(c.hints || {})) assert.notEqual(k, String(c.answer), `${w}: a hint on the right answer`);
   };
   switch (it.kind) {
@@ -350,7 +352,7 @@ test('100 simulated weeks: lesson length, variety, no game twice in a row, boss 
 });
 
 test('every topic of the programme: a parent opens it and gets a lesson of 10 items from it alone', () => {
-  assert.equal(skills.topics.length, 22);
+  assert.equal(skills.topics.length, 33);
   for (const tp of skills.topics) {
     const progress = newProgress(), rng = makeRng(tp.id.length * 7 + tp.grade);
     openSkills(progress, tp.skills);

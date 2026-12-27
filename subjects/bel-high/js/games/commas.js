@@ -1,10 +1,10 @@
-/*! TeachMe — Български език (гимназия) · comma games: all commas, one gap, find the error, count · PolyForm Noncommercial 1.0.0 */
+/*! TeachMe — Български език (V–XII клас) · comma games: all commas, one gap, find the error, count · PolyForm Noncommercial 1.0.0 */
 // Every sentence lists its comma decisions (`gaps`, each with a rule of content/punctuation.yaml); tools/build.py
 // checks that the text agrees with them. The games take the sentence as written for right and flip a gap for wrong.
 import { choice, pickFree } from './util.js';
 import { gapAt, setGap } from '../data.js';
 
-const SIMPLE = ['addr', 'interj', 'homog', 'homog_i', 'homog_adv', 'repeat', 'isolated', 'parenth', 'intro_word'];
+const SIMPLE = ['addr', 'interj', 'homog', 'homog_i', 'homog_adv', 'homog_rep', 'repeat', 'isolated', 'parenth', 'intro_word'];
 const COMPOUND = ['comp_asyndetic', 'comp_adversative', 'comp_repeated', 'comp_ta', 'comp_i'];
 const REL = ['rel'];
 const OBJ = ['obj_che', 'obj_other', 'obj_before', 'obj_many', 'obj_particle'];
@@ -13,6 +13,11 @@ const ADV = ['adv', 'adv_particle', 'conj_whole'];
 
 /** Per skill: the sentences it draws from and the rules whose gaps it asks about. */
 export const PUNCT = {
+  // grade VI
+  'g6.word.spelling': { pool: (c) => c.interjections, rules: ['interj'] },
+  'g6.syn.homogeneous': { pool: (c) => c.homogeneous, rules: ['homog', 'homog_i', 'homog_adv', 'homog_rep'] },
+  'g6.syn.compound': { pool: (c) => c.compound, rules: COMPOUND },
+  // grade VIII
   'g8.punct.simple': { pool: (c) => c.simple, rules: SIMPLE },
   'g8.syn.compound': { pool: (c) => c.compound, rules: COMPOUND },
   'g8.punct.relative': { pool: (c) => c.subordinate.filter((s) => c.hasRule(s, REL)), rules: REL },
@@ -159,5 +164,5 @@ export const positions = {
       key: `ppos:${s.id}`, words: [s.id], terms: ctx.skill.terms,
       explain: `${s.text} ${rulesOf(ctx.c, s)}`,
     });
-  })).filter(([id]) => ['g8.punct.simple', 'g8.punct.relative', 'g8.punct.adverbial', 'g8.punct.mixed'].includes(id))),
+  })).filter(([id]) => ['g6.syn.homogeneous', 'g8.punct.simple', 'g8.punct.relative', 'g8.punct.adverbial', 'g8.punct.mixed'].includes(id))),
 };

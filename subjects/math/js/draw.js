@@ -454,3 +454,81 @@ export function solid(name, { mark = null, w = 1, h = 1 } = {}) {
   }
   throw new Error(name);
 }
+
+// --- grade VI ------------------------------------------------------------------------------------------------------
+const signed = (v) => (v < 0 ? `−${-v}` : String(v));
+
+/**
+ * A coordinate plane from −r to r on both axes: grid, axes with arrows, x, y, O and the numbers on the axes.
+ * points: [{x, y, name}]; poly: points joined into a shaded polygon (vertices of a figure).
+ */
+export function coordPlane(points = [], { r = 6, poly = null } = {}) {
+  const S = 6, M = 9, W = 2 * r * S + 2 * M, C = M + r * S;
+  const X = (x) => C + x * S, Y = (y) => C - y * S;
+  let s = '';
+  for (let i = -r; i <= r; i++) s += line(X(i), M, X(i), W - M, 0.15, ' opacity="0.6"') + line(M, Y(i), W - M, Y(i), 0.15, ' opacity="0.6"');
+  s += line(M - 4, C, W - M + 4, C, 0.6) + `<path d="M ${n2(W - M + 4)} ${n2(C)} l -2.5 -1.4 v 2.8 z" fill="currentColor"/>`;
+  s += line(C, W - M + 4, C, M - 4, 0.6) + `<path d="M ${n2(C)} ${n2(M - 4)} l -1.4 2.5 h 2.8 z" fill="currentColor"/>`;
+  s += text(W - M + 3, C + 4, 'x', 4.5, ' font-style="italic"') + text(C + 4, M - 3, 'y', 4.5, ' font-style="italic"') + text(C - 2.5, C + 3, 'O', 3.5);
+  for (let i = -r; i <= r; i++) {
+    if (!i) continue;
+    s += line(X(i), C - 0.8, X(i), C + 0.8, 0.4) + line(C - 0.8, Y(i), C + 0.8, Y(i), 0.4);
+    s += text(X(i), C + 3.2, signed(i), 2.6) + text(C - 1.6, Y(i), signed(i), 2.6, '', 'end');
+  }
+  if (poly) s += `<polygon points="${poly.map((p) => `${n2(X(p.x))},${n2(Y(p.y))}`).join(' ')}" class="shade" fill-opacity="0.5" stroke="currentColor" stroke-width="0.6"/>`;
+  for (const p of points) {
+    s += circle(X(p.x), Y(p.y), 1.4, 'accent', ' stroke="currentColor" stroke-width="0.3"');
+    if (p.name) s += text(X(p.x) + (p.x >= 0 ? 3 : -3), Y(p.y) - 3, p.name, 4.5, ' font-weight="700"');
+  }
+  return svg(W, W, s, 'shape');
+}
+
+/** A regular n-gon; center: the centre O; radius: a line from O to a vertex; central: the central angle shaded. */
+export function regularPolygon(n, { center = false, radius = false, central = false, side = null } = {}) {
+  const R = 24, O = [32, 32], at = (k) => [O[0] + R * Math.cos(-Math.PI / 2 + (2 * Math.PI * k) / n), O[1] + R * Math.sin(-Math.PI / 2 + (2 * Math.PI * k) / n)];
+  const pts = Array.from({ length: n }, (_, k) => at(k));
+  let s = '';
+  if (central) s += `<polygon points="${[O, pts[0], pts[1]].map((p) => p.map(n2).join(',')).join(' ')}" class="shade"/>`;
+  s += `<polygon points="${pts.map((p) => p.map(n2).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/>`;
+  if (center || central || radius) s += circle(...O, 1.2, '', ' fill="currentColor"') + text(O[0], O[1] + 4.5, 'O', 4.5, ' font-weight="700"');
+  if (central) s += line(...O, ...pts[0], 0.6) + line(...O, ...pts[1], 0.6);
+  if (radius) s += line(...O, ...pts[0], 1, ' class="accent-stroke"');
+  if (side) {
+    const m = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2], d = [m[0] - O[0], m[1] - O[1]], L = Math.hypot(...d);
+    s += text(m[0] + (d[0] / L) * 5, m[1] + (d[1] / L) * 5, side, 4.5, ' font-weight="700"');
+  }
+  return svg(64, 64, s, 'shape');
+}
+
+/** A right triangle with legs a (bottom) and b (left), drawn to scale; labels: {a, b, c} as short texts (e.g. "6 см", "?"). */
+export function rightTriangle(a, b, labels = {}) {
+  const k = Math.min(60 / a, 40 / b), M = 10, A = [M, M + b * k], B = [M + a * k, M + b * k], Cc = [M, M];
+  let s = `<polygon points="${[A, B, Cc].map((p) => p.map(n2).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>`;
+  s += `<polyline points="${n2(A[0])},${n2(A[1] - 4)} ${n2(A[0] + 4)},${n2(A[1] - 4)} ${n2(A[0] + 4)},${n2(A[1])}" fill="none" stroke="currentColor" stroke-width="0.4"/>`;
+  if (labels.a) s += text((A[0] + B[0]) / 2, A[1] + 5, labels.a, 4.5, ' font-weight="700"');
+  if (labels.b) s += text(A[0] - 2, (A[1] + Cc[1]) / 2, labels.b, 4.5, ' font-weight="700"', 'end');
+  if (labels.c) s += text((B[0] + Cc[0]) / 2 + 4, (B[1] + Cc[1]) / 2 - 3, labels.c, 4.5, ' font-weight="700"', 'start');
+  return svg(a * k + 2 * M + 14, b * k + 2 * M, s, 'shape');
+}
+
+/** A bar chart (правоъгълна диаграма): rows [{name, v}], values ≥ 0, a scale on the left every `step`. */
+export function barChart(rows, step = 5) {
+  const top = Math.ceil(Math.max(...rows.map((r) => r.v), step) / step) * step, H = 50, L = 14, bw = 12, gap = 6;
+  const W = L + rows.length * (bw + gap) + 4, Y = (v) => 6 + H - (v / top) * H;
+  let s = line(L, 6, L, 6 + H, 0.5) + line(L, 6 + H, W, 6 + H, 0.5);
+  for (let v = 0; v <= top; v += step) s += line(L - 1, Y(v), W, Y(v), 0.15, ' opacity="0.7"') + text(L - 2, Y(v), String(v), 3.5, '', 'end');
+  rows.forEach((r, i) => {
+    const x = L + gap / 2 + i * (bw + gap);
+    s += `<rect x="${n2(x)}" y="${n2(Y(r.v))}" width="${bw}" height="${n2(6 + H - Y(r.v))}" class="accent" fill-opacity="0.65" stroke="currentColor" stroke-width="0.4"/>`;
+    s += text(x + bw / 2, 6 + H + 4.5, r.name, 3.6);
+  });
+  return svg(W, H + 14, s);
+}
+
+/** A right triangular prism (палатка), standing on a rectangle; hidden edges dashed. */
+export function prism3() {
+  const dash = ' stroke-dasharray="1.6 1.2"', E = (p, q, hid = false) => line(...p, ...q, 0.8, hid ? dash : '');
+  const A = [8, 50], B = [34, 50], T = [21, 22], d = [18, -10], A2 = [A[0] + d[0], A[1] + d[1]], B2 = [B[0] + d[0], B[1] + d[1]], T2 = [T[0] + d[0], T[1] + d[1]];
+  const s = E(A, B) + E(B, T) + E(T, A) + E(B, B2) + E(T, T2) + E(B2, T2) + E(A, A2, true) + E(A2, B2, true) + E(A2, T2, true);
+  return svg(60, 58, s, 'shape');
+}

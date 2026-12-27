@@ -8,12 +8,14 @@ import { problem, moretimes, barmodel, solution, solutionHunt, MODEL } from './w
 import { pyramid, triangle, magic, estimate, asn } from './puzzles.js';
 import { forSkills } from './util.js';
 import { G4 } from './grade4.js';
+import { G5 } from './grade5.js';
+import { G6 } from './grade6.js';
 
 // The mistake hunt also takes written solutions of word problems.
 const hunt = { ...bughunt, modes: { ...forSkills(MODEL, solutionHunt), ...bughunt.modes } };
 
-// Grade IV modes live in grade4.js and are added to the games with the same id.
-const withG4 = (g) => (G4[g.id] ? { ...g, modes: { ...g.modes, ...G4[g.id] } } : g);
+// Grade IV, V and VI modes live in grade4.js, grade5.js and grade6.js and are added to the games with the same id.
+const withG4 = (g) => ({ ...g, modes: { ...g.modes, ...(G4[g.id] || {}), ...(G5[g.id] || {}), ...(G6[g.id] || {}) } });
 const ALL = [facts, numline, compare, build, hidden, orderops, hunt, problem, moretimes, barmodel, solution, shapes, grid, rulerGame, perimeter,
   clockGame, moneyGame, units, fractions, tableGame, sorter, order, truefalse, columnGame, pyramid, triangle, magic, estimate, asn].map(withG4);
 
