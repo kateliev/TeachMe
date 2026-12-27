@@ -69,3 +69,12 @@ nouns:
   - {id: team, sg: отбор, pl: отбори, count: отбора, gender: m, tags: [team], verified: false}
   - {id: bus, sg: автобус, pl: автобуси, count: автобуса, gender: m, tags: [vehicle], verified: false}
   - {id: table, sg: маса, pl: маси, count: маси, gender: f, tags: [table], verified: false}
+  # big numbers (grade IV): only templates with minMax ≥ 10000 use these tags
+  - {id: visitor, sg: посетител, pl: посетители, count: посетители, gender: m, person: true, tags: [big_people], verified: false}
+  - {id: spectator, sg: зрител, pl: зрители, count: зрители, gender: m, person: true, tags: [big_people], verified: false}
+  - {id: ticket, sg: билет, pl: билети, count: билета, gender: m, tags: [big_sold], verified: false}
+  - {id: newspaper, sg: вестник, pl: вестници, count: вестника, gender: m, tags: [big_sold], verified: false}
+  - {id: bottle, sg: бутилка, pl: бутилки, count: бутилки, gender: f, tags: [big_make], verified: false}
+  - {id: brick, sg: тухла, pl: тухли, count: тухли, gender: f, tags: [big_make], verified: false}
+  - {id: farm_egg, sg: яйце, pl: яйца, count: яйца, gender: n, tags: [big_farm], verified: false}
+  - {id: sapling, sg: фиданка, pl: фиданки, count: фиданки, gender: f, tags: [big_plant], verified: false}

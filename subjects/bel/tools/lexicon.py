@@ -24,7 +24,7 @@ def load() -> dict:
         return yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else default
 
     return {"words": y("words.yaml", []), "sentences": y("sentences.yaml", []),
-            "closed": y("closed.yaml", {}), "situations": y("situations.yaml", [])}
+            "closed": y("closed.yaml", {}), "situations": y("situations.yaml", []), "g4": y("grade4.yaml", {})}
 
 
 def surface_forms(words: list[dict]) -> dict[str, str]:
@@ -162,6 +162,97 @@ def check(data: dict | None = None) -> list[str]:
                 errs.append(f"sentence {sid}: highlight not in text")
             if s.get("lemma") not in forms:
                 errs.append(f"sentence {sid}: lemma {s.get('lemma')} not in the bank")
+    return errs + check_g4(data.get("g4") or {})
+
+
+def _toks(text: str) -> list[str]:
+    """Word tokens of a sentence, as js/games/util.js tokens() splits them."""
+    import re
+    return re.findall(r"[А-Яа-яЀ-ӿѝ-]+", text)
+
+
+def _has_seq(text: str, phrase: str) -> bool:
+    t, p = _toks(text), _toks(phrase)
+    return bool(p) and any(t[i:i + len(p)] == p for i in range(len(t) - len(p) + 1))
+
+
+def check_g4(g: dict) -> list[str]:
+    """The grade-IV data (lexicon/grade4.yaml): every annotation must match its text."""
+    errs: list[str] = []
+    if not g:
+        return errs
+    for a, b in g.get("antonyms", []):
+        if a == b:
+            errs.append(f"antonyms: {a} = {b}")
+    for grp in g.get("antonyms_context", []):
+        ants = [u["antonym"] for u in grp["uses"]]
+        if len(set(ants)) != len(ants):
+            errs.append(f"antonyms_context {grp['word']}: antonyms repeat")
+        for u in grp["uses"]:
+            if grp["word"] not in u["phrase"]:
+                errs.append(f"antonyms_context {grp['word']}: '{u['phrase']}' does not use the word")
+    for c in g.get("compounds", []):
+        if "".join(c["parts"]) != c["word"] or len(c["parts"]) != 3:
+            errs.append(f"compound {c['word']}: parts {c['parts']} do not make the word")
+    for c in g.get("compounds_hyphen", []):
+        if c["word"].count("-") != 1:
+            errs.append(f"compound {c['word']}: needs one hyphen")
+    for key in ("er_el", "stv", "numeral_spelling"):
+        for e in g.get(key, []):
+            if e["gap"].count("_") != 1 or e["gap"].replace("_", e["fill"]) != e["word"]:
+                errs.append(f"{key} {e['word']}: gap {e['gap']} with '{e['fill']}' is not the word")
+            if e["other"] == e["fill"]:
+                errs.append(f"{key} {e['word']}: the wrong letter is the right one")
+            for w in e.get("wrong", []):
+                if w == e["word"]:
+                    errs.append(f"{key} {e['word']}: a wrong spelling is the right one")
+    for s in g.get("clitic_sentences", []):
+        if s["w"] not in _toks(s["text"]):
+            errs.append(f"clitic sentence '{s['text']}': no '{s['w']}'")
+    for s in g.get("simple_sentences", []):
+        for k in ("subj", "pred"):
+            if not _has_seq(s["text"], s[k]):
+                errs.append(f"simple sentence '{s['text']}': {k} '{s[k]}' not in the text")
+    links = {"и", "а", "но", "или", "че", "защото", "когато", "none", "mixed"}
+    for s in g.get("complex_sentences", []):
+        t = s["text"]
+        if len(s["preds"]) < 2:
+            errs.append(f"complex sentence '{t}': fewer than 2 predicates")
+        for p in s["preds"]:
+            if not _has_seq(t, p):
+                errs.append(f"complex sentence '{t}': predicate '{p}' not in the text")
+        if s["link"] not in links:
+            errs.append(f"complex sentence '{t}': unknown link {s['link']}")
+        if s["link"] in ("а", "но", "че", "защото", "none") and "," not in t:
+            errs.append(f"complex sentence '{t}': needs a comma")
+        if s["link"] in ("и", "или") and "," in t:
+            errs.append(f"complex sentence '{t}': no comma before a single {s['link']}")
+        if s.get("parts") and len(s["parts"]) != len(s["preds"]):
+            errs.append(f"complex sentence '{t}': one part per predicate")
+    fr = g.get("article_frames", {})
+    for f in fr.get("subject", []):
+        if not f.startswith("{N}"):
+            errs.append(f"article frame '{f}': the subject comes first")
+    for f in fr.get("other", []):
+        if "{n}" not in f:
+            errs.append(f"article frame '{f}': no {{n}}")
+    for v in g.get("tenses", []):
+        if len(v["present"]) != 4 or len(v["past"]) != 4:
+            errs.append(f"tense {v['verb']}: needs 4 present and 4 past forms")
+        if v["present"][0] != v["verb"]:
+            errs.append(f"tense {v['verb']}: the first present form is the verb itself")
+    for s in g.get("numeral_sentences", []):
+        if s["num"] not in _toks(s["text"]) or s["kind"] not in ("card", "ord"):
+            errs.append(f"numeral sentence '{s['text']}': numeral or kind")
+    for s in g.get("speech", []):
+        if "„" not in s["direct"] or "“" not in s["direct"] or "„" in s["indirect"]:
+            errs.append(f"speech '{s['direct']}': quotes")
+    for st in g.get("stories", []):
+        if len(st) < 3 or len(set(st)) != len(st):
+            errs.append(f"story '{st[0]}': needs 3+ different sentences")
+    for r in g.get("repeats", []):
+        if _toks(r["text"]).count(r["word"]) < 2:
+            errs.append(f"repeat '{r['text']}': '{r['word']}' is not repeated")
     return errs
 
 

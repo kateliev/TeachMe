@@ -37,7 +37,12 @@ async function start() {
   }
   const entry = SHEETS.find((s) => s.id === id);
   if (!entry) { location.replace('sheets.html'); return; }
-  const { sheet } = await entry.load();
+  const mod = await entry.load();
+  let sheet = mod.sheet;
+  if (!sheet) {   // a sheet made from the curriculum (ranges from the skills' params) and the content (units)
+    const [curriculum, raw] = await Promise.all([fetch('data/curriculum.json').then((r) => r.json()), fetch('data/content.json').then((r) => r.json())]);
+    sheet = mod.makeSheet({ skills: Object.fromEntries(curriculum.skills.map((s) => [s.id, s])), content: makeContent(raw) });
+  }
   await startSheet(sheet, { t, back: { href: 'sheets.html', label: t('sheets.title') } });
 }
 start();

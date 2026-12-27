@@ -8,6 +8,7 @@ import { BASE_TERMS, termsIn } from '../../js/terms.js';
 import { makeRng } from '../../../../shared/js/core/rng.js';
 import { GAMES, gamesFor, generate } from '../../js/games/index.js';
 import { boss } from '../../js/games/hunt.js';
+import { nvoRegistry, nvoIds, LETTERS } from '../../js/games/nvo.js';
 
 const root = new URL('../../', import.meta.url);
 const curriculum = JSON.parse(readFileSync(new URL('data/curriculum.json', root), 'utf8'));
@@ -160,4 +161,61 @@ test('boss item has two mistakes', () => {
     assert.ok(b);
     assert.equal(b.wrong.length, 2);
   }
+});
+
+// --- the НВО game (js/games/nvo.js): only the skills with nvo: true, only the exam's formats --------------------------
+const NVO = nvoRegistry(skills);
+
+test('the НВО skills: grade IV, each with an НВО mode, never in the lesson of the day', () => {
+  const ids = nvoIds(skills);
+  assert.ok(ids.length >= 10, `only ${ids.length} skills with nvo: true`);
+  for (const id of ids) {
+    assert.equal(skills.byId.get(id).grade, 4, `${id}: the НВО of grade IV tests grade-IV skills`);
+    assert.deepEqual(NVO.gamesFor(id), ['nvo'], id);
+    assert.ok(!gamesFor(id).includes('nvo'), `${id}: the НВО game is in the main registry`);
+  }
+  for (const s of skills.list) if (!ids.includes(s.id)) assert.deepEqual(NVO.gamesFor(s.id), [], `${s.id} has no nvo: true`);
+});
+
+test(`${N} НВО items per skill: valid shape, allowed terms, exam formats, lettered options`, () => {
+  const bad = new Set(), short = [];
+  for (const sid of nvoIds(skills)) {
+    const rng = makeRng(2027), allowed = skills.allowedTerms(sid), keys = new Set();
+    let made = 0;
+    for (let i = 0; i < N; i++) {
+      const it = NVO.generate('nvo', sid, { lex, skills, rng, recent: new Set(), used: new Set(), strict: true }, 1);
+      if (!it) continue;
+      made++;
+      const where = `nvo/${sid} #${i}`;
+      checkShape(it, where);
+      assert.ok(['choice', 'steps', 'tapword'].includes(it.kind), `${where}: ${it.kind} is not an exam format`);
+      for (const c of it.kind === 'choice' ? [it] : it.kind === 'steps' ? it.steps.filter((x) => x.options) : []) {
+        assert.ok(c.options.length >= 3 && c.options.length <= 4, `${where}: ${c.options.length} options`);
+        c.options.forEach((o, k) => assert.ok(o.startsWith(`${LETTERS[k]}) `), `${where}: option ${k} without its letter: ${o}`));
+      }
+      for (const t of it.terms) if (!allowed.has(t)) bad.add(`nvo/${sid}: declares locked term '${t}'`);
+      for (const t of termsIn(frameText(it))) if (!allowed.has(t)) bad.add(`nvo/${sid}: text uses locked term '${t}'`);
+      keys.add(it.key);
+    }
+    if (made < N * 0.9) bad.add(`nvo/${sid}: only ${made} of ${N} tries made an item`);
+    if (keys.size < 15) short.push(`${sid}: ${keys.size}`);
+  }
+  console.log('НВО skills with fewer than 15 distinct items:', short.length ? short.join(', ') : 'none');
+  assert.deepEqual([...bad], []);
+});
+
+test('НВО editing items: the mistakes are real words of the text, spelled wrong, and the fixes put them back', () => {
+  const rng = makeRng(31);
+  let seen = 0;
+  for (const sid of nvoIds(skills)) for (let i = 0; i < 300; i++) {
+    const it = NVO.generate('nvo', sid, { lex, skills, rng, recent: new Set(), used: new Set(), strict: true }, 1);
+    if (!it || !it.key.startsWith('nvo:edit:')) continue;
+    seen++;
+    const text = it.key.split(':')[3];
+    assert.ok(it.wrong.length >= 1 && it.wrong.length <= 3, it.key);
+    const fixed = it.tokens.map((t, k) => (it.wrong.includes(k) ? it.fixes[k] : t));
+    for (const k of it.wrong) assert.notEqual(it.tokens[k], it.fixes[k], it.key);
+    assert.equal(fixed.join(''), text.replace(/\s+/g, ''), it.key);
+  }
+  assert.ok(seen > 50, `only ${seen} editing items`);
 });

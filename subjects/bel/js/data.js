@@ -41,6 +41,7 @@ export function makeLex(raw) {
     sentences: raw.sentences.filter((s) => s.type !== 'meaning'),
     meanings: raw.sentences.filter((s) => s.type === 'meaning'),
     closed: raw.closed || {},
+    g4: raw.g4 || {},   // grade-IV data (lexicon/grade4.yaml)
     situations: raw.situations || [],
   };
 }

@@ -13,8 +13,8 @@ each time from data, so they cannot be learnt by heart.
 
 | Subject | Grades | State |
 |---|---|---|
-| [Български език](subjects/bel/) (the language part of БЕЛ) | I–III | playable; the word bank is a draft waiting for review |
-| [Математика](subjects/math/) | I–III | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
+| [Български език](subjects/bel/) (the language part of БЕЛ) | I–IV | playable; the word bank and the grade-IV data are a draft waiting for review |
+| [Математика](subjects/math/) | I–IV | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
 
 **Български език** trains the language part of the programme: sounds and letters, syllables, spelling,
 parts of speech, sentences. The exercises come from an annotated word bank.

@@ -1,0 +1,438 @@
+# Учебна програма по математика за IV клас (МОН, 2023). Same rules as grade-1.yaml.
+# Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 4
+source: sources/up_iv_math.pdf
+url: https://www.mon.bg/nfs/2023/11/up_iv_math.pdf
+required_keys: [area]
+
+topics:   # the programme's own topics, in its order (the summary on page 1 names them); every skill names its topic
+  - id: g4.t1
+    title_bg: "Числата над 1000"
+    quote: "Числата над 1000"
+    page: 1
+  - id: g4.t2
+    title_bg: "Събиране и изваждане на многоцифрени числа без преминаване"
+    quote: "Събиране и изваждане на многоцифрени числа без преминаване"
+    page: 1
+  - id: g4.t3
+    title_bg: "Събиране и изваждане на многоцифрени числа с преминаване"
+    quote: "Събиране и изваждане на многоцифрени числа с преминаване"
+    page: 1
+  - id: g4.t4
+    title_bg: "Умножение на многоцифрено число с едноцифрено число"
+    quote: "Умножение на многоцифрено число с едноцифрено число"
+    page: 1
+  - id: g4.t5
+    title_bg: "Деление на многоцифрено число с едноцифрено число"
+    quote: "Деление на многоцифрено число с едноцифрено число"
+    page: 1
+  - id: g4.t6
+    title_bg: "Умножение на многоцифрено число с двуцифрено число"
+    quote: "Умножение на многоцифрено число с двуцифрено число"
+    page: 1
+  - id: g4.t7
+    title_bg: "Деление на многоцифрено число с двуцифрено число"
+    quote: "Деление на многоцифрено число с двуцифрено число"
+    page: 1
+
+skills:
+  # --- 1. Числата над 1000
+  - id: g4.num.big
+    title_bg: "Числата над 1000: четем, пишем, броим"
+    quote: "Познава многоцифрените числа и принципа на образуване на редицата на естествените числа."
+    page: 3
+    also:
+      - {quote: "Брои в прав и обратен ред по единици, десетици, стотици, хиляди и т.н.", page: 3}
+      - {quote: "Познава естествените числа над 1000 и десетичната позиционна бройна система", page: 2}
+    area: Числа
+    terms: [десетохиляда, стохиляда, милион, милиард]
+    requires: [g3.num.to_1000]
+    order: 1
+    topic: g4.t1
+    params: {max: 1000000}
+
+  - id: g4.num.classes
+    title_bg: "Редове и класове"
+    quote: "Представя изучените числа като сбор от единици от различни редове и класове – клас на единиците, клас на хилядите, клас на милионите."
+    page: 3
+    also:
+      - {quote: "Обяснява връзката между редовете (ред на хиляди, ред на десетохиляди, ред на стохиляди и пр.) в записа на числата в десетичната позиционна бройна система.", page: 3}
+    area: Числа
+    terms: [десетохиляда, стохиляда]
+    requires: [g4.num.big, g3.num.place_value]
+    order: 2
+    topic: g4.t1
+    params: {max: 1000000}
+    mistakes: [swapped_digits]
+
+  - id: g4.num.compare_big
+    title_bg: "Сравнява многоцифрени числа"
+    quote: "Сравнява многоцифрени числа."
+    page: 3
+    area: Числа
+    terms: [сравняване]
+    requires: [g4.num.classes, g3.num.compare_1000]
+    order: 3
+    topic: g4.t1
+    params: {max: 1000000}
+
+  - id: g4.num.roman
+    title_bg: "Римски цифри"
+    quote: "Записва числата от 1 до 20 и числата 50 и 100 с римските цифри."
+    page: 3
+    also:
+      - {quote: "Представя числа с римските цифри", page: 2}
+    area: Числа
+    terms: [римска цифра]
+    requires: [g3.num.to_1000]
+    order: 4
+    topic: g4.t1
+    params: {max: 100}
+
+  - id: g4.geo.circle
+    title_bg: "Окръжност, център, радиус"
+    quote: "Разпознава геометричната фигура окръжност и елементите й – център, радиус."
+    page: 3
+    also:
+      - {quote: "Разпознава геометричната фигура окръжност и елементите й", page: 2}
+    area: Геометрични фигури и тела
+    terms: [окръжност, център на окръжност, радиус]
+    requires: [g3.geo.lines, g1.geo.shapes, g1.meas.measure_segment]
+    order: 5
+    topic: g4.t1
+    params: {shapes: [circle, disc]}
+
+  # --- 2. Събиране и изваждане на многоцифрени числа без преминаване
+  - id: g4.num.addsub_big
+    title_bg: "Събира и изважда многоцифрени числа без преминаване"
+    quote: "Извършва аритметичните действия събиране и изваждане на многоцифрени числа без преминаване."
+    page: 3
+    also:
+      - {quote: "Извършва аритметичните действия събиране и изваждане с естествените числа над 1000", page: 2}
+    area: Числа
+    terms: [събиране, изваждане, многоцифрено число]
+    requires: [g4.num.classes, g3.num.addsub_1000]
+    order: 6
+    topic: g4.t2
+    params: {max: 1000000, ops: ["+", "-"], cross: false}
+    mistakes: [off_by_ten, off_by_hundred, wrong_op]
+
+  - id: g4.num.unknown_subtrahend
+    title_bg: "Неизвестен умалител"
+    quote: "Намира неизвестен умалител, като използва зависимостите между компонентите и резултата при действие изваждане."
+    page: 3
+    also:
+      - {quote: "Намира неизвестен умалител и неизвестен делител", page: 2}
+    area: Числа
+    terms: [неизвестен умалител]
+    requires: [g4.num.addsub_big, g3.num.unknown_minuend]
+    order: 7
+    topic: g4.t2
+    params: {max: 100000, ops: ["-"], cross: false}
+    mistakes: [wrong_op]
+
+  - id: g4.geo.degree
+    title_bg: "Градус: мярка за ъгъл"
+    quote: "Познава градуса като мерна единица за ъгъл и нейното означение."
+    page: 3
+    also:
+      - {quote: "Знае мерните единици за ъгъл (градус)", page: 2}
+    area: Измерване
+    terms: [градус, ъгъл, прав ъгъл, остър ъгъл, тъп ъгъл]
+    requires: [g3.geo.angle]
+    order: 8
+    topic: g4.t2
+    params: {shapes: [right, acute, obtuse]}
+
+  - id: g4.geo.protractor
+    title_bg: "Мерим ъгъл с транспортир"
+    quote: "Измерва с транспортир големината на ъгъл."
+    page: 3
+    also:
+      - {quote: "Измерва ъгли по зададена мярка", page: 2}
+    area: Измерване
+    terms: [градус, ъгъл]
+    requires: [g4.geo.degree]
+    order: 9
+    topic: g4.t2
+    params: {shapes: [right, acute, obtuse]}
+
+  - id: g4.model.compound_big
+    title_bg: "Съставни задачи с големи числа"
+    quote: "Решава съставни текстови задачи, зададени в права и в косвена форма."
+    page: 3
+    area: Моделиране
+    terms: [текстова задача]
+    requires: [g4.num.addsub_big, g3.model.four_ops]
+    order: 10
+    topic: g4.t2
+    params: {max: 100000, steps: 3, cross: false, kinds: [more_total, less_total, more_less_sum, more_indirect, less_indirect, more_indirect_total]}
+    mistakes: [wrong_op, one_step_only, indirect]
+
+  # --- 3. Събиране и изваждане на многоцифрени числа с преминаване
+  - id: g4.num.addsub_big_cross
+    title_bg: "Събира и изважда многоцифрени числа с преминаване"
+    quote: "Извършва аритметичните действия събиране и изваждане на многоцифрени числа с преминаване."
+    page: 4
+    area: Числа
+    terms: [събиране, изваждане, многоцифрено число]
+    requires: [g4.num.addsub_big, g3.num.addsub_1000_cross]
+    order: 11
+    topic: g4.t3
+    params: {max: 1000000, ops: ["+", "-"], cross: true}
+    mistakes: [off_by_ten, off_by_hundred, carry_forgot, wrong_op]
+
+  - id: g4.geo.solids
+    title_bg: "Геометрични тела"
+    quote: "Разпознава геометричните тела – куб, правоъгълен паралелепипед, цилиндър, пирамида, конус, кълбо."
+    page: 4
+    also:
+      - {quote: "Разпознава геометричните тела куб, правоъгълен паралелепипед, кълбо, цилиндър, конус, пирамида", page: 2}
+    area: Геометрични фигури и тела
+    terms: [куб, правоъгълен паралелепипед, цилиндър, пирамида, конус, кълбо]
+    requires: [g3.geo.square_rect, g1.geo.shapes]
+    order: 12
+    topic: g4.t3
+    params: {shapes: [cube, box, cylinder, pyramid, cone, sphere]}
+
+  - id: g4.geo.solid_parts
+    title_bg: "Стена, ръб, връх"
+    quote: "Посочва елементите на геометричните тела куб и правоъгълен паралелепипед – стена, връх, ръб."
+    page: 4
+    area: Геометрични фигури и тела
+    terms: [стена, ръб, връх, куб, правоъгълен паралелепипед]
+    requires: [g4.geo.solids]
+    order: 13
+    topic: g4.t3
+    params: {shapes: [cube, box]}
+
+  # --- 4. Умножение на многоцифрено число с едноцифрено число
+  - id: g4.num.mul_1digit_big
+    title_bg: "Умножава многоцифрено число с едноцифрено"
+    quote: "Извършва аритметичното действие умножение на многоцифрени числа с едноцифрено число."
+    page: 4
+    also:
+      - {quote: "Извършва аритметичните действия умножение и деление с едноцифрено и с двуцифрено число", page: 2}
+    area: Числа
+    terms: [умножение, многоцифрено число]
+    requires: [g4.num.addsub_big_cross, g3.num.mul_1digit]
+    order: 14
+    topic: g4.t4
+    params: {max: 1000000, ops: ["*"], digits: [3, 4, 5], factors: [2, 9]}
+    mistakes: [carry_forgot, off_by_ten]
+
+  - id: g4.meas.area
+    title_bg: "Лице на правоъгълник"
+    quote: "Намира лице на правоъгълник."
+    page: 4
+    also:
+      - {quote: "Намира лице на правоъгълник", page: 2}
+    area: Измерване
+    terms: [лице на правоъгълник, квадратен сантиметър]
+    requires: [g4.num.mul_1digit_big, g2.meas.perimeter]
+    order: 15
+    topic: g4.t4
+    params: {max: 1000}
+    mistakes: [wrong_op, area_perimeter]
+
+  - id: g4.meas.area_units
+    title_bg: "Мерни единици за лице"
+    quote: "Познава мерните единици за лице и техните означения – кв. мм, кв. см, кв. дм, кв. м, кв. км, дка."
+    page: 4
+    also:
+      - {quote: "Знае мерните единици за ъгъл (градус) и за лице (кв. мм, кв. см, кв. дм, кв. м, кв. км, декар)", page: 2}
+      - {quote: "Извършва действия с изучените еднородни мерни единици (без тези за време)", page: 2}
+    area: Измерване
+    terms: [квадратен сантиметър, декар]
+    requires: [g4.meas.area, g3.meas.unit_ops]
+    order: 16
+    topic: g4.t4
+    params: {max: 1000000, units: [mm2, cm2, dm2, m2, dka, km2]}
+    mistakes: [unit_mix]
+
+  - id: g4.model.area_perimeter
+    title_bg: "Задачи за обиколка и лице"
+    quote: "Решава текстови задачи за намиране на обиколка и лице на правоъгълник и квадрат."
+    page: 4
+    also:
+      - {quote: "Представя ситуации от заобикалящия го реален свят с числови изрази.", page: 4}
+    area: Моделиране
+    terms: [лице на правоъгълник, обиколка, текстова задача]
+    requires: [g4.meas.area, g3.model.shop]
+    order: 17
+    topic: g4.t4
+    params: {max: 10000, steps: 2, kinds: [area_rect, area_square, perimeter_fence, perimeter_square], units: [m, m2], measure: true}
+    mistakes: [wrong_op, area_perimeter]
+
+  # --- 5. Деление на многоцифрено число с едноцифрено число
+  - id: g4.num.div_1digit_big
+    title_bg: "Дели многоцифрено число с едноцифрено"
+    quote: "Извършва аритметичното действие деление на многоцифрени числа с едноцифрено число."
+    page: 4
+    area: Числа
+    terms: [деление, многоцифрено число]
+    requires: [g4.num.mul_1digit_big, g3.num.div_1digit]
+    order: 18
+    topic: g4.t5
+    params: {max: 1000000, ops: ["/"], digits: [3, 4, 5], factors: [2, 9]}
+    mistakes: [off_by_ten]
+
+  - id: g4.num.unknown_divisor
+    title_bg: "Неизвестен делител"
+    quote: "Намира неизвестен делител, като използва зависимостите между компонентите и резултата при действие деление."
+    page: 4
+    area: Числа
+    terms: [неизвестен делител]
+    requires: [g4.num.div_1digit_big, g3.num.unknown_dividend]
+    order: 19
+    topic: g4.t5
+    params: {max: 100000, ops: ["/"], digits: [2, 3, 4], factors: [2, 9]}
+    mistakes: [wrong_op]
+
+  - id: g4.meas.side_from_area
+    title_bg: "Страна по лице и другата страна"
+    quote: "Намира страна на правоъгълник по дадени лице и другата страна."
+    page: 4
+    area: Измерване
+    terms: [лице на правоъгълник, страна]
+    requires: [g4.meas.area, g4.num.div_1digit_big]
+    order: 20
+    topic: g4.t5
+    params: {max: 1000}
+    mistakes: [wrong_op]
+
+  - id: g4.model.expressions
+    title_bg: "Задачи с четирите действия и големи числа"
+    quote: "Моделира конкретни ситуации с числови изрази."
+    page: 5
+    also:
+      - {quote: "Използва различни начини за записване на решението и различни начини за решаване на текстова задача.", page: 5}
+    area: Моделиране
+    terms: [текстова задача, числов израз]
+    requires: [g4.model.compound_big, g4.num.div_1digit_big]
+    order: 21
+    topic: g4.t5
+    params: {max: 100000, steps: 3, factors: [2, 9], kinds: [share, groups_plus, times_total, more_times, times_less, price_change], units: [eur]}
+    mistakes: [wrong_op, more_vs_times, one_step_only]
+
+  # --- 6. Умножение на многоцифрено число с двуцифрено число
+  - id: g4.num.mul_2digit
+    title_bg: "Умножава с двуцифрено число"
+    quote: "Извършва аритметичното действие умножение на многоцифрено число с двуцифрено число."
+    page: 5
+    area: Числа
+    terms: [умножение, двуцифрено число]
+    requires: [g4.num.mul_1digit_big]
+    order: 22
+    topic: g4.t6
+    params: {max: 1000000, ops: ["*"], digits: [2, 3, 4], factors: [11, 99]}
+    mistakes: [off_by_ten]
+
+  # --- 7. Деление на многоцифрено число с двуцифрено число
+  - id: g4.num.div_2digit
+    title_bg: "Дели с двуцифрено число"
+    quote: "Извършва аритметичното действие деление на многоцифрено число с двуцифрено число."
+    page: 5
+    area: Числа
+    terms: [деление, двуцифрено число]
+    requires: [g4.num.mul_2digit, g4.num.div_1digit_big]
+    order: 23
+    topic: g4.t7
+    params: {max: 1000000, ops: ["/"], digits: [3, 4, 5], factors: [11, 99]}
+    mistakes: [off_by_ten]
+
+  - id: g4.model.practical
+    title_bg: "Задачи от живота: покупки, лице, обиколка"
+    quote: "Решава задачи с практикоприложен характер."
+    page: 5
+    also:
+      - {quote: "Описва ситуации от заобикалящия го реален свят с математически модел (задачи от покупко-продажби, лице и обиколка на фигура)", page: 2}
+    area: Моделиране
+    terms: [текстова задача, евро, лице на правоъгълник]
+    requires: [g4.model.expressions, g4.model.area_perimeter, g4.num.div_2digit]
+    order: 24
+    topic: g4.t7
+    params: {max: 100000, steps: 2, factors: [2, 30], kinds: [price, price_change, area_rect, area_side, perimeter_fence], units: [eur, m, m2], measure: true}
+    mistakes: [wrong_op, area_perimeter]
+
+excluded:
+  - {quote: "Чертае окръжност с пергел.", page: 3, reason: "чертане с пергел — на хартия"}
+  - {quote: "Чертае ъгъл по зададена мерна единица.", page: 3, reason: "чертане с транспортир — на хартия (раздел „Писмена работа“)"}
+  - {quote: "Използва правилно чертожните инструменти линия, транспортир и пергел", page: 2, reason: "работа с истински инструменти — на хартия"}
+  - {quote: "Съставя текстови задачи, зададени в права и в косвена форма.", page: 4, reason: "съставяне на задача — на хартия"}
+  - {quote: "Съставя текстова задача по данни, представени чрез чертежи и схеми.", page: 5, reason: "съставяне на задача — на хартия"}
+  - {quote: "Обяснява получените резултати от решена задача.", page: 5, reason: "обясняване с думи — устно или на хартия"}
+  - {quote: "Интерпретира съдържателно получените резултати при решаване на даден проблем", page: 2, reason: "обясняване с думи — устно или на хартия"}
+  - {quote: "Събира данни от различни източници за съставяне на числови изрази и текстови задачи", page: 2, reason: "събиране на данни — проект извън приложението"}
+  - {quote: "Използва електронен калкулатор за намиране на сбор, разлика, произведение и частно на две числа.", page: 5, reason: "истински калкулатор — извън приложението"}
+
+terms:
+  - term: десетохиляда
+    definition_bg: "Десет хиляди: 10 000."
+    example: "10 хиляди = 10 000"
+  - term: стохиляда
+    definition_bg: "Сто хиляди: 100 000."
+    example: "10 десетохиляди = 100 000"
+  - term: милион
+    definition_bg: "Хиляда хиляди: 1 000 000."
+    example: "10 стохиляди = 1 000 000"
+  - term: милиард
+    definition_bg: "Хиляда милиона: 1 000 000 000."
+    example: "1000 милиона = 1 милиард"
+  - term: римска цифра
+    official: false
+    definition_bg: "Знаци, с които са писали числата в древен Рим: I = 1, V = 5, X = 10, L = 50, C = 100."
+    example: "XIV = 14"
+  - term: окръжност
+    definition_bg: "Затворена крива линия. Всички нейни точки са на еднакво разстояние от една точка — центъра."
+    example: "ръбът на чинията"
+  - term: център на окръжност
+    official: false
+    definition_bg: "Точката в средата на окръжността. Тя е на еднакво разстояние от всички точки на окръжността."
+    example: "точката, в която забождаме пергела"
+  - term: радиус
+    official: false
+    definition_bg: "Отсечка от центъра до точка от окръжността. Всички радиуси на една окръжност са равни."
+    example: "r = 3 см"
+  - term: неизвестен умалител
+    definition_bg: "Умалител, който не знаем. Намираме го, като от умаляемото извадим разликата."
+    example: "50 − x = 20, x = 50 − 20 = 30"
+  - term: градус
+    definition_bg: "Мярка за ъгъл. Пишем °. Правият ъгъл е 90°."
+    example: "прав ъгъл = 90°"
+  - term: куб
+    definition_bg: "Тяло с 6 еднакви стени — квадрати."
+    example: "зар"
+  - term: правоъгълен паралелепипед
+    definition_bg: "Тяло с 6 стени — правоъгълници."
+    example: "кутия за обувки"
+  - term: цилиндър
+    definition_bg: "Тяло с две еднакви кръгли основи и извита стена между тях."
+    example: "консерва"
+  - term: пирамида
+    definition_bg: "Тяло с основа многоъгълник и стени триъгълници, които се събират в един връх."
+    example: "пирамидите в Египет"
+  - term: конус
+    definition_bg: "Тяло с кръгла основа и един връх."
+    example: "фунийка за сладолед"
+  - term: кълбо
+    definition_bg: "Тяло, кръгло от всички страни."
+    example: "топка"
+  - term: стена
+    definition_bg: "Плоска част от повърхността на тялото."
+    example: "Кубът има 6 стени."
+  - term: ръб
+    definition_bg: "Отсечката, в която се срещат две стени."
+    example: "Кубът има 12 ръба."
+  - term: лице на правоъгълник
+    definition_bg: "Колко квадратчета покриват правоъгълника. Намираме го, като умножим дължината и широчината."
+    example: "S = 4 см · 3 см = 12 кв. см"
+  - term: квадратен сантиметър
+    definition_bg: "Лицето на квадрат със страна 1 см. Пишем кв. см. Така се пишат и кв. мм, кв. дм, кв. м, кв. км."
+    example: "1 кв. дм = 100 кв. см"
+  - term: декар
+    definition_bg: "Мярка за лице на земя. Пишем дка. 1 дка = 1000 кв. м."
+    example: "Нивата е 5 дка."
+  - term: неизвестен делител
+    definition_bg: "Делител, който не знаем. Намираме го, като разделим делимото на частното."
+    example: "36 : x = 4, x = 36 : 4 = 9"

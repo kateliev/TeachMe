@@ -200,6 +200,7 @@ export function hintsFor(skill, c, texts) {
       case 'missing_side': if (c.partial != null) add(rule, c.partial); break;
       case 'unit_mix': (c.unitWrong || []).forEach((v) => add(rule, v)); break;
       case 'time_base': (c.timeWrong || []).forEach((v) => add(rule, v)); break;
+      case 'area_perimeter': [].concat(c.areaWrong ?? []).forEach((v) => add(rule, v)); break;
       default: break;
     }
   }

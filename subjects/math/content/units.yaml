@@ -21,6 +21,13 @@ units:
   - {id: month, name: месец, symbol: месец, sg: месец, count: месеца, quantity: year, base: 1, grade: 2, same_unit_ops: false}
   - {id: year, name: година, symbol: г., sg: година, count: години, quantity: year, base: 12, grade: 2, same_unit_ops: false}
   - {id: century, name: век, symbol: в., sg: век, count: века, quantity: year, base: 1200, grade: 3, same_unit_ops: false}
+  # area (grade IV): base = how many square millimetres
+  - {id: mm2, name: квадратен милиметър, symbol: кв. мм, quantity: area, base: 1, grade: 4}
+  - {id: cm2, name: квадратен сантиметър, symbol: кв. см, quantity: area, base: 100, grade: 4}
+  - {id: dm2, name: квадратен дециметър, symbol: кв. дм, quantity: area, base: 10000, grade: 4}
+  - {id: m2, name: квадратен метър, symbol: кв. м, quantity: area, base: 1000000, grade: 4}
+  - {id: dka, name: декар, symbol: дка, quantity: area, base: 1000000000, grade: 4}
+  - {id: km2, name: квадратен километър, symbol: кв. км, quantity: area, base: 1000000000000, grade: 4}
 
 # The conversions the programmes name (grade II: час и минута; денонощие и час; седмица и ден; месец и ден;
 # година и месец. Grade III: век; секунда и минута). Month and day: the number of days depends on the month.

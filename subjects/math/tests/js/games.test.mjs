@@ -51,6 +51,9 @@ export const FEW_ITEMS = {
   'g3.num.mul_sum': 'few patterns',
   'g1.num.one_two_digit': 'numbers 0–20',
   'g1.geo.draw_grid': 'few rectangle sizes',
+  'g4.geo.circle': 'one figure, two elements (centre, radius)',
+  'g4.geo.solids': 'six solids',
+  'g4.geo.solid_parts': 'two solids, three elements',
 };
 
 function checkShape(it, where) {
@@ -327,7 +330,7 @@ function simulate(grade, weeks, pRight, seed) {
 }
 
 test('100 simulated weeks: lesson length, variety, no game twice in a row, boss last, progress', () => {
-  for (const grade of [1, 2, 3]) {
+  for (const grade of [1, 2, 3, 4]) {
     const { log, progress, profile } = simulate(grade, 100, 0.9, grade);
     for (const [w, s] of log.entries()) {
       const main = s.items.filter((i) => !i.boss);
@@ -347,7 +350,7 @@ test('100 simulated weeks: lesson length, variety, no game twice in a row, boss 
 });
 
 test('every topic of the programme: a parent opens it and gets a lesson of 10 items from it alone', () => {
-  assert.equal(skills.topics.length, 15);
+  assert.equal(skills.topics.length, 22);
   for (const tp of skills.topics) {
     const progress = newProgress(), rng = makeRng(tp.id.length * 7 + tp.grade);
     openSkills(progress, tp.skills);

@@ -120,3 +120,26 @@ templates:
   - {id: fence_garden, kind: perimeter_fence, unit: m, items: [], text: "Градината е правоъгълник с дължина {a} м и широчина {b} м. Дядо я огражда с тел.", ask: "Колко метра тел трябват?"}
   - {id: fence_square, kind: perimeter_square, unit: m, items: [], text: "Площадката е квадрат със страна {a} м. Около нея ще слагат ограда.", ask: "Колко метра ограда трябват?"}
   - {id: fence_run, kind: perimeter_square, unit: m, items: [], text: "{N1} тича около квадратно игрище със страна {a} м. {N1:Той|Тя} обикаля веднъж.", ask: "Колко метра пробяга {N1}?"}
+
+  # --- grade IV: big numbers. A skill whose max is above 1000 uses only templates with minMax ≥ 10000 -------------
+  - {id: big_more_total_museum, kind: more_total, minMax: 10000, items: [big_people], text: "През юли музея посетиха {a item}. През август посетителите бяха с {d} повече.", ask: "Колко {item:kolko} е имал музеят през юли и август заедно?"}
+  - {id: big_more_total_trees, kind: more_total, minMax: 10000, items: [big_plant], text: "В първата гора горските засадиха {a item}. Във втората засадиха с {d} повече.", ask: "Колко {item:kolko} засадиха в двете гори?"}
+  - {id: big_less_total_factory, kind: less_total, minMax: 10000, items: [big_make], text: "Първият цех на фабриката произведе {a item}. Вторият цех произведе с {d} по-малко.", ask: "Колко {item:kolko} произведоха двата цеха заедно?"}
+  - {id: big_mls_tickets, kind: more_less_sum, minMax: 10000, items: [big_sold], text: "В събота бяха продадени {a item}. В неделя продадоха с {d} повече, а в понеделник — с {e} по-малко, отколкото в неделя.", ask: "Колко {item:kolko} продадоха в неделя и в понеделник заедно?"}
+  - {id: big_ind_more_festival, kind: more_indirect, minMax: 10000, items: [big_people], text: "Тази есен на фестивала дойдоха {a item}. Това е с {d} повече, отколкото миналата есен.", ask: "Колко {item:kolko} дойдоха на фестивала миналата есен?"}
+  - {id: big_ind_less_tickets, kind: less_indirect, minMax: 10000, items: [big_sold], text: "Днес продадоха {a item}. Това е с {d} по-малко, отколкото вчера.", ask: "Колко {item:kolko} продадоха вчера?"}
+  - {id: big_ind_total_eggs, kind: more_indirect_total, minMax: 10000, items: [big_farm], text: "През март фермата събра {a item}. Това е с {d} повече, отколкото през февруари.", ask: "Колко {item:kolko} събра фермата през февруари и март заедно?"}
+  - {id: big_share_pallets, kind: share, minMax: 10000, items: [big_make], text: "Подредиха {a item} поравно на {n} палета.", ask: "Колко {item:kolko} има на всеки палет?"}
+  - {id: big_groups_plus_save, kind: groups_plus, minMax: 10000, unit: eur, items: [], text: "Една фирма плати на {n} работници по {k} евро, а после плати още {b} евро за ток.", ask: "Колко евро плати фирмата общо?"}
+  - {id: big_times_total_zoo, kind: times_total, minMax: 10000, items: [big_people], text: "В събота зоопарка посетиха {a item}, а в неделя — {k} пъти повече.", ask: "Колко {item:kolko} посетиха зоопарка за двата дни?"}
+  - {id: big_more_times_tickets, kind: more_times, minMax: 10000, items: [big_sold], text: "В първия ден продадоха {a item}. Във втория ден продадоха с {d} повече, а в третия — {k} пъти повече, отколкото във втория.", ask: "Колко {item:kolko} продадоха в третия ден?"}
+  - {id: big_times_less_car, kind: times_less, minMax: 10000, unit: eur, items: [], text: "Колата струва {a} евро. Мотоциклетът е {k} пъти по-евтин.", ask: "Колко евро струва мотоциклетът?"}
+  - {id: big_change_shop, kind: price_change, minMax: 10000, unit: eur, items: [shop], text: "{item:One} струва {p} евро. {N1} купи {n item} и плати с {m} евро.", ask: "Колко евро ресто получи {N1}?"}
+  - {id: big_price_computers, kind: price, minMax: 10000, unit: eur, items: [], min: {n: 2}, text: "Училището купи {n} компютъра по {p} евро всеки.", ask: "Колко евро плати училището?"}
+  - {id: big_price_bikes, kind: price, minMax: 10000, unit: eur, items: [], min: {n: 2}, text: "Клубът купи {n} велосипеда по {p} евро всеки.", ask: "Колко евро плати клубът?"}
+  - {id: big_area_yard, kind: area_rect, minMax: 10000, unit: m2, items: [], text: "Дворът на училището е правоъгълник с дължина {a} м и широчина {b} м.", ask: "Колко квадратни метра е лицето на двора?"}
+  - {id: big_area_field, kind: area_rect, minMax: 10000, unit: m2, items: [], text: "Нивата на дядо е правоъгълник, дълъг {a} м и широк {b} м.", ask: "Колко квадратни метра е лицето на нивата?"}
+  - {id: big_area_square, kind: area_square, minMax: 10000, unit: m2, items: [], text: "Площадката е квадрат със страна {a} м.", ask: "Колко квадратни метра е лицето на площадката?"}
+  - {id: big_area_side, kind: area_side, minMax: 10000, unit: m, items: [], text: "Градина с форма на правоъгълник има лице {e} кв. м. Дължината ѝ е {a} м.", ask: "Колко метра е широчината на градината?"}
+  - {id: big_fence_park, kind: perimeter_fence, minMax: 10000, unit: m, items: [], text: "Паркът е правоъгълник с дължина {a} м и широчина {b} м. Около него ще направят алея.", ask: "Колко метра е дълга алеята?"}
+  - {id: big_fence_meadow, kind: perimeter_square, minMax: 10000, unit: m, items: [], text: "Ливадата е квадрат със страна {a} м. Около нея ще опънат ограда.", ask: "Колко метра ограда трябват?"}

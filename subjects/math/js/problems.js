@@ -1,7 +1,7 @@
 /*! TeachMe — Математика · word problems: relations, numbers within the skill's ranges, texts · PolyForm Noncommercial 1.0.0 */
 // A template (content/problems.yaml) gives the words; its `kind` (below) gives the numbers, the right expression,
 // the steps and the typical wrong expressions. All numbers come from the skill's params (max, cross, factors, table).
-import { evaluate, fmt, crosses } from './arith.js';
+import { evaluate, fmt, crosses, num } from './arith.js';
 import { fill, counted } from './text.js';
 
 const T = (...x) => x;   // tokens
@@ -49,22 +49,34 @@ export const KINDS = {
   more_times: { mul: true, draw: (R) => ({ a: R.n(1, R.max), d: R.n(1, R.max), k: R.k() }), expr: (v) => T('(', v.a, '+', v.d, ')', '*', v.k),
     steps: (v) => [T(v.a, '+', v.d)], wrongs: (v) => [T(v.a, '+', v.d, '*', v.k), T('(', v.a, '+', v.d, ')', '+', v.k)], swap: (v) => v.a + v.d + v.k },
   price: { mul: true, draw: (R) => ({ n: R.k(), p: R.f() }), expr: (v) => T(v.n, '*', v.p), wrongs: (v) => [T(v.n, '+', v.p)] },
-  price_change: { mul: true, draw: (R) => ({ n: R.k(), p: R.f(), m: R.pick([5, 10, 20, 50, 100, 200, 500].filter((x) => x <= R.max)) }),
+  // m: a round sum of money; for big numbers (grade IV) one of the three just above the price, so that change is possible
+  price_change: { mul: true, draw: (R) => {
+    const n = R.k(), p = R.f(), ms = [5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].filter((x) => x <= R.max);
+    return { n, p, m: R.max > 1000 ? (ms.filter((x) => x > n * p).slice(0, 3).length ? R.pick(ms.filter((x) => x > n * p).slice(0, 3)) : R.max + 1) : R.pick(ms.filter((x) => x <= 500)) };
+  },
     expr: (v) => T(v.m, '-', v.n, '*', v.p), steps: (v) => [T(v.n, '*', v.p)], wrongs: (v) => [T(v.n, '*', v.p), T(v.m, '-', v.n, '-', v.p)] },
   perimeter_fence: { draw: (R) => ({ a: R.n(3, Math.floor(R.max / 4)), b: R.n(2, Math.floor(R.max / 4)) }), expr: (v) => T('(', v.a, '+', v.b, ')', '*', 2),
     steps: (v) => [T(v.a, '+', v.b)], wrongs: (v) => [T(v.a, '+', v.b), T(v.a, '*', v.b)], ok: (v) => v.a > v.b },
   perimeter_square: { draw: (R) => ({ a: R.n(2, Math.floor(R.max / 4)) }), expr: (v) => T(v.a, '*', 4),
     wrongs: (v) => [T(v.a, '+', 4), T(v.a, '*', 2)] },
+  // grade IV: area of a rectangle and a square, a side from the area (perim: the value of the area–perimeter mix-up)
+  area_rect: { draw: (R) => ({ a: R.n(3, Math.min(R.max, 200)), b: R.n(2, Math.min(R.max, 120)) }), expr: (v) => T(v.a, '*', v.b),
+    wrongs: (v) => [T('(', v.a, '+', v.b, ')', '*', 2), T(v.a, '+', v.b)], ok: (v) => v.a > v.b, perim: (v) => 2 * (v.a + v.b) },
+  area_square: { draw: (R) => ({ a: R.n(2, Math.min(R.max, 100)) }), expr: (v) => T(v.a, '*', v.a),
+    wrongs: (v) => [T(v.a, '*', 4), T(v.a, '+', v.a)], perim: (v) => 4 * v.a },
+  area_side: { draw: (R) => { const a = R.n(3, Math.min(R.max, 200)), b = R.n(2, Math.min(R.max, 120)); return { a, b, e: a * b }; },
+    expr: (v) => T(v.e, '/', v.a), wrongs: (v) => [T(v.e, '-', v.a)], ok: (v) => v.a > v.b },
 };
 
 /** Same rule as template_fits() in tools/build.py. */
 export function templateFits(t, p) {
   if (t.minMax && (p.max || 0) < t.minMax) return false;
+  if ((p.max || 0) > 1000 && (t.minMax || 0) < 10000) return false;   // big numbers: only templates made for them
   if (t.unit) return (p.units || []).includes(t.unit);
   return !p.measure;
 }
 
-const UNIT_WORD = { cm: 'см', kg: 'кг', eur: 'евро', m: 'м' };
+const UNIT_WORD = { cm: 'см', kg: 'кг', eur: 'евро', m: 'м', m2: 'кв. м' };
 
 /**
  * One word problem for the skill. Returns {template, text, ask, value, tokens, steps, wrongs, unit, answerText, hint}
@@ -118,7 +130,7 @@ export function makeProblem(skill, content, rng, { template = null, kinds = null
     return {
       template: t, v, nouns, names, text, ask, value, tokens, steps, wrongs: distinct, unit,
       answerText: item ? counted(value, item) : `${value} ${unit}`,
-      hint: { ans: value, steps, timesSwap: K.swap ? K.swap(v) : null, indirect: K.indirect ? K.indirect(v) : null,
+      hint: { ans: value, steps, timesSwap: K.swap ? K.swap(v) : null, indirect: K.indirect ? K.indirect(v) : null, areaWrong: K.perim ? K.perim(v) : null,
         extraWrong: t.extra ? value + v.x : null,
         wrongOp: evaluate(distinct[t.extra && distinct.length > 1 ? 1 : 0], Infinity), tokens },
     };
@@ -167,10 +179,10 @@ export function solutionLines(pr) {
   const lines = [];
   let tok = pr.tokens;
   stepTokens.forEach((s, i) => {
-    lines.push({ tokens: s, value: pr.steps[i], text: `${i + 1}) ${fmt(s)} = ${pr.steps[i]}` });
+    lines.push({ tokens: s, value: pr.steps[i], text: `${i + 1}) ${fmt(s)} = ${num(pr.steps[i])}` });
     tok = reduce(tok, s, pr.steps[i]);
   });
-  lines.push({ tokens: tok, value: pr.value, text: `${stepTokens.length + 1}) ${fmt(tok)} = ${pr.value}` });
+  lines.push({ tokens: tok, value: pr.value, text: `${stepTokens.length + 1}) ${fmt(tok)} = ${num(pr.value)}` });
   lines.push({ text: `Отговор: ${pr.answerText}.` });
   return lines;
 }

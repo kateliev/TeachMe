@@ -351,3 +351,106 @@ export function gridPoly(pts, { cols = 12, rows = 8, letters = null, closed = tr
   }
   return svg(W, H, s);
 }
+
+// --- grade IV: circle, protractor, solids ------------------------------------------------------------------------
+/**
+ * A circle on squared paper: centre O and one radius drawn, r squares long (1 square = 1 cm).
+ * disc: a filled circle (кръг) instead of the line (окръжност). marks: extra segments, e.g. a chord (not a radius).
+ */
+export function circleFig(r, { disc = false, radius = true, chord = false, gridOn = true, angleDeg = 0 } = {}) {
+  const S = 8, n = 2 * r + 2, W = n * S + 4, C = 2 + (r + 1) * S, R = r * S;
+  let s = '';
+  if (gridOn) {
+    for (let x = 0; x <= n; x++) s += line(2 + x * S, 2, 2 + x * S, W - 2, 0.2, ' opacity="0.5"');
+    for (let y = 0; y <= n; y++) s += line(2, 2 + y * S, W - 2, 2 + y * S, 0.2, ' opacity="0.5"');
+  }
+  s += circle(C, C, R, disc ? 'shade' : '', disc ? ' stroke="currentColor" stroke-width="0.6"' : ' fill="none" stroke="currentColor" stroke-width="1.1"');
+  s += circle(C, C, 1.3, '', ' fill="currentColor"') + text(C - 3.5, C + 4.5, 'O', 5, ' font-weight="700"');
+  const a = (angleDeg * Math.PI) / 180, P = [C + R * Math.cos(a), C - R * Math.sin(a)];
+  if (radius) s += line(C, C, P[0], P[1], 1.1, ' class="accent-stroke"') + circle(P[0], P[1], 1.2, '', ' fill="currentColor"') + text(P[0] + 4 * Math.cos(a), P[1] - 4 * Math.sin(a) - 2, 'A', 5, ' font-weight="700"');
+  if (chord) {
+    const b = a + 2.2, Q = [C + R * Math.cos(b), C - R * Math.sin(b)];
+    s += line(P[0], P[1], Q[0], Q[1], 1.1, ' class="accent-stroke"') + circle(Q[0], Q[1], 1.2, '', ' fill="currentColor"');
+  }
+  return svg(W, W, s, 'shape');
+}
+
+/** A protractor (one scale, 0 on the right) with an angle of `deg` degrees: one arm on 0, the other on deg. */
+export function protractor(deg, { scale = true } = {}) {
+  const C = [62, 60], R = 50, rad = (d) => (d * Math.PI) / 180, at = (d, r) => [C[0] + r * Math.cos(rad(d)), C[1] - r * Math.sin(rad(d))];
+  let s = `<path d="M ${C[0] - R} ${C[1]} A ${R} ${R} 0 0 1 ${C[0] + R} ${C[1]} Z" class="muted-fill" stroke="currentColor" stroke-width="0.5"/>`;
+  if (scale) {
+    for (let d = 0; d <= 180; d += 5) {
+      const big = d % 10 === 0, [x1, y1] = at(d, R), [x2, y2] = at(d, R - (d % 30 === 0 ? 6 : big ? 4 : 2.2));
+      s += line(x1, y1, x2, y2, big ? 0.35 : 0.2);
+      if (d % 30 === 0) { const [tx, ty] = at(d, R - 10); s += text(tx, ty, d, 3.6); }
+    }
+  }
+  const [ax, ay] = at(0, R + 6), [bx, by] = at(deg, R + 6);
+  s += line(...C, ax, ay, 1, ' class="accent-stroke"') + line(...C, bx, by, 1, ' class="accent-stroke"');
+  const [p0x, p0y] = at(0, 14), [p1x, p1y] = at(deg, 14);
+  s += `<path d="M ${n2(p0x)} ${n2(p0y)} A 14 14 0 0 0 ${n2(p1x)} ${n2(p1y)}" fill="none" stroke="currentColor" stroke-width="0.5"/>`;
+  s += circle(...C, 1.3, '', ' fill="currentColor"');
+  return svg(124, 68, s, 'shape');
+}
+
+/** An angle of `deg` degrees with its size written next to it (no protractor). */
+export function angleDeg(deg, base = 0) {
+  const O = [40, 40], L = 30, r = (d) => (d * Math.PI) / 180;
+  const A = [O[0] + L * Math.cos(r(base)), O[1] - L * Math.sin(r(base))], B = [O[0] + L * Math.cos(r(base + deg)), O[1] - L * Math.sin(r(base + deg))];
+  let s = line(...O, ...A, 0.8) + line(...O, ...B, 0.8) + circle(...O, 1.2, '', ' fill="currentColor"');
+  if (deg === 90) s += rightMark(A, O, B, 4);
+  else s += `<path d="M ${n2(O[0] + 7 * Math.cos(r(base)))} ${n2(O[1] - 7 * Math.sin(r(base)))} A 7 7 0 ${deg > 180 ? 1 : 0} 0 ${n2(O[0] + 7 * Math.cos(r(base + deg)))} ${n2(O[1] - 7 * Math.sin(r(base + deg)))}" fill="none" stroke="currentColor" stroke-width="0.4"/>`;
+  const m = base + deg / 2;
+  s += text(O[0] + 14 * Math.cos(r(m)), O[1] - 14 * Math.sin(r(m)), `${deg}°`, 4.5);
+  return svg(80, 80, s, 'shape');
+}
+
+/**
+ * A solid in a simple oblique drawing: cube, box, cylinder, cone, sphere, pyramid. Hidden edges are dashed.
+ * mark (cube and box only): {face: true} shades the front face, {edge: true} thickens one edge, {vertex: true} marks one vertex.
+ */
+export function solid(name, { mark = null, w = 1, h = 1 } = {}) {
+  const dash = ' stroke-dasharray="1.6 1.2"', E = (x1, y1, x2, y2, hid = false) => line(x1, y1, x2, y2, 0.8, hid ? dash : '');
+  let s = '';
+  if (name === 'cube' || name === 'box') {
+    const a = name === 'cube' ? 30 : 38 * w, b = name === 'cube' ? 30 : 22 * h, d = name === 'cube' ? 13 : 12;
+    const x = 8, y = 8 + d, F = [[x, y], [x + a, y], [x + a, y + b], [x, y + b]], k = [d, -d];
+    const B = F.map(([px, py]) => [px + k[0], py + k[1]]);
+    if (mark?.face) s += `<polygon points="${F.map((p) => p.map(n2).join(',')).join(' ')}" class="shade"/>`;
+    s += E(...F[0], ...F[1]) + E(...F[1], ...F[2]) + E(...F[2], ...F[3]) + E(...F[3], ...F[0]);
+    s += E(...B[0], ...B[1]) + E(...B[1], ...B[2]) + E(...B[2], ...B[3], true) + E(...B[3], ...B[0], true);
+    s += E(...F[0], ...B[0]) + E(...F[1], ...B[1]) + E(...F[2], ...B[2]) + E(...F[3], ...B[3], true);
+    if (mark?.edge) s += line(...F[1], ...B[1], 2.2, ' class="accent-stroke"');
+    if (mark?.vertex) s += circle(...F[2], 2.4, 'accent', ' stroke="currentColor" stroke-width="0.6"');
+    return svg(x + a + d + 8, y + b + 8, s, 'shape');
+  }
+  if (name === 'cylinder') {
+    const cx = 30, rx = 20, ry = 6, top = 10, bot = 50;
+    s += `<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="none" stroke="currentColor" stroke-width="0.8"/>`;
+    s += `<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="currentColor" stroke-width="0.8"/>`;
+    s += `<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx + rx} ${bot}" fill="none" stroke="currentColor" stroke-width="0.8"${dash}/>`;
+    s += E(cx - rx, top, cx - rx, bot) + E(cx + rx, top, cx + rx, bot);
+    return svg(60, 62, s, 'shape');
+  }
+  if (name === 'cone') {
+    const cx = 30, rx = 20, ry = 6, bot = 50, apex = [30, 6];
+    s += `<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 0 ${cx + rx} ${bot}" fill="none" stroke="currentColor" stroke-width="0.8"/>`;
+    s += `<path d="M ${cx - rx} ${bot} A ${rx} ${ry} 0 0 1 ${cx + rx} ${bot}" fill="none" stroke="currentColor" stroke-width="0.8"${dash}/>`;
+    s += E(cx - rx, bot, ...apex) + E(cx + rx, bot, ...apex);
+    return svg(60, 62, s, 'shape');
+  }
+  if (name === 'sphere') {
+    s += circle(30, 30, 22, '', ' fill="none" stroke="currentColor" stroke-width="0.8"');
+    s += `<path d="M 8 30 A 22 7 0 0 0 52 30" fill="none" stroke="currentColor" stroke-width="0.6"/>`;
+    s += `<path d="M 8 30 A 22 7 0 0 1 52 30" fill="none" stroke="currentColor" stroke-width="0.6"${dash}/>`;
+    return svg(60, 60, s, 'shape');
+  }
+  if (name === 'pyramid') {
+    const A = [8, 52], B = [44, 52], C2 = [56, 40], D2 = [20, 40], T = [32, 6];
+    s += E(...A, ...B) + E(...B, ...C2) + E(...C2, ...D2, true) + E(...D2, ...A, true);
+    s += E(...A, ...T) + E(...B, ...T) + E(...C2, ...T) + E(...D2, ...T, true);
+    return svg(64, 60, s, 'shape');
+  }
+  throw new Error(name);
+}

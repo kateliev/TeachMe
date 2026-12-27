@@ -5,8 +5,10 @@ import { bars } from '../draw.js';
 import { choice, forSkills, P } from './util.js';
 
 export const MODEL = ['g1.model.oral', 'g1.model.word_problem', 'g1.model.more_less', 'g1.model.units', 'g2.model.two_step', 'g2.model.times',
-  'g2.model.mul_problems', 'g3.model.three_step', 'g3.model.indirect', 'g3.model.relations', 'g3.model.compound', 'g3.model.four_ops', 'g3.model.shop'];
-const MULTI = ['g2.model.two_step', 'g2.model.mul_problems', 'g3.model.three_step', 'g3.model.compound', 'g3.model.four_ops', 'g3.model.shop', 'g3.model.indirect'];
+  'g2.model.mul_problems', 'g3.model.three_step', 'g3.model.indirect', 'g3.model.relations', 'g3.model.compound', 'g3.model.four_ops', 'g3.model.shop',
+  'g4.model.compound_big', 'g4.model.area_perimeter', 'g4.model.expressions', 'g4.model.practical'];
+const MULTI = ['g2.model.two_step', 'g2.model.mul_problems', 'g3.model.three_step', 'g3.model.compound', 'g3.model.four_ops', 'g3.model.shop', 'g3.model.indirect',
+  'g4.model.compound_big', 'g4.model.expressions', 'g4.model.practical'];
 
 const story = (pr) => `${pr.text} ${pr.ask}`;
 function hints(ctx, pr) {
@@ -142,7 +144,7 @@ export function solutionHunt(ctx) {
     if (i !== bad) return l.text;
     const right = l.value ?? pr.value, w = right + rng.pick([10, -10, 1, -1, 2]);
     if (w < 0) return null;
-    return l.value != null ? l.text.replace(/= \d+$/, `= ${w}`) : l.text.replace(String(right), String(w));
+    return l.value != null ? l.text.replace(/= [\d ]+$/, `= ${num(w)}`) : l.text.replace(num(right), num(w));
   });
   if (tokens.some((x) => !x)) return null;
   return { kind: 'tapword', layout: 'list', single: true, allowNone: true, question: `${story(pr)} Има ли грешка в решението? Докосни грешния ред.`,

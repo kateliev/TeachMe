@@ -40,3 +40,26 @@ numbers matter, `params`. Lines the app does not train are under `excluded:` wit
 8. **Topics** (`topics:` in each grade file): the topics the programme names on its first page (6 in grade I, 4 in II,
    5 in III), with the exact names. Each skill belongs to the topic it was listed under before. `g1.t6` is written
    "Числата 10, 20, 30,… 100" as in the PDF. A parent chooses the topic to practise on the Теми screen.
+
+## Grade IV (added 2026-12-27)
+
+1. **Topics:** the summary on page 1 says "шест теми" but names seven; all seven are in `grade-4.yaml` (`g4.t1`–`g4.t7`).
+2. **Skills (24)** from the expected results (p. 2) and the content table (pp. 3–5). Left out, with the reason under
+   `excluded:`: drawing with compasses and protractor, composing word problems, explaining results, collecting data,
+   the electronic calculator. The new term **калкулатор** is therefore not defined.
+3. **Terms not in "Нови понятия"**, marked `official: false`: римска цифра, център на окръжност, радиус (the programme
+   names центъра и радиуса as elements of the circle, but not as new terms).
+4. **Ranges:** numbers to 1 000 000; × and ÷ by one-digit numbers 2–9 for 3- to 5-digit numbers, by two-digit numbers
+   11–99; no remainders. Unknown subtrahend and divisor to 100 000. Roman numerals only 1–20, 50 and 100 (as the
+   programme says). Are remainders in ÷ part of grade IV in the textbooks?
+5. **Numbers in words** (`numberWords` in `js/games/grade4.js`): abstract numbers are read in the neuter (двадесет и
+   едно), thousands in the feminine (двадесет и една хиляди), millions in the masculine (два милиона); "и" stands
+   before the last part of each group and before the last group when it is one word (двадесет и пет хиляди и
+   триста). Please check a few dozen items in the game "Строител".
+6. **Area units:** the conversions shown are between neighbours only (кв. см ↔ кв. мм, кв. дм ↔ кв. см, кв. м ↔ кв. дм,
+   дка ↔ кв. м, кв. км ↔ дка). Is 1 кв. км = 1000 дка at the right level, or only up to the декар?
+7. **Solids:** the drawings are simple oblique views with dashed hidden edges. Hard-to-see parts (the back edges) count
+   in "Колко ръба има кубът?" (12). The game "търкаля се / не се търкаля" sorts by curved surface.
+8. **The protractor** in the games has one scale (0 on the right). The hint for the classic mistake (reading the other
+   scale: 180° − x) appears when the child types that value.
+9. **Prerequisites added because of the items' words:** `g4.geo.circle` needs `g1.meas.measure_segment` (сантиметър).

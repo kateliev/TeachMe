@@ -63,7 +63,7 @@ export const facts = {
 // --- Скритото число -----------------------------------------------------------------------------------------
 const BOX = '_';
 /** a op b = c (or c = a op b) with one of the three hidden. which: 0, 1 or 2. */
-function hiddenItem(ctx, which = ctx.rng.int(3), e = operands(ctx.skill, ctx.rng, ctx), terms = null) {
+export function hiddenItem(ctx, which = ctx.rng.int(3), e = operands(ctx.skill, ctx.rng, ctx), terms = null) {
   const [a, op, b] = e, c = calc(e);
   const flip = ctx.rng.chance(0.3);
   const left = [which === 0 ? BOX : num(a), SYM[op], which === 1 ? BOX : num(b)].join(' ');
@@ -301,7 +301,7 @@ export const orderops = {
 
 // --- Ловец на грешки ----------------------------------------------------------------------------------------
 /** Worked calculations, 0 or 1 of them wrong; the child taps the wrong one (or "no mistake"). */
-function hunt(ctx, makeLine, n = 4) {
+export function hunt(ctx, makeLine, n = 4) {
   const rng = ctx.rng, lines = [];
   for (let t = 0; t < 30 && lines.length < n; t++) {
     const l = makeLine();
@@ -315,7 +315,7 @@ function hunt(ctx, makeLine, n = 4) {
     fixes: bad >= 0 ? { [bad]: lines[bad].text } : {}, key: `hunt:${tokens.join('|')}`, explain: bad >= 0 ? `Вярно е: ${lines[bad].text}.` : 'Всички сметки са верни.' };
 }
 
-function calcLine(ctx) {
+export function calcLine(ctx) {
   return () => {
     const e = operands({ ...ctx.skill, facts: false }, ctx.rng, ctx), v = calc(e);
     const h = Object.keys(hintsFor(ctx.skill, { a: e[0], op: e[1], b: e[2], ans: v }, ctx.content.mistakes)).map(Number);
@@ -461,10 +461,10 @@ export const columnGame = {
 };
 
 // --- Вярно или не ---------------------------------------------------------------------------------------------
-const tf = (ctx, statement, ok, extra = {}) => ({ ...trueFalse(ctx.rng, statement, ok, extra), key: `tf:${ctx.skill.id}:${statement}`, explain: extra.explain });
-const pickTF = (ctx, list) => { const [s, ok, why, fig] = ctx.rng.pick(list); return tf(ctx, s, ok, { explain: why, figure: fig }); };
+export const tf = (ctx, statement, ok, extra = {}) => ({ ...trueFalse(ctx.rng, statement, ok, extra), key: `tf:${ctx.skill.id}:${statement}`, explain: extra.explain });
+export const pickTF = (ctx, list) => { const [s, ok, why, fig] = ctx.rng.pick(list); return tf(ctx, s, ok, { explain: why, figure: fig }); };
 
-function tfCalc(ctx) {
+export function tfCalc(ctx) {
   const e = operands({ ...ctx.skill, facts: false }, ctx.rng, ctx), v = calc(e), ok = ctx.rng.chance(0.5);
   const shown = ok ? v : v + ctx.rng.pick([1, -1, 10, 2]);
   if (shown < 0) return null;

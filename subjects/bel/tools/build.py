@@ -41,11 +41,12 @@ def lexicon_json(draft: bool) -> dict:
     words = [e for e in d["words"] if keep(e)]
     sents = [s for s in d["sentences"] if keep(s)]
     closed = d["closed"] if draft or d["closed"].get("verified") else {}
+    g4 = d["g4"] if draft or d["g4"].get("verified") else {}
     return {
         "_license": LICENSE,
         "meta": {"draft": draft, "built": datetime.date.today().isoformat(),
                  "words": len(words), "sentences": len(sents)},
-        "words": words, "sentences": sents, "closed": closed,
+        "words": words, "sentences": sents, "closed": closed, "g4": g4,
         "situations": d["situations"],
     }
 

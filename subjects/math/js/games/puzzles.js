@@ -80,7 +80,7 @@ function readItem(ctx) {
 }
 
 /** Rough front-end estimation before calculating: is the result smaller or larger than a round benchmark? */
-function calcEstimateItem(ctx) {
+export function calcEstimateItem(ctx) {
   const p = P(ctx), rng = ctx.rng, big = (p.max || 100) >= 1000;
   const benches = ctx.skill.id === 'g3.num.div_1digit' ? [100, 200] : big ? [100, 300, 500] : [50];
   for (let t = 0; t < 50; t++) {

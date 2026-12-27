@@ -6,6 +6,9 @@ import { makeLex } from './data.js';
 import { registry } from './games/index.js';
 import { BASE_TERMS } from './terms.js';
 import { wordOfDay, groupsOfDay } from './daily.js';
+import { nvoRegistry, nvoLesson } from './games/nvo.js';
+import { makeRng } from '../../../shared/js/core/rng.js';
+import { dayKey } from '../../../shared/js/core/progress.js';
 
 const BASE = new URL('../', import.meta.url);   // subjects/bel/
 const json = (path) => fetch(new URL(path, BASE)).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); });
@@ -50,6 +53,26 @@ const groups = {
   },
 };
 
+/** Като на НВО: a lesson from the skills the НВО of grade IV tests, in the exam's formats (games/nvo.js). Scored. */
+let NVO = null;
+const nvo = {
+  id: 'nvo', icon: 'assignment', title: 'home.nvo', text: 'home.nvo.text',
+  available: (A) => A.learner.grade >= 4,
+  done: (A) => A.state.progress.sessions.some((s) => s.kind === 'nvo' && dayKey(s.at) === A.today),
+  view(A) {
+    const { t, h } = A;
+    NVO ||= nvoRegistry(A.skills);
+    const s = nvoLesson({ skills: A.skills, data: A.data, progress: A.state.progress, profile: A.learner,
+      rng: makeRng(Date.now() & 0xffffffff), now: Date.now(), registry: NVO });
+    if (!s.items.length) {
+      return A.shell('home', A.topBar(t('nvo.title'), { back: () => A.go('home') }),
+        h('main', { class: 'screen' }, h('p', { class: 'md-body-large' }, t('nvo.none')),
+          h('button', { class: 'md-btn filled', onclick: () => A.go('topics') }, t('home.topic.choose'))));
+    }
+    A.play(s.items, 'nvo', { scored: true, registry: NVO, again: () => nvo.view(A) });
+  },
+};
+
 export const subject = {
   id: 'bel',
   lang: 'bg',
@@ -60,5 +83,5 @@ export const subject = {
   },
   makeSkills: (curriculum) => makeSkills(curriculum, { baseTerms: BASE_TERMS }),
   registry,
-  extras: [word, groups],
+  extras: [word, groups, nvo],
 };

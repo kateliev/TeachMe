@@ -68,3 +68,24 @@ Two skills have only 2 game types, because no other game fits them (`FEW_GAMES`)
 - **Sentences** are short and simple and use the bank's words. The parts that a pronoun can replace are
   marked: `{Мария|тя}`.
 - **Glosses** (простото обяснение на думата) for 60 words, used in „Какво значи думата?“.
+
+## Grade IV data (`grade4.yaml`, added 2026-12-27)
+
+All of it is written by hand and waits for your check (`verified: false` for the whole file):
+- **Antonym pairs** (51) and **antonyms in context** (one word, a different antonym per phrase: стар човек — млад,
+  стар хляб — пресен). Not sure: топъл пуловер — тънък пуловер; мек климат — суров климат.
+- **Compound words** (25 written together, 6 with a hyphen): the parts are root + linking vowel + the rest (пеш-е-ходец:
+  the second part keeps its suffix). Not sure: двуцветен (дву- as the first root), снегорин.
+- **ър/ръ, ъл/лъ** (20 words) and **-ство, -стн-, -здн-** (13 words, with the traps празник and лесна).
+- **Sentences:** 46 simple sentences with the subject and the predicate marked, 35 complex sentences with their
+  predicates, the link and the right commas, 24 sentences with short pronoun forms.
+- **Verbs in three tenses** (20 verbs: present and минало свършено for аз, ние, вие, те; future = „ще“ + present).
+- **Numerals:** lists, cardinal–ordinal pairs, 36 sentences, 22 words with wrong spellings. The colloquial forms
+  (двайсет, шейсет, единайсет) are allowed by the orthography, so they are never shown as wrong.
+- **Direct and indirect speech** (18 pairs), **texts to put in order** (12) and **texts with a repeated word** (18).
+
+### НВО lesson (2026-12-27)
+
+- `numeral_spelling`: the wrong forms „четиристотен“, „седемстотен“, „осемстотен“ were real words (ordinals: the
+  400th …). Fixed: they are replaced by real misspellings (четирисотин, седемсотин, осемсотин), and the gap of
+  „четиристотин“ is now „чет_ристотин“.

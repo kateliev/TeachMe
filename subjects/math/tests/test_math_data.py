@@ -28,9 +28,9 @@ def test_content_has_no_problems():
     assert build.check_content(CONTENT, SKILLS) == []
 
 
-def test_three_grades_and_every_area():
-    assert [g["grade"] for g in GRADES] == [1, 2, 3]
-    for g in (1, 2, 3):
+def test_four_grades_and_every_area():
+    assert [g["grade"] for g in GRADES] == [1, 2, 3, 4]
+    for g in (1, 2, 3, 4):
         areas = {s["area"] for s in SKILLS.values() if s["grade"] == g}
         assert areas == build.AREAS, g
 

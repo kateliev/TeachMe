@@ -6,6 +6,7 @@ import { makeLex } from '../../js/data.js';
 import { makeSkills as makeSkillsShared, unlockedSkills } from '../../../../shared/js/core/skills.js';
 import { BASE_TERMS } from '../../js/terms.js';
 import { registry } from '../../js/games/index.js';
+import { nvoLesson, nvoIds } from '../../js/games/nvo.js';
 import { makeRng } from '../../../../shared/js/core/rng.js';
 import { composeSession } from '../../../../shared/js/core/session.js';
 import { newProgress, recordSession, decay, openSkills } from '../../../../shared/js/core/progress.js';
@@ -34,7 +35,7 @@ function simulate(grade, weeks, pRight, seed) {
 }
 
 test('100 simulated weeks: length, variety, no game twice in a row, boss last', () => {
-  for (const grade of [1, 2, 3]) {
+  for (const grade of [1, 2, 3, 4]) {
     const { log } = simulate(grade, 100, 0.9, grade);
     for (const [w, s] of log.entries()) {
       const main = s.items.filter((i) => !i.boss);
@@ -87,7 +88,7 @@ test('the subject module and the daily games load and work', async () => {
 });
 
 test('every topic of the programme: a parent opens it and gets a lesson of 10 items from it alone', () => {
-  assert.equal(skills.topics.length, 12);
+  assert.equal(skills.topics.length, 18);
   for (const tp of skills.topics) {
     const progress = newProgress(), rng = makeRng(tp.grade * 13 + tp.skills.length);
     openSkills(progress, tp.skills);
@@ -95,4 +96,28 @@ test('every topic of the programme: a parent opens it and gets a lesson of 10 it
     assert.equal(s.items.length, 10, tp.id);
     assert.ok(s.items.every((i) => tp.skills.includes(i.skill)), `${tp.id}: an item from another topic`);
   }
+});
+
+test('the НВО lesson: 12 items from the open НВО skills only, none before any is open', () => {
+  const ids = nvoIds(skills), now = Date.parse('2027-03-10');
+  const none = nvoLesson({ skills, data: { lex }, progress: newProgress(), profile: { grade: 4, reachedOrder: 0 }, rng: makeRng(1), now });
+  assert.equal(none.items.length, 0, 'no НВО skill is open at the start of grade IV');
+  for (const seed of [1, 2, 3, 4, 5]) {
+    const s = nvoLesson({ skills, data: { lex }, progress: newProgress(), profile: { grade: 4, reachedOrder: 99 }, rng: makeRng(seed), now });
+    assert.equal(s.items.length, 12, `seed ${seed}`);
+    assert.ok(s.items.every((i) => ids.includes(i.skill) && i.game === 'nvo' && !i.boss), `seed ${seed}: an item that is not НВО`);
+    assert.ok(new Set(s.items.map((i) => i.skill)).size >= 8, `seed ${seed}: too few skills`);
+  }
+  // half of the year: only the open НВО skills come
+  const half = { grade: 4, reachedOrder: 18 }, open = unlockedSkills(skills, half, newProgress());
+  const s = nvoLesson({ skills, data: { lex }, progress: newProgress(), profile: half, rng: makeRng(9), now });
+  assert.ok(s.items.length > 0 && s.items.every((i) => open.has(i.skill)), 'an item of a locked skill');
+});
+
+test('the НВО extra: a home tile for grade IV only', async () => {
+  const { subject } = await import('../../js/subject.js');
+  const x = subject.extras.find((e) => e.id === 'nvo');
+  assert.ok(x);
+  assert.equal(x.available({ learner: { grade: 3 } }), false);
+  assert.equal(x.available({ learner: { grade: 4 } }), true);
 });

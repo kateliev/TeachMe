@@ -1,7 +1,7 @@
 # TeachMe — notes for Claude and other agents
 
-Exercises for school children on the official МОН curricula. First subject: Български език, grades I–III
-(`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–III: the app and printable sheets
+Exercises for school children on the official МОН curricula. First subject: Български език, grades I–IV
+(`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–IV: the app and printable sheets
 (`subjects/math/`, plan in `subjects/math/PLAN.md`). Third: Български език for the high school, grade VIII first
 (`subjects/bel-high/`, plan in `subjects/bel-high/PLAN.md`): lessons per topic and exercises from sentence banks.
 More grades and subjects will follow:

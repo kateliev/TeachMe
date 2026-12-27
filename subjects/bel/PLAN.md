@@ -184,6 +184,16 @@ Each game type serves several skills, and each skill is served by at least 3 gam
 
 ## 3. Extending to the next grade
 
+**Grade IV: done as a draft (2026-12-27).** `curriculum/grade-4.yaml` (31 skills, six topics), the data in
+`lexicon/grade4.yaml` (hand-made: antonyms, compound words, sentences with subject and predicate, complex sentences,
+verb tenses, numerals, direct speech, texts), the modes in `js/games/grade4.js`. New game types: „Разбор на
+изречението“, „Вчера, днес, утре“, „Работа с текст“. НВО (step 5): done as a draft (2026-12-27) from the МОН model for
+2026–2027 (`sources/nvo_iv_bel_model_2027.pdf`): 17 skills with `nvo: true`, the lesson „Като на НВО“ (`js/games/nvo.js`,
+a home tile for grade IV, scored like a lesson). Which skill matches which line of the model: `curriculum/REVIEW.md`.
+Doubts: the "Grade IV" sections of `curriculum/REVIEW.md` and `lexicon/REVIEW.md`.
+
+The steps, as planned:
+
 1. Add `sources/up_iv_bel.pdf`, run Phase 1 for grade IV → `curriculum/grade-4.yaml`.
 2. Add lexicon fields the new skills need (e.g. `adverb`, sentence parts) and new words.
 3. Map each new skill to ≥3 existing game types. Add a new game type only if no existing one fits.

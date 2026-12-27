@@ -1,0 +1,479 @@
+# Учебна програма по БЕЛ за IV клас (МОН, 2023) — езиковата част.
+# Same rules as grade-1.yaml. Drafted by the agent; the owner approves. See REVIEW.md.
+# The data of the new grade-IV games (antonyms, compound words, numerals, sentences with subject and predicate, complex
+# sentences, direct speech, verb tenses) is in lexicon/grade4.yaml.
+grade: 4
+source: sources/up_iv_bel.pdf
+url: https://www.mon.bg/nfs/2023/11/up_iv_bel.pdf
+required_keys: [lexicon_needs]
+# nvo: true = the НВО at the end of grade IV tests this skill: "Модел на НВО по БЕЛ в IV клас за 2026 – 2027",
+# https://www.mon.bg/nfs/2026/09/nvo_4kl_bel_model-2026-rr-21092026.pdf (sources/nvo_iv_bel_model_2027.pdf), part 3.
+# The НВО lesson (js/games/nvo.js) draws only these skills. Which skill matches which line of the model: REVIEW.md.
+
+topics:   # the programme's own topics, in its order; every skill names its topic
+  - id: g4.t1
+    title_bg: "Изговор и правопис на звукове и думи в българския език"
+    quote: "Изговор и правопис на звукове и думи в българския език"
+    page: 5
+  - id: g4.t2
+    title_bg: "Словообразуване"
+    quote: "Словообразуване"
+    page: 5
+  - id: g4.t3
+    title_bg: "Думи с противоположно значение"
+    quote: "Думи с противоположно значение"
+    page: 5
+  - id: g4.t4
+    title_bg: "Изреченията по състав"
+    quote: "Изреченията по състав"
+    page: 6
+  - id: g4.t5
+    title_bg: "Части на речта"
+    quote: "Части на речта"
+    page: 6
+  - id: g4.t6
+    title_bg: "Текст и общуване"
+    quote: "Текст и общуване"
+    page: 7
+
+skills:
+  # --- 1. Изговор и правопис на звукове и думи
+  - id: g4.phon.hard_soft
+    title_bg: "Твърди и меки съгласни"
+    quote: "Разграничава твърди и меки съгласни звукове."
+    page: 5
+    also:
+      - {quote: "Познава отношенията между звуковете като градивни единици на думата.", page: 3}
+    terms: [твърди съгласни звукове, меки съгласни звукове]
+    requires: [g1.phon.vowel_consonant]
+    order: 1
+    topic: g4.t1
+    lexicon_needs: [words]
+
+  - id: g4.spell.soft_marks
+    title_bg: "Как пишем меките съгласни: я, ю, ьо"
+    quote: "Познава начини за отбелязване на меки съгласни звукове."
+    page: 5
+    also:
+      - {quote: "участие в дидактически игри за откриване мекостта на съгласните с буквите ю, я след съгласен звук и с буквата ь в съчетание с о;", page: 10}
+      - {quote: "Разбира връзката между книжовен изговор и правопис на звуковете.", page: 3}
+    terms: [меки съгласни звукове]
+    requires: [g4.phon.hard_soft, g1.spell.yo_yo]
+    order: 2
+    topic: g4.t1
+    nvo: true
+    lexicon_needs: [words]
+
+  - id: g4.spell.clitics
+    title_bg: "Думи без ударение пишем отделно"
+    quote: "Пише отделно думите без свое ударение (кратки местоименни форми, частици, предлози, съюзи)."
+    page: 5
+    terms: [ударение, лично местоимение]
+    requires: [g2.spell.separate_words, g3.pos.pronoun]
+    order: 3
+    topic: g4.t1
+    lexicon_needs: [clitic_sentences, clitics]
+
+  - id: g4.spell.er_el
+    title_bg: "ър или ръ, ъл или лъ"
+    quote: "прилагане на начини за проверка на правописа на думи с -ър , -ръ; -ъл, -лъ; -стн,- здн, -ств."
+    page: 10
+    terms: [дума]
+    requires: [g2.dict.speech_vs_spelling]
+    order: 4
+    topic: g4.t1
+    nvo: true
+    lexicon_needs: [er_el]
+
+  - id: g4.spell.stv
+    title_bg: "Думи на -ство, -стна, -здна"
+    quote: "прилагане на начини за проверка на правописа на думи с -ър , -ръ; -ъл, -лъ; -стн,- здн, -ств."
+    page: 10
+    terms: [група съгласни, сродни думи]
+    requires: [g3.spell.consonant_cluster, g3.spell.check_by_related]
+    order: 5
+    topic: g4.t1
+    nvo: true
+    lexicon_needs: [stv]
+
+  # --- 2. Словообразуване
+  - id: g4.morph.compound
+    title_bg: "Сложни думи: два корена"
+    quote: "Познава сложните думи като образувани от два корена."
+    page: 5
+    terms: [сложна дума, корен]
+    requires: [g3.morph.root, g1.phon.vowel_consonant]
+    order: 6
+    topic: g4.t2
+    lexicon_needs: [compounds]
+
+  - id: g4.morph.compound_make
+    title_bg: "Правим сложни думи"
+    quote: "Образува сложни думи по различни начини."
+    page: 5
+    also:
+      - {quote: "Образува сложни думи.", page: 3}
+      - {quote: "Използва правилно сложни думи в речта си.", page: 5}
+    terms: [сложна дума]
+    requires: [g4.morph.compound]
+    order: 7
+    topic: g4.t2
+    nvo: true
+    lexicon_needs: [compounds]
+
+  - id: g4.spell.compound
+    title_bg: "Пишем сложните думи правилно"
+    quote: "Пише правилно сложни думи."
+    page: 5
+    terms: [сложна дума]
+    requires: [g4.morph.compound_make]
+    order: 8
+    topic: g4.t2
+    lexicon_needs: [compounds]
+
+  # --- 3. Думи с противоположно значение
+  - id: g4.lex.antonyms
+    title_bg: "Антоними"
+    quote: "Познава антонимите като думи с противоположно значение."
+    page: 5
+    also:
+      - {quote: "Разпознава в речта думи с противоположно значение (антоними).", page: 3}
+      - {quote: "Разпознава антонимни отношения между думи.", page: 5}
+      - {quote: "съпоставяне на думи и изрази с противоположно значение;", page: 10}
+    terms: [антоними]
+    requires: [g2.dict.meaning]
+    order: 9
+    topic: g4.t3
+    lexicon_needs: [antonyms]
+
+  - id: g4.lex.antonyms_context
+    title_bg: "Антоними в изречение"
+    quote: "Определя значението на антонимите в езиковия контекст."
+    page: 5
+    also:
+      - {quote: "Употребява уместно в речта си антоними.", page: 5}
+    terms: [антоними]
+    requires: [g4.lex.antonyms, g3.lex.literal_figurative]
+    order: 10
+    topic: g4.t3
+    lexicon_needs: [antonyms_context]
+
+  - id: g4.lex.syn_vs_ant
+    title_bg: "Синоними или антоними?"
+    quote: "Разграничава синоними от антоними."
+    page: 5
+    terms: [синоними, антоними]
+    requires: [g4.lex.antonyms, g3.lex.synonyms]
+    order: 11
+    topic: g4.t3
+    lexicon_needs: [antonyms, synonyms]
+
+  # --- 4. Изреченията по състав
+  - id: g4.syn.subject
+    title_bg: "Подлог"
+    quote: "Разпознава подлога като главна част на изречението."
+    page: 6
+    also:
+      - {quote: "Разпознава подлога и сказуемото като части на изречение.", page: 3}
+    terms: [подлог]
+    requires: [g2.pos.noun, g3.pos.pronoun]
+    order: 12
+    topic: g4.t4
+    lexicon_needs: [simple_sentences]
+
+  - id: g4.syn.predicate
+    title_bg: "Сказуемо"
+    quote: "Разпознава сказуемото като основа на изречението."
+    page: 6
+    terms: [сказуемо, подлог]
+    requires: [g4.syn.subject, g2.pos.verb]
+    order: 13
+    topic: g4.t4
+    lexicon_needs: [simple_sentences]
+
+  - id: g4.syn.simple_complex
+    title_bg: "Просто или сложно изречение"
+    quote: "Разграничава просто от сложно изречение."
+    page: 6
+    also:
+      - {quote: "Познава простото изречение като вид изречение по състав.", page: 6}
+      - {quote: "разграничаване на сложно от просто изречение чрез посочване на глаголите в тях;", page: 10}
+    terms: [просто изречение, сложно изречение, сказуемо]
+    requires: [g4.syn.predicate]
+    order: 14
+    topic: g4.t4
+    nvo: true
+    lexicon_needs: [simple_sentences, complex_sentences]
+
+  - id: g4.syn.clause_count
+    title_bg: "Колко прости изречения има в сложното?"
+    quote: "Ориентира се за простото изречение в състава на сложно по броя на сказуемите."
+    page: 6
+    also:
+      - {quote: "Разграничава простите изречения в състава на сложното по броя на сказуемите.", page: 3}
+    terms: [просто изречение, сложно изречение, сказуемо]
+    requires: [g4.syn.simple_complex]
+    order: 15
+    topic: g4.t4
+    nvo: true
+    lexicon_needs: [complex_sentences]
+
+  - id: g4.syn.link
+    title_bg: "Със съюз или без съюз"
+    quote: "Разграничава съюзно и безсъюзно свързване на прости изречения в сложно."
+    page: 3
+    also:
+      - {quote: "свързване на простите изречения в състава на сложното безсъюзно или чрез съюзни връзки и, но, че и др.", page: 10}
+    terms: [съюз, запетая, сложно изречение, просто изречение]
+    requires: [g4.syn.clause_count]
+    order: 16
+    topic: g4.t4
+    lexicon_needs: [complex_sentences]
+
+  - id: g4.punct.complex_comma
+    title_bg: "Запетая в сложното изречение"
+    quote: "Отделя със запетая простите изречения в състава на сложното изречение."
+    page: 6
+    terms: [запетая, сложно изречение, съюз]
+    requires: [g4.syn.link]
+    order: 17
+    topic: g4.t4
+    lexicon_needs: [complex_sentences]
+
+  - id: g4.syn.transform
+    title_bg: "От прости в сложно и обратно"
+    quote: "Преобразува простите изречения в сложни и обратно."
+    page: 6
+    terms: [просто изречение, сложно изречение, съюз]
+    requires: [g4.punct.complex_comma]
+    order: 18
+    topic: g4.t4
+    nvo: true
+    lexicon_needs: [complex_sentences]
+
+  # --- 5. Части на речта
+  - id: g4.noun.article
+    title_bg: "Пълен и кратък член"
+    quote: "Разпознава пълен и кратък член на съществителното име от м. р., ед. ч. чрез проверка с личното местоимение той."
+    page: 6
+    terms: [определителен член, подлог, лично местоимение]
+    requires: [g4.syn.subject, g2.noun.gender]
+    order: 19
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [noun_article, article_frames]
+
+  - id: g4.verb.person_number
+    title_bg: "Глаголът: лице и число"
+    quote: "Разграничава правилно глаголите в първо, второ и трето лице, единствено и множествено число."
+    page: 6
+    terms: [глагол, лице, число]
+    requires: [g3.verb.person]
+    order: 20
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [verb_forms]
+
+  - id: g4.verb.endings
+    title_bg: "-а, -ат, -я, -ят: казваме и пишем"
+    quote: "Прави разлика между изговора и правописа на окончанията -а, -ат, -я, -ят на глаголите за сегашно време."
+    page: 6
+    terms: [глагол, лице]
+    requires: [g4.verb.person_number, g2.verb.forms]
+    order: 21
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [verb_forms]
+
+  - id: g4.verb.first_person
+    title_bg: "Аз чета, аз мисля, аз рисувам"
+    quote: "Употребява правилно формите на глаголите с окончание -а, -я или -м в първо лице единствено число."
+    page: 6
+    terms: [глагол, лице, число]
+    requires: [g4.verb.endings]
+    order: 22
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [verb_forms]
+
+  - id: g4.verb.tense
+    title_bg: "Сегашно, минало и бъдеще време"
+    quote: "Определя сегашно, бъдеще и минало време на глагола."
+    page: 6
+    also:
+      - {quote: "Определя време на глагола (сегашно, бъдеще, минало).", page: 3}
+    terms: [време на глагола, глагол]
+    requires: [g4.verb.person_number]
+    order: 23
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [tenses]
+
+  - id: g4.verb.tense_use
+    title_bg: "Вчера, днес, утре: точното време"
+    quote: "Употребява правилно сегашно, бъдеще и минало време на глагола."
+    page: 6
+    also:
+      - {quote: "Открива примери за съвместната употреба на различните глаголни времена – сегашно, минало, бъдеще.", page: 6}
+    terms: [време на глагола]
+    requires: [g4.verb.tense]
+    order: 24
+    topic: g4.t5
+    lexicon_needs: [tenses]
+
+  - id: g4.num.numeral
+    title_bg: "Числителното име"
+    quote: "Познава числителното име като част на речта."
+    page: 6
+    also:
+      - {quote: "Разпознава числителни имена като части на речта – бройни и редни.", page: 3}
+    terms: [числително име, част на речта]
+    requires: [g2.pos.three_parts]
+    order: 25
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [numerals, numeral_sentences]
+
+  - id: g4.num.kinds
+    title_bg: "Бройни и редни числителни"
+    quote: "Разпознава видовете числителни имена - бройни и редни."
+    page: 6
+    also:
+      - {quote: "съпоставяне на числително бройно и числително редно име;", page: 11}
+    terms: [числително бройно име, числително редно име, числително име]
+    requires: [g4.num.numeral]
+    order: 26
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [numerals, numeral_sentences]
+
+  - id: g4.num.spelling
+    title_bg: "Пишем числителните правилно"
+    quote: "Пише правилно числителните имена."
+    page: 7
+    terms: [числително име]
+    requires: [g4.num.kinds]
+    order: 27
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [numeral_spelling]
+
+  - id: g4.pos.usage
+    title_bg: "Частите на речта заедно"
+    quote: "Употребява правилно частите на речта."
+    page: 7
+    also:
+      - {quote: "Употребява правилно частите на речта.", page: 3}
+    terms: [част на речта, съществително име, прилагателно име, глагол, числително име, лично местоимение]
+    requires: [g4.num.kinds, g3.pos.pronoun]
+    order: 28
+    topic: g4.t5
+    nvo: true
+    lexicon_needs: [words, numerals]
+
+  # --- 6. Текст и общуване
+  - id: g4.text.direct_speech
+    title_bg: "Пряка и непряка реч"
+    quote: "Разпознава графически пряка от непряка реч."
+    page: 7
+    terms: [пряка реч, непряка реч]
+    requires: [g3.sent.four_types]
+    order: 29
+    topic: g4.t6
+    lexicon_needs: [speech]
+
+  - id: g4.text.to_indirect
+    title_bg: "От пряка в непряка реч"
+    quote: "Преобразува пряка в непряка реч."
+    page: 7
+    terms: [пряка реч, непряка реч]
+    requires: [g4.text.direct_speech, g4.punct.complex_comma]
+    order: 30
+    topic: g4.t6
+    lexicon_needs: [speech]
+
+  - id: g4.text.edit
+    title_bg: "Поправяме текст"
+    quote: "Прилага различни начини за поправка (редактиране) на текст – чрез заместване, добавяне, съкращаване, разместване."
+    page: 7
+    also:
+      - {quote: "Редактира свой и чужд текст.", page: 3}
+    terms: [редактиране, текст]
+    requires: [g3.pron.usage, g3.lex.synonyms]
+    order: 31
+    topic: g4.t6
+    nvo: true
+    lexicon_needs: [edit_texts]
+
+terms:
+  - term: твърди съгласни звукове
+    definition_bg: "Съгласните, след които стоят гласните а, ъ, о, у, е, и."
+    example: "лук, бал, сол"
+  - term: меки съгласни звукове
+    definition_bg: "Съгласните, след които пишем я, ю или ьо. Тези букви показват, че съгласният е мек."
+    example: "люк, бял, шофьор"
+  - term: сложна дума
+    definition_bg: "Дума с два корена. Често двата корена са свързани с о или е."
+    example: "вод-о-пад, мор-е-плавател"
+  - term: антоними
+    definition_bg: "Думи с противоположно значение."
+    example: "голям — малък, влизам — излизам"
+  - term: подлог
+    definition_bg: "Главната част на изречението. Отговаря на въпроса „кой?“ или „какво?“ и показва за кого се говори."
+    example: "Котката спи. (Кой спи? — котката)"
+  - term: сказуемо
+    definition_bg: "Основата на изречението. Показва какво прави подлогът или какъв е. Обикновено е глагол."
+    example: "Котката спи."
+  - term: просто изречение
+    definition_bg: "Изречение с едно сказуемо."
+    example: "Децата играят в парка."
+  - term: сложно изречение
+    definition_bg: "Изречение с две или повече сказуеми. То е съставено от няколко прости изречения."
+    example: "Слънцето изгря и птиците запяха."
+  - term: съюз
+    official: false
+    definition_bg: "Малка дума, която свързва думи или изречения: и, но, а, че, или."
+    example: "Вали, но е топло."
+  - term: запетая
+    official: false
+    definition_bg: "Знакът „,“. С него отделяме простите изречения в сложното: когато няма съюз и пред „но“, „а“, „че“."
+    example: "Звънецът би, децата влязоха в клас."
+  - term: определителен член
+    definition_bg: "Частта в края на съществителното, която показва, че знаем за кой предмет става дума. В мъжки род има пълен член (-ът, -ят) и кратък член (-а, -я)."
+    example: "Столът е нов. Виждам стола."
+  - term: време на глагола
+    definition_bg: "Кога става действието: сега (сегашно време), преди (минало време) или след това (бъдеще време)."
+    example: "чета — четох — ще чета"
+  - term: числително име
+    definition_bg: "Дума, която назовава брой или поред на предметите."
+    example: "три ябълки, третият ред"
+  - term: числително бройно име
+    definition_bg: "Числително, което казва колко са предметите. Отговаря на „колко?“."
+    example: "пет, двадесет, сто"
+  - term: числително редно име
+    definition_bg: "Числително, което казва кой поред е предметът. Отговаря на „кой поред?“."
+    example: "пети, двадесети, стотен"
+  - term: пряка реч
+    official: false
+    definition_bg: "Чуждите думи, написани точно както са казани. Пишем ги в кавички „ “ след двоеточие или на нов ред с тире."
+    example: "Мама каза: „Вечерята е готова.“"
+  - term: непряка реч
+    official: false
+    definition_bg: "Чуждите думи, предадени с наши думи, без кавички. Често свързани с „че“, „да“ или с въпросителна дума."
+    example: "Мама каза, че вечерята е готова."
+  - term: редактиране
+    definition_bg: "Поправяне на текст: заместваме, добавяме, махаме или разместваме думи и изречения, за да стане по-ясен и по-хубав."
+    example: "Иван има куче. Иван го обича. → Иван има куче. Той го обича."
+
+excluded:
+  - {quote: "Изговаря книжовно меки съгласни.", page: 5, reason: "изговор — устно, без звук в приложението"}
+  - {quote: "Изговаря книжовно думите без ударение.", page: 5, reason: "изговор — устно, без звук в приложението"}
+  - {quote: "Прави справка за речниковото значение на думи в тълковен речник (включително и електронен).", page: 5, reason: "работа с истински речник — извън приложението (собственикът решава дали да има игра с тълкувания)"}
+  - {quote: "Използва различни словоредни варианти в зависимост от целта на изказването.", page: 6, reason: "употреба в общуване — комуникативноречево"}
+  - {quote: "Прави изказване по зададена тема, като се ориентира в комуникативноречевата ситуация.", page: 7, reason: "устна реч — извън обхвата"}
+  - {quote: "Прави устен преразказ на текст, като предава накратко и последователно съдържанието му.", page: 7, reason: "устна реч — извън обхвата"}
+  - {quote: "Разказва устно по картина от художник.", page: 7, reason: "устна реч — извън обхвата"}
+  - {quote: "Отговаря писмено на поставен въпрос към художествен или нехудожествен текст като посочва аргументи от текста.", page: 7, reason: "създаване на текст — извън обхвата"}
+  - {quote: "Съчинява текст по аналогия и по словесна опора (две думи).", page: 7, reason: "създаване на текст — извън обхвата"}
+  - {quote: "Употребява правилно букви и цифри при писане на кратки електронни съобщения и писма.", page: 7, reason: "писане на съобщения — извън обхвата"}
+  - {quote: "Разбира връзката между темата и заглавието на текста.", page: 3, reason: "текст и литература — извън обхвата"}

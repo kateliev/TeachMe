@@ -44,3 +44,16 @@ triangles, the three shapes, the 12 round hours, the facts within 5, the propert
 
 Колонка with carry cells typed digit by digit; Решен пример with fading gaps; the bar model built by dragging (now the
 child chooses the right one of three); pictures fading with the level; the written sheets for paper (PLAN.md §4).
+
+## Grade IV (added 2026-12-27)
+
+- **Big-number templates** (`problems.yaml`, ids `big_…`, `minMax: 10000`): a skill whose numbers go above 1000 uses
+  only these, so that no story has "45 678 молива". New nouns for them (`nouns.yaml`, tags `big_…`): посетител, зрител,
+  билет, вестник, бутилка, тухла, яйце, фиданка. Please read every text.
+- **Area problems:** new kinds `area_rect`, `area_square`, `area_side` (in `js/problems.js` and `tools/build.py`);
+  the answer unit „кв. м“. The hint `area_perimeter` (`mistakes.yaml`) answers the area–perimeter mix-up.
+- **Change from a purchase** (`price_change`): for big numbers the sum paid is one of the three round sums just above
+  the price, so that there is always change.
+- **Area units** are in `units.yaml` (`quantity: area`, grade 4).
+- Few different items (`FEW_ITEMS`): the circle, the six solids, the parts of a cube.
+- **Not built for grade IV yet:** a printable sheet; the calculator line of the programme.

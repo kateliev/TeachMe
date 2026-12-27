@@ -8,7 +8,7 @@ Owner: Vassil (final reviewer). App: plain JS ES modules. Pipeline and checks: P
 
 ## 0. Goal
 
-- Train the mathematics of grades I, II and III as the official МОН programmes define it.
+- Train the mathematics of grades I, II, III and IV as the official МОН programmes define it.
 - Player: a child in grade 1–4, weekly practice, short lessons.
 - No memorising answers (every item is generated) and not boring (many game types over the same skills).
 - Exception: **number facts** (± within 20, the multiplication table) are meant to become automatic. They are tracked
@@ -21,7 +21,7 @@ Owner: Vassil (final reviewer). App: plain JS ES modules. Pipeline and checks: P
 | Математика, I клас, **changed by Заповед № РД09-367/29.01.2026** (euro) | `up_i_math.pdf` | https://www.mon.bg/nfs/2026/02/up_i_math_izm-zap-rd09-367-2026.pdf |
 | Математика, II клас (2023) | `up_ii_math.pdf` | https://www.mon.bg/nfs/2023/11/up_ii_math.pdf |
 | Математика, III клас (2023) | `up_iii_math.pdf` | https://www.mon.bg/nfs/2023/11/up_iii_math.pdf |
-| Математика, IV клас (2023), next phase | `up_iv_math.pdf` | https://www.mon.bg/nfs/2023/11/up_iv_math.pdf |
+| Математика, IV клас (2023) | `up_iv_math.pdf` | https://www.mon.bg/nfs/2023/11/up_iv_math.pdf |
 
 Checked on mon.bg on 2026-12-10: grades II–IV are still the 2023 versions; grade I was changed in January 2026 and now
 speaks of **евро и евроцент/цент** instead of лев and стотинка. The PDFs are not committed; their text dumps
@@ -76,6 +76,14 @@ Printable sheet for every grade: `logic` (pyramids, triangles, magic squares, su
 Where the formats come from: the pyramid, the triangle and the magic square are the German "productive exercises"
 (Wittmann & Müller, *Handbuch produktiver Rechenübungen*); the line with only its ends follows the number-line studies
 of Siegler and Ramani; "always, sometimes or never" is from NRICH; the race to the target is the game of Nim.
+
+### Phase 6 — grade IV ✅ draft
+`curriculum/grade-4.yaml`: 24 skills in the programme's seven topics (числата до милион, римски цифри, окръжност,
+градус и транспортир, геометрични тела, лице и мерни единици за лице, × и : с едно- и двуцифрено число, неизвестен
+умалител и делител, задачи с големи числа). The modes are in `js/games/grade4.js` (`G4`, added to the games with the
+same id) with new figures in `js/draw.js` (окръжност, транспортир, тела). Word problems with numbers above 1000 use only
+templates with `minMax: 10000`; new kinds `area_rect`, `area_square`, `area_side`. Doubts: `curriculum/REVIEW.md` and
+`content/REVIEW.md`, section "Grade IV". Next: a printable grade-IV sheet.
 
 ### TODO — Състезателна математика (a new section, to discuss with the owner first)
 A separate section for competition maths, in the style of the European Kangaroo (Европейско кенгуру) and other

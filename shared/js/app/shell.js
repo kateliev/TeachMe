@@ -6,6 +6,8 @@
 //   registry                         → shared/js/core/registry.js
 //   extras                           → optional extra games on the home screen:
 //        [{id, icon, title, text, available(api), done(api), view(api)}]   (title/text are string keys)
+//        view() may call api.play(items, kind, {scored, registry, again}): scored records the results like a
+//        lesson; registry (its own games) makes the "similar item" after a mistake; again() replays from the summary
 //   base                             → optional URL of the subject folder; topics with `lesson` (a Markdown file
 //                                      path relative to it) get a lesson reader (#/lesson/<topic id>)
 // Children (profiles) are shared by all subjects; per-subject state lives in profile.subjects[id].
@@ -172,8 +174,8 @@ function api() {
     open: unlockedSkills(SK, learner(p), st.progress),
     daily: (st.daily[today()] ||= {}),
     save, go, shell, topBar,
-    /** Play a list of items in the lesson player; kind is stored with the result. */
-    play: (items, kind) => viewPlay(kind, { items }),
+    /** Play a list of items in the lesson player; kind is stored with the result. opts: {scored, registry, again}. */
+    play: (items, kind, opts = {}) => viewPlay(kind, { ...opts, items }),
   };
 }
 
@@ -285,7 +287,8 @@ function viewPlay(kind = 'normal', preset = null, topicId = null, only = null) {
   const total = queue.length;
   const results = [];
   const retried = new Set();
-  const scored = kind === 'normal' || kind === 'weekly' || kind === 'topic';
+  const scored = kind === 'normal' || kind === 'weekly' || kind === 'topic' || !!preset?.scored;
+  const reg = preset?.registry || S.registry;
   let shown = 0, skipped = 0, current = null;
 
   clear(root);
@@ -322,7 +325,7 @@ function viewPlay(kind = 'normal', preset = null, topicId = null, only = null) {
           const avoid = new Set([...queue.map((q) => q.key), ...results.map((x) => x.key), item.key]);
           const usedW = new Set([...queue.flatMap((q) => q.words || []), ...results.flatMap((x) => x.words || [])]);
           for (let k = 0; k < 12; k++) {
-            const cand = S.registry.generate(item.game, item.skill, {
+            const cand = reg.generate(item.game, item.skill, {
               ...DATA, skills: SK, rng, recent: avoid, used: usedW, facts: st.progress.facts || {}, now: now(),
             });
             if (cand && cand.key !== item.key) { fresh = cand; break; }
@@ -371,6 +374,7 @@ function viewPlay(kind = 'normal', preset = null, topicId = null, only = null) {
     if (kind === 'normal') return [home,
       h('button', { class: 'md-btn outlined large', onclick: () => go('topics') }, icon('menu_book'), t('home.topic.choose')),
       h('button', { class: 'md-btn filled large', onclick: () => viewPlay('normal') }, icon('replay'), t('home.again'))];
+    if (preset?.again) return [home, h('button', { class: 'md-btn filled large', onclick: () => preset.again() }, icon('replay'), t('home.again'))];
     return [home];
   }
   if (kind === 'topic') card.before(h('p', { class: 'md-label-large muted topic-line', lang: S.lang }, icon('menu_book'), ' ',

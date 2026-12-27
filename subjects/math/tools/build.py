@@ -31,10 +31,10 @@ PARAM_KEYS = {"max", "ops", "cross", "tens", "table", "factors", "digits", "step
 KINDS = {"join", "take", "compare_diff", "more", "less", "more_total", "less_total", "more_less_sum",
          "times_more", "times_less", "times_total", "groups", "share", "groups_plus",
          "more_indirect", "less_indirect", "more_indirect_total", "more_times",
-         "price", "price_change", "perimeter_fence", "perimeter_square"}
+         "price", "price_change", "perimeter_fence", "perimeter_square", "area_rect", "area_square", "area_side"}
 NUMBERS = set("abdekmnpx")
 PLACEHOLDER = re.compile(r"\{([^{}]+)\}")
-MEASURE_UNITS = {"cm", "kg", "eur", "m"}
+MEASURE_UNITS = {"cm", "kg", "eur", "m", "m2"}
 
 
 def read(name: str) -> dict:
@@ -136,8 +136,11 @@ def check_content(c: dict, skills: dict) -> list[str]:
 
 def template_fits(t: dict, p: dict) -> bool:
     """Same rule as fits() in js/problems.js: a measure template needs its unit in the skill's units;
-    a skill with `measure: true` takes only measure templates; `minMax` limits to higher-range skills."""
+    a skill with `measure: true` takes only measure templates; `minMax` limits to higher-range skills, and a skill
+    with numbers above 1000 takes only templates made for big numbers (minMax ≥ 10000)."""
     if t.get("minMax") and (p.get("max") or 0) < t["minMax"]:
+        return False
+    if (p.get("max") or 0) > 1000 and (t.get("minMax") or 0) < 10000:
         return False
     if t.get("unit"):
         return t["unit"] in p.get("units", [])
