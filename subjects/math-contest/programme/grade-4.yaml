@@ -1,0 +1,97 @@
+# Състезателна математика, IV клас: методите за решаване на състезателни задачи.
+# ТОВА НЕ Е УЧЕБНА ПРОГРАМА НА МОН и не цитира такава. Списъкът е наш: методите, които олимпиадните задачи
+# за IV клас искат, а училищните уроци не учат. Методите от III клас се приемат за известни; тук са новите.
+# Всеки метод (topic) има урок (lessons/) и две нива: първи стъпки (easy) и по-трудни задачи (hard).
+# Числата в задачите са в обхвата на IV клас (до милион, × и : с двуцифрено число). Думите в задачите са само
+# термини от I–IV клас по математика (проверяват го тестовете): затова „за 1 час изминава“, а не „скорост“,
+# и „остават“, а не „остатък“.
+# Drafted by the agent, to be checked by the owner: tools/build.py checks the form, REVIEW.md lists the doubts.
+grade: 4
+
+topics:
+  - id: g4.t1
+    method: parts
+    title_bg: "Части от цялото"
+    text_bg: "Половинка, третинка, четвъртинка: цялото е отсечка, разделена на равни части."
+    lesson: lessons/g4-parts.md
+  - id: g4.t2
+    method: move
+    title_bg: "Задачи с движение"
+    text_bg: "Колко изминава за 1 час, колко часа, какъв път. Насрещно движение и догонване."
+    lesson: lessons/g4-move.md
+  - id: g4.t3
+    method: sums
+    title_bg: "Сбор по двойки"
+    text_bg: "1 + 2 + … + 100 без дълго смятане: събираме първото с последното. Последователни числа."
+    lesson: lessons/g4-sums.md
+  - id: g4.t4
+    method: area
+    title_bg: "Лице и обиколка"
+    text_bg: "Квадрати и правоъгълници: от обиколката към лицето и обратно, фигури от няколко части."
+    lesson: lessons/g4-area.md
+  - id: g4.t5
+    method: period
+    title_bg: "Повторение през равни стъпки"
+    text_bg: "Когато нещо се повтаря, търсим колко е дълго едно повторение и делим."
+    lesson: lessons/g4-period.md
+  - id: g4.t6
+    method: venn
+    title_bg: "Кръгове за две групи"
+    text_bg: "Някои деца са и в двете групи: рисуваме два кръга, които се застъпват."
+    lesson: lessons/g4-venn.md
+  - id: g4.t7
+    method: magic
+    title_bg: "Магически квадрати"
+    text_bg: "Сборът във всеки ред, колона и диагонал е еднакъв: намираме липсващите числа."
+    lesson: lessons/g4-magic.md
+  - id: g4.t8
+    method: rebus
+    title_bg: "Ребуси с цифри"
+    text_bg: "Скрити цифри и букви вместо цифри: търсим от единиците и мислим за преминаването."
+    lesson: lessons/g4-rebus.md
+  - id: g4.t9
+    method: cubes
+    title_bg: "Кубчета"
+    text_bg: "Боядисан куб, нарязан на малки кубчета: броим по върхове, ръбове, стени и вътрешност."
+    lesson: lessons/g4-cubes.md
+  - id: g4.t10
+    method: truth
+    title_bg: "Истина и лъжа"
+    text_bg: "Някои казват истината, други лъжат: проверяваме всяка възможност поотделно."
+    lesson: lessons/g4-truth.md
+  - id: g4.t11
+    method: weigh
+    title_bg: "Претегляния"
+    text_bg: "Фалшивата монета и най-тежката тиква: колко претегляния стигат със сигурност."
+    lesson: lessons/g4-weigh.md
+  - id: g4.t12
+    method: boxes
+    title_bg: "Принцип на чекмеджетата"
+    text_bg: "Ако зайците са повече от клетките, в някоя клетка има поне два заека."
+    lesson: lessons/g4-boxes.md
+
+skills:
+  - {id: g4.parts.easy,  title_bg: "Части: част от числото и числото по част", topic: g4.t1,  order: 1,  requires: []}
+  - {id: g4.parts.hard,  title_bg: "Части: част от остатъка",                 topic: g4.t1,  order: 2,  requires: [g4.parts.easy]}
+  - {id: g4.move.easy,   title_bg: "Движение: път, време и насрещно",         topic: g4.t2,  order: 3,  requires: []}
+  - {id: g4.move.hard,   title_bg: "Движение: догонване и закъснял старт",    topic: g4.t2,  order: 4,  requires: [g4.move.easy]}
+  - {id: g4.sums.easy,   title_bg: "Сбор по двойки: числата едно след друго", topic: g4.t3,  order: 5,  requires: []}
+  - {id: g4.sums.hard,   title_bg: "Сбор по двойки: през равни стъпки",       topic: g4.t3,  order: 6,  requires: [g4.sums.easy]}
+  - {id: g4.area.easy,   title_bg: "Лице и обиколка: квадрат и правоъгълник", topic: g4.t4,  order: 7,  requires: []}
+  - {id: g4.area.hard,   title_bg: "Лице и обиколка: фигури от части",        topic: g4.t4,  order: 8,  requires: [g4.area.easy]}
+  - {id: g4.period.easy, title_bg: "Повторение: кое е на N-тото място",       topic: g4.t5,  order: 9,  requires: []}
+  - {id: g4.period.hard, title_bg: "Повторение: последна цифра и часовник",   topic: g4.t5,  order: 10, requires: [g4.period.easy]}
+  - {id: g4.venn.easy,   title_bg: "Кръгове: две групи",                      topic: g4.t6,  order: 11, requires: []}
+  - {id: g4.venn.hard,   title_bg: "Кръгове: три групи",                      topic: g4.t6,  order: 12, requires: [g4.venn.easy]}
+  - {id: g4.magic.easy,  title_bg: "Магически квадрати: сборът е даден",      topic: g4.t7,  order: 13, requires: []}
+  - {id: g4.magic.hard,  title_bg: "Магически квадрати: намери сбора",        topic: g4.t7,  order: 14, requires: [g4.magic.easy]}
+  - {id: g4.rebus.easy,  title_bg: "Ребуси: скрити цифри",                    topic: g4.t8,  order: 15, requires: []}
+  - {id: g4.rebus.hard,  title_bg: "Ребуси: букви вместо цифри",              topic: g4.t8,  order: 16, requires: [g4.rebus.easy]}
+  - {id: g4.cubes.easy,  title_bg: "Кубчета: колко са и кои са вътре",        topic: g4.t9,  order: 17, requires: []}
+  - {id: g4.cubes.hard,  title_bg: "Кубчета: боядисани стени",                topic: g4.t9,  order: 18, requires: [g4.cubes.easy]}
+  - {id: g4.truth.easy,  title_bg: "Истина и лъжа: кой го е направил",        topic: g4.t10, order: 19, requires: []}
+  - {id: g4.truth.hard,  title_bg: "Истина и лъжа: винаги вярно или винаги лъжа", topic: g4.t10, order: 20, requires: [g4.truth.easy]}
+  - {id: g4.weigh.easy,  title_bg: "Претегляния: по-леката монета",           topic: g4.t11, order: 21, requires: []}
+  - {id: g4.weigh.hard,  title_bg: "Претегляния: най-много монети, най-тежкото", topic: g4.t11, order: 22, requires: [g4.weigh.easy]}
+  - {id: g4.boxes.easy,  title_bg: "Чекмеджета: поне две в едно",             topic: g4.t12, order: 23, requires: []}
+  - {id: g4.boxes.hard,  title_bg: "Чекмеджета: поне три в едно и повече", topic: g4.t12, order: 24, requires: [g4.boxes.easy]}

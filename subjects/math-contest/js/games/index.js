@@ -8,18 +8,28 @@ import { makeRegistry } from '../../../../shared/js/core/registry.js';
 import { back, backGuided, barsMake, barsGuided, assume, assumeGuided, time } from './story.js';
 import { logic, worst, parity } from './logic.js';
 import { list, count, countGuided, pattern, scales, scalesGuided, digits } from './counting.js';
+import { parts, partsGuided, move, moveGuided, sums, sumsGuided, area, areaGuided, period } from './g4-numbers.js';
+import { venn, vennGuided, magic, rebus, cubes, truth, weigh, boxes } from './g4-logic.js';
 import { fromBank } from './bank.js';
 
-/** The problem makers by method; each takes (rng, level). */
-export const MAKERS = { back, bars: barsMake, assume, logic, list, count, pattern, scales, digits, time, worst, parity };
-const GUIDED = { back: backGuided, bars: barsGuided, assume: assumeGuided, count: countGuided, scales: scalesGuided };
+const byGrade = (g, makers) => Object.fromEntries(Object.entries(makers).map(([m, f]) => [`g${g}.${m}`, f]));
+
+/** The problem makers by method ("g3.back"); each takes (rng, level). */
+export const MAKERS = {
+  ...byGrade(3, { back, bars: barsMake, assume, logic, list, count, pattern, scales, digits, time, worst, parity }),
+  ...byGrade(4, { parts, move, sums, area, period, venn, magic, rebus, cubes, truth, weigh, boxes }),
+};
+const GUIDED = {
+  ...byGrade(3, { back: backGuided, bars: barsGuided, assume: assumeGuided, count: countGuided, scales: scalesGuided }),
+  ...byGrade(4, { parts: partsGuided, move: moveGuided, sums: sumsGuided, area: areaGuided, venn: vennGuided }),
+};
 const LEVELS = ['easy', 'hard'];
-const skillIds = Object.keys(MAKERS).flatMap((m) => LEVELS.map((l) => `g3.${m}.${l}`));
+const skillIds = Object.keys(MAKERS).flatMap((m) => LEVELS.map((l) => `${m}.${l}`));
 
 const guided = { id: 'guided', title: 'Стъпка по стъпка', icon: 'stairs',
-  modes: Object.fromEntries(Object.entries(GUIDED).map(([m, f]) => [`g3.${m}.easy`, (ctx) => f(ctx.rng)])) };
+  modes: Object.fromEntries(Object.entries(GUIDED).map(([m, f]) => [`${m}.easy`, (ctx) => f(ctx.rng)])) };
 const solve = { id: 'solve', title: 'Реши задачата', icon: 'edit_note',
-  modes: Object.fromEntries(Object.entries(MAKERS).flatMap(([m, f]) => LEVELS.map((l) => [`g3.${m}.${l}`, (ctx) => f(ctx.rng, l)]))) };
+  modes: Object.fromEntries(Object.entries(MAKERS).flatMap(([m, f]) => LEVELS.map((l) => [`${m}.${l}`, (ctx) => f(ctx.rng, l)]))) };
 const contest = { id: 'contest', title: 'Състезателна задача', icon: 'emoji_events',
   modes: Object.fromEntries(skillIds.map((id) => [id, (ctx) => fromBank(ctx)])) };
 

@@ -16,7 +16,7 @@ each time from data, so they cannot be learnt by heart.
 | [Български език](subjects/bel/) (the language part of БЕЛ) | I–IV | playable; the word bank and the grade-IV data are a draft waiting for review |
 | [Математика](subjects/math/) | I–VI | playable; the word problems and nouns are a draft waiting for review; printable sheets for grade III |
 | [Български език · V–XII клас](subjects/bel-high/) | V, VI, VIII | playable draft; lessons per topic and exercises from sentence banks (grades V and VI: all topics; grade VIII: the complex sentence and punctuation) |
-| [Състезателна математика](subjects/math-contest/) | III | playable draft; methods for contest problems, **not** tied to the МОН programme |
+| [Състезателна математика](subjects/math-contest/) | III, IV | playable draft; methods for contest problems, **not** tied to the МОН programme |
 
 **Български език** trains the language part of the programme: sounds and letters, syllables, spelling,
 parts of speech, sentences. The exercises come from an annotated word bank.
@@ -29,9 +29,10 @@ specific hint for a typical mistake ("Провери преминаването 
 come back one by one, the weak ones more often. Money is in euro, as in the grade-I programme changed in
 January 2026.
 
-**Състезателна математика** teaches the methods that contest and olympiad problems need: обратен ход, чертеж с
-отсечки, предположение, таблица, изброяване, броене на фигури, закономерности, везни, цифри, възраст и календар,
-най-лошият случай, четност. Each method has a lesson, guided problems, problems made new each time and a bank of our
+**Състезателна математика** teaches the methods that contest and olympiad problems need. Grade III: обратен ход, чертеж
+с отсечки, предположение, таблица, изброяване, броене на фигури, закономерности, везни, цифри, възраст и календар,
+най-лошият случай, четност. Grade IV: части от цялото, движение, сбор по двойки, лице и обиколка, повторение, кръгове за
+две групи, магически квадрати, ребуси, кубчета, истина и лъжа, претегляния, принцип на чекмеджетата. Each method has a lesson, guided problems, problems made new each time and a bank of our
 own problems in a contest style. After every problem the child sees the whole solution. This section is not part of
 any МОН programme.
 

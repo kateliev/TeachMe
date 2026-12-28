@@ -4,7 +4,7 @@ Exercises for school children on the official МОН curricula. First subject: �
 (`subjects/bel/`, plan in `subjects/bel/PLAN.md`). Second: Математика, grades I–VI: the app and printable sheets
 (`subjects/math/`, plan in `subjects/math/PLAN.md`). Third: Български език for grades V–XII, grades V, VI and VIII so far
 (`subjects/bel-high/`, plan in `subjects/bel-high/PLAN.md`): lessons per topic and exercises from sentence banks.
-Fourth: Състезателна математика, grade III first (`subjects/math-contest/`, plan in `subjects/math-contest/PLAN.md`):
+Fourth: Състезателна математика, grades III and IV (`subjects/math-contest/`, plan in `subjects/math-contest/PLAN.md`):
 methods for contest problems. **Not tied to the МОН programme**: its own list of methods, no quotes; and no trace of
 where a problem idea came from (no contest names, years or problem numbers anywhere).
 More grades and subjects will follow:

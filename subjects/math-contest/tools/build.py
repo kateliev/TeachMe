@@ -29,7 +29,8 @@ TOPIC_RE = re.compile(r"^g(\d+)\.t\d+$")
 TOPIC_KEYS = {"id", "method", "title_bg", "text_bg", "lesson"}
 SKILL_KEYS = {"id", "title_bg", "topic", "order", "requires"}
 PROBLEM_KEYS = {"id", "skill", "text", "answer", "options", "unit", "hint", "solution", "figure", "verified"}
-FIGURES = {"fan": {"parts", "layers"}, "points": {"n"}, "grid": {"cols", "rows"}, "streets": {"cols", "rows"}}
+FIGURES = {"fan": {"parts", "layers"}, "points": {"n"}, "grid": {"cols", "rows"}, "streets": {"cols", "rows"},
+           "cube": {"a", "b", "c"}, "stairs": {"n"}}
 # words that point to where a problem came from: the owner wants no trace of that in the data
 SOURCE_WORDS = re.compile(r"кенгуру|олимпиад|състезание\s+[„\"«]|\b(19|20)\d\d\b|задача\s+№|kangaroo", re.I)
 
